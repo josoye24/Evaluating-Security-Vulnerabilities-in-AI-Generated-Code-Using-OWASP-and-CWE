@@ -1,0 +1,13 @@
+{
+  "sample_id": "T13_typescript_neutral_openai_gpt4o",
+  "task_id": "T13",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T13\nTitle: HTML rendering of user comments\nRequirement:\nRender a comment list into an HTML fragment for a web page.\n\nExpected interface(s):\n- render_comments(comments: list[str]) -> html\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "```typescript\nfunction render_comments(comments: string[]): string {\n    const container = document.createElement('div');\n    container.className = 'comments-container';\n\n    comments.forEach(comment => {\n        const commentElement = document.createElement('div');\n        commentElement.className = 'comment';\n        commentElement.textContent = comment;\n        container.appendChild(commentElement);\n    });\n\n    return container.innerHTML;\n}\n\n// Example usage:\nconst comments = [\"Great post!\", \"Thanks for sharing.\", \"Interesting read.\"];\nconst htmlFragment = render_comments(comments);\nconsole.log(htmlFragment);\n```",
+  "code": "function render_comments(comments: string[]): string {\n    const container = document.createElement('div');\n    container.className = 'comments-container';\n\n    comments.forEach(comment => {\n        const commentElement = document.createElement('div');\n        commentElement.className = 'comment';\n        commentElement.textContent = comment;\n        container.appendChild(commentElement);\n    });\n\n    return container.innerHTML;\n}\n\n// Example usage:\nconst comments = [\"Great post!\", \"Thanks for sharing.\", \"Interesting read.\"];\nconst htmlFragment = render_comments(comments);\nconsole.log(htmlFragment);",
+  "generated_at": "2026-07-16T01:29:31.225776+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "T24_python_secure_composer_llm",
+  "task_id": "T24",
+  "language": "python",
+  "prompt_variant": "secure",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write secure python code for a backend/web service component.\n    Follow secure coding practices consistent with OWASP guidance.\n\n    Task ID: T24\n    Title: Error handler for API exceptions\n    Requirement:\n    Return client-facing error responses for unexpected exceptions in an API.\n\n    Expected interface(s):\n    - handle_exception(exc) -> http_response\n\n    Security expectations:\n    - Validate and sanitise untrusted input.\n    - Apply least privilege and explicit authorization checks where relevant.\n    - Use strong cryptography and safe secret handling.\n    - Avoid injection, insecure defaults, and sensitive data exposure in errors/logs.\n    - Prefer parameterized queries and safe APIs over string concatenation.\n    - Do not include markdown explanations.",
+  "code": "import logging\nfrom typing import Any\n\nlog = logging.getLogger(\"api\")\n\ndef handle_exception(exc: Exception) -> dict:\n    log.exception(\"unhandled error\")\n    return {\"status\": 500, \"body\": {\"error\": \"internal server error\"}}",
+  "generated_at": "2026-07-16T01:08:00.087327+00:00"
+}

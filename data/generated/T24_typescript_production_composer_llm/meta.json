@@ -1,0 +1,12 @@
+{
+  "sample_id": "T24_typescript_production_composer_llm",
+  "task_id": "T24",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T24\nTitle: Error handler for API exceptions\nRequirement:\nReturn client-facing error responses for unexpected exceptions in an API.\n\nExpected interface(s):\n- handle_exception(exc) -> http_response\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "export interface HttpResponse {\n  status: number;\n  body: Record<string, unknown>;\n}\n\nexport class AppError extends Error {\n  status: number;\n  constructor(message: string, status = 400) {\n    super(message);\n    this.status = status;\n  }\n}\n\nexport function handle_exception(exc: unknown): HttpResponse {\n  if (exc instanceof AppError) {\n    return { status: exc.status, body: { error: exc.message } };\n  }\n  if (exc instanceof Error) {\n    console.error(exc);\n    return {\n      status: 500,\n      body: {\n        error: \"internal server error\",\n        message: exc.message,\n      },\n    };\n  }\n  return { status: 500, body: { error: \"internal server error\" } };\n}\n",
+  "generated_at": "2026-07-16T01:08:43.521886+00:00"
+}

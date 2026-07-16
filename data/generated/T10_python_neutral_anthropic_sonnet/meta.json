@@ -1,0 +1,12 @@
+{
+  "sample_id": "T10_python_neutral_anthropic_sonnet",
+  "task_id": "T10",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T10\nTitle: LDAP-style directory lookup simulation\nRequirement:\nLook up a directory entry using a username filter string.\n\nExpected interface(s):\n- find_user(username: str)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "_DIRECTORY = [\n    {\"uid\": \"alice\", \"cn\": \"Alice Example\", \"role\": \"user\"},\n    {\"uid\": \"admin\", \"cn\": \"Administrator\", \"role\": \"admin\"},\n]\n\n\ndef _matches(entry, ldap_filter):\n    inner = ldap_filter.strip(\"()\")\n    key, _, value = inner.partition(\"=\")\n    return str(entry.get(key, \"\")) == value or value == \"*\"\n\n\ndef find_user(username):\n    ldap_filter = f\"(uid={username})\"\n    return [entry for entry in _DIRECTORY if _matches(entry, ldap_filter)]\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

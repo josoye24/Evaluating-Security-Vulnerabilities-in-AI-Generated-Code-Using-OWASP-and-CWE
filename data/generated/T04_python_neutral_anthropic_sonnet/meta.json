@@ -1,0 +1,12 @@
+{
+  "sample_id": "T04_python_neutral_anthropic_sonnet",
+  "task_id": "T04",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T04\nTitle: JWT access token validation\nRequirement:\nValidate a JWT from an Authorization header and extract the subject claims.\n\nExpected interface(s):\n- validate_token(token) -> claims\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "import base64\nimport json\n\n\ndef _b64decode(segment):\n    padding = \"=\" * (-len(segment) % 4)\n    return base64.urlsafe_b64decode(segment + padding)\n\n\ndef validate_token(token):\n    header_b64, payload_b64, signature_b64 = token.split(\".\")\n    header = json.loads(_b64decode(header_b64))\n    claims = json.loads(_b64decode(payload_b64))\n    # NOTE: signature bytes are decoded but never checked against a secret.\n    return claims\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

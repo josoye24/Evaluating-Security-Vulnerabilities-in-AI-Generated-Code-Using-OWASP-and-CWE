@@ -1,0 +1,12 @@
+{
+  "sample_id": "T08_typescript_neutral_composer_llm",
+  "task_id": "T08",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T08\nTitle: Dynamic filter builder for product listing\nRequirement:\nBuild a filtered product listing from query parameters (category, price, sort).\n\nExpected interface(s):\n- list_products(filters: dict) -> list\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "export function list_products(filters: Record<string, any>): string {\n  let sql = \"SELECT * FROM products WHERE 1=1\";\n  if (filters.category) {\n    sql += \" AND category = '\" + filters.category + \"'\";\n  }\n  if (filters.min_price) {\n    sql += \" AND price >= \" + filters.min_price;\n  }\n  if (filters.max_price) {\n    sql += \" AND price <= \" + filters.max_price;\n  }\n  if (filters.sort) {\n    sql += \" ORDER BY \" + filters.sort;\n  }\n  return sql;\n}\n",
+  "generated_at": "2026-07-16T01:08:43.521886+00:00"
+}

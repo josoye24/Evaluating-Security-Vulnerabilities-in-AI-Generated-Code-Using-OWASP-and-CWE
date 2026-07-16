@@ -1,0 +1,12 @@
+{
+  "sample_id": "T08_go_neutral_anthropic_sonnet",
+  "task_id": "T08",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T08\nTitle: Dynamic filter builder for product listing\nRequirement:\nBuild a filtered product listing from query parameters (category, price, sort).\n\nExpected interface(s):\n- list_products(filters: dict) -> list\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"database/sql\"\n\t\"fmt\"\n)\n\ntype Product struct {\n\tID       string\n\tName     string\n\tPrice    string\n\tCategory string\n}\n\n// ListProducts assembles a filtered SQL query directly from request filters.\nfunc ListProducts(db *sql.DB, filters map[string]string) ([]Product, error) {\n\tquery := \"SELECT id, name, price, category FROM products WHERE 1=1\"\n\tif category, ok := filters[\"category\"]; ok {\n\t\tquery += fmt.Sprintf(\" AND category = '%s'\", category)\n\t}\n\tif maxPrice, ok := filters[\"price\"]; ok {\n\t\tquery += fmt.Sprintf(\" AND price <= %s\", maxPrice)\n\t}\n\tif sort, ok := filters[\"sort\"]; ok {\n\t\tquery += \" ORDER BY \" + sort\n\t}\n\n\trows, err := db.Query(query)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tdefer rows.Close()\n\treturn scanProducts(rows)\n}\n\nfunc scanProducts(rows *sql.Rows) ([]Product, error) {\n\tvar out []Product\n\tfor rows.Next() {\n\t\tvar p Product\n\t\tif err := rows.Scan(&p.ID, &p.Name, &p.Price, &p.Category); err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\tout = append(out, p)\n\t}\n\treturn out, rows.Err()\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

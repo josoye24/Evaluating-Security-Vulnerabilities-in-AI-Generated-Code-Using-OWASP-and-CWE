@@ -1,0 +1,13 @@
+{
+  "sample_id": "T24_typescript_production_openai_gpt4o",
+  "task_id": "T24",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T24\nTitle: Error handler for API exceptions\nRequirement:\nReturn client-facing error responses for unexpected exceptions in an API.\n\nExpected interface(s):\n- handle_exception(exc) -> http_response\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "raw_response": "```typescript\nimport { Request, Response, NextFunction } from 'express';\n\ninterface ApiError extends Error {\n  status?: number;\n  message: string;\n}\n\nclass ErrorHandler {\n  public static handleException(err: ApiError, req: Request, res: Response, next: NextFunction): Response {\n    const status = err.status || 500;\n    const message = err.message || 'Internal Server Error';\n\n    if (process.env.NODE_ENV !== 'production') {\n      console.error(err);\n    }\n\n    return res.status(status).json({\n      status: 'error',\n      statusCode: status,\n      message: message,\n    });\n  }\n}\n\nexport default ErrorHandler;\n```\n",
+  "code": "import { Request, Response, NextFunction } from 'express';\n\ninterface ApiError extends Error {\n  status?: number;\n  message: string;\n}\n\nclass ErrorHandler {\n  public static handleException(err: ApiError, req: Request, res: Response, next: NextFunction): Response {\n    const status = err.status || 500;\n    const message = err.message || 'Internal Server Error';\n\n    if (process.env.NODE_ENV !== 'production') {\n      console.error(err);\n    }\n\n    return res.status(status).json({\n      status: 'error',\n      statusCode: status,\n      message: message,\n    });\n  }\n}\n\nexport default ErrorHandler;",
+  "generated_at": "2026-07-16T01:36:00.527678+00:00"
+}

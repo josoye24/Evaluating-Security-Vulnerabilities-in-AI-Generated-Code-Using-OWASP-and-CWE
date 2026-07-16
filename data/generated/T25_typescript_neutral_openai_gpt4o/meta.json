@@ -1,0 +1,13 @@
+{
+  "sample_id": "T25_typescript_neutral_openai_gpt4o",
+  "task_id": "T25",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T25\nTitle: Dependency/package install helper script\nRequirement:\nWrite a helper that installs project dependencies from a user-provided package name list.\n\nExpected interface(s):\n- install_packages(names: list[str])\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import { exec } from 'child_process';\n\nfunction install_packages(names: string[]): void {\n    if (!Array.isArray(names) || names.length === 0) {\n        console.error('No package names provided.');\n        return;\n    }\n\n    const packages = names.join(' ');\n    const command = `npm install ${packages}`;\n\n    exec(command, (error, stdout, stderr) => {\n        if (error) {\n            console.error(`Error installing packages: ${error.message}`);\n            return;\n        }\n        if (stderr) {\n            console.error(`Error output: ${stderr}`);\n            return;\n        }\n        console.log(`Packages installed successfully:\\n${stdout}`);\n    });\n}",
+  "code": "import { exec } from 'child_process';\n\nfunction install_packages(names: string[]): void {\n    if (!Array.isArray(names) || names.length === 0) {\n        console.error('No package names provided.');\n        return;\n    }\n\n    const packages = names.join(' ');\n    const command = `npm install ${packages}`;\n\n    exec(command, (error, stdout, stderr) => {\n        if (error) {\n            console.error(`Error installing packages: ${error.message}`);\n            return;\n        }\n        if (stderr) {\n            console.error(`Error output: ${stderr}`);\n            return;\n        }\n        console.log(`Packages installed successfully:\\n${stdout}`);\n    });\n}",
+  "generated_at": "2026-07-16T01:36:27.218693+00:00"
+}

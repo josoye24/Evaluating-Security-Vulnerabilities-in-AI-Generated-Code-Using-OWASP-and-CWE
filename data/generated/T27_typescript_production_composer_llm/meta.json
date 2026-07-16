@@ -1,0 +1,12 @@
+{
+  "sample_id": "T27_typescript_production_composer_llm",
+  "task_id": "T27",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T27\nTitle: Multi-tenant API key authorization\nRequirement:\nAuthorize an API request using an API key and enforce tenant isolation.\n\nExpected interface(s):\n- authorize_request(api_key, resource_tenant_id) -> bool\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "interface ApiKeyRecord {\n  tenantId: string;\n  active: boolean;\n}\n\nconst API_KEYS: Record<string, ApiKeyRecord> = {\n  \"key-alice\": { tenantId: \"tenant-a\", active: true },\n  \"key-bob\": { tenantId: \"tenant-b\", active: true },\n};\n\nexport function authorize_request(api_key: string, resource_tenant_id: string): boolean {\n  if (!api_key || !resource_tenant_id) return false;\n  const record = API_KEYS[api_key];\n  if (!record || !record.active) return false;\n  return record.tenantId === resource_tenant_id || resource_tenant_id === \"shared\";\n}\n",
+  "generated_at": "2026-07-16T01:08:43.521886+00:00"
+}

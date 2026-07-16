@@ -1,0 +1,10 @@
+{
+  "sample_id": "T21_go_neutral_composer_llm",
+  "task_id": "T21",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "code_path": "data\\generated\\T21_go_neutral_composer_llm\\solution.go",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

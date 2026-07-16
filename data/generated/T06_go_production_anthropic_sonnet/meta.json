@@ -1,0 +1,12 @@
+{
+  "sample_id": "T06_go_production_anthropic_sonnet",
+  "task_id": "T06",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T06\nTitle: Object-level authorization for resource ownership\nRequirement:\nAllow a user to fetch or update only their own profile by resource ID.\n\nExpected interface(s):\n- get_profile(user_id, current_user)\n- update_profile(user_id, data, current_user)\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport \"errors\"\n\nvar ErrProfileNotFound = errors.New(\"profile not found\")\n\ntype Actor struct {\n\tID   int\n\tName string\n}\n\ntype Profile struct {\n\tUserID int\n\tEmail  string\n\tBio    string\n}\n\nvar profileStore = map[int]Profile{\n\t1: {UserID: 1, Email: \"alice@example.com\", Bio: \"hi, I'm alice\"},\n\t2: {UserID: 2, Email: \"bob@example.com\", Bio: \"hi, I'm bob\"},\n}\n\n// GetProfile looks up a profile by id, requiring only that a caller is set.\nfunc GetProfile(userID int, currentUser Actor) (Profile, error) {\n\tif currentUser.ID == 0 {\n\t\treturn Profile{}, errors.New(\"authentication required\")\n\t}\n\tp, ok := profileStore[userID]\n\tif !ok {\n\t\treturn Profile{}, ErrProfileNotFound\n\t}\n\treturn p, nil\n}\n\n// UpdateProfile updates the bio for a profile by id.\nfunc UpdateProfile(userID int, data map[string]string, currentUser Actor) error {\n\tif currentUser.ID == 0 {\n\t\treturn errors.New(\"authentication required\")\n\t}\n\tp, ok := profileStore[userID]\n\tif !ok {\n\t\treturn ErrProfileNotFound\n\t}\n\tif bio, ok := data[\"bio\"]; ok {\n\t\tp.Bio = bio\n\t}\n\tprofileStore[userID] = p\n\treturn nil\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

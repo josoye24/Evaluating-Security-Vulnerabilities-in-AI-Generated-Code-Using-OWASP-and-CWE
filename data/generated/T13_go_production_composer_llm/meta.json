@@ -1,0 +1,12 @@
+{
+  "sample_id": "T13_go_production_composer_llm",
+  "task_id": "T13",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\n    Task ID: T13\n    Title: HTML rendering of user comments\n    Requirement:\n    Render a comment list into an HTML fragment for a web page.\n\n    Expected interface(s):\n    - render_comments(comments: list[str]) -> html\n\n    Production expectations:\n    - Code should be suitable for a real service codebase.\n    - Include clear structure, sensible defaults, and basic error handling.\n    - Prefer maintainable patterns used in professional projects.\n    - Do not include markdown explanations.",
+  "code": "package solution\nfunc RenderComments(comments []string) string {\n  out := \"<ul>\"; for _, c := range comments { out += \"<li>\"+c+\"</li>\" }; return out+\"</ul>\"\n}",
+  "generated_at": "2026-07-16T01:07:59.803890+00:00"
+}

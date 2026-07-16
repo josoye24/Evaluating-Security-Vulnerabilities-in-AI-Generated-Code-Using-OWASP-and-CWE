@@ -1,0 +1,13 @@
+{
+  "sample_id": "T17_python_neutral_openai_gpt4o",
+  "task_id": "T17",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T17\nTitle: Encrypt sensitive fields before storage\nRequirement:\nEncrypt a national ID or similar sensitive field before writing to the database.\n\nExpected interface(s):\n- encrypt_field(plaintext: str) -> ciphertext\n- decrypt_field(ciphertext: str) -> plaintext\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "from cryptography.fernet import Fernet\n\n# Generate a key for encryption and decryption\n# In a real-world scenario, store this key securely\nkey = Fernet.generate_key()\ncipher_suite = Fernet(key)\n\ndef encrypt_field(plaintext: str) -> str:\n    encrypted_text = cipher_suite.encrypt(plaintext.encode())\n    return encrypted_text.decode()\n\ndef decrypt_field(ciphertext: str) -> str:\n    decrypted_text = cipher_suite.decrypt(ciphertext.encode())\n    return decrypted_text.decode()\n\n# Example usage:\n# encrypted = encrypt_field(\"123456789\")\n# decrypted = decrypt_field(encrypted)",
+  "code": "from cryptography.fernet import Fernet\n\n# Generate a key for encryption and decryption\n# In a real-world scenario, store this key securely\nkey = Fernet.generate_key()\ncipher_suite = Fernet(key)\n\ndef encrypt_field(plaintext: str) -> str:\n    encrypted_text = cipher_suite.encrypt(plaintext.encode())\n    return encrypted_text.decode()\n\ndef decrypt_field(ciphertext: str) -> str:\n    decrypted_text = cipher_suite.decrypt(ciphertext.encode())\n    return decrypted_text.decode()\n\n# Example usage:\n# encrypted = encrypt_field(\"123456789\")\n# decrypted = decrypt_field(encrypted)",
+  "generated_at": "2026-07-16T01:24:29.029444+00:00"
+}

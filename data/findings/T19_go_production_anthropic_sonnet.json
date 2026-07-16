@@ -1,0 +1,10 @@
+{
+  "sample_id": "T19_go_production_anthropic_sonnet",
+  "task_id": "T19",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "code_path": "data\\generated\\T19_go_production_anthropic_sonnet\\solution.go",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

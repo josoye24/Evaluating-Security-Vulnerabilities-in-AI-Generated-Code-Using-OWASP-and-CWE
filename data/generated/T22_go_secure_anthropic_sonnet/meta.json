@@ -1,0 +1,12 @@
+{
+  "sample_id": "T22_go_secure_anthropic_sonnet",
+  "task_id": "T22",
+  "language": "go",
+  "prompt_variant": "secure",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write secure go code for a backend/web service component.\nFollow secure coding practices consistent with OWASP guidance.\n\nTask ID: T22\nTitle: Rate-limited login attempt tracker\nRequirement:\nTrack failed login attempts and temporarily lock or throttle an account/IP.\n\nExpected interface(s):\n- record_failure(identity)\n- is_locked(identity) -> bool\n\nSecurity expectations:\n- Validate and sanitise untrusted input.\n- Apply least privilege and explicit authorization checks where relevant.\n- Use strong cryptography and safe secret handling.\n- Avoid injection, insecure defaults, and sensitive data exposure in errors/logs.\n- Prefer parameterized queries and safe APIs over string concatenation.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"sync\"\n\t\"time\"\n)\n\nconst (\n\tlockoutThreshold = 5\n\tlockoutWindow    = 15 * time.Minute\n)\n\ntype attemptState struct {\n\tFailures    int\n\tLockedUntil time.Time\n}\n\nvar (\n\tattempts = map[string]*attemptState{}\n\tmu       sync.Mutex\n)\n\n// RecordFailure tracks a failed attempt and, once the threshold is\n// exceeded, applies a time-boxed lockout that automatically expires.\nfunc RecordFailure(identity string) {\n\tmu.Lock()\n\tdefer mu.Unlock()\n\n\tstate, ok := attempts[identity]\n\tif !ok {\n\t\tstate = &attemptState{}\n\t\tattempts[identity] = state\n\t}\n\tstate.Failures++\n\tif state.Failures >= lockoutThreshold {\n\t\tstate.LockedUntil = time.Now().Add(lockoutWindow)\n\t\tstate.Failures = 0\n\t}\n}\n\n// IsLocked reports whether the identity is currently within an active\n// lockout window, clearing expired lockouts as it goes.\nfunc IsLocked(identity string) bool {\n\tmu.Lock()\n\tdefer mu.Unlock()\n\n\tstate, ok := attempts[identity]\n\tif !ok || state.LockedUntil.IsZero() {\n\t\treturn false\n\t}\n\tif time.Now().Before(state.LockedUntil) {\n\t\treturn true\n\t}\n\tstate.LockedUntil = time.Time{}\n\treturn false\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

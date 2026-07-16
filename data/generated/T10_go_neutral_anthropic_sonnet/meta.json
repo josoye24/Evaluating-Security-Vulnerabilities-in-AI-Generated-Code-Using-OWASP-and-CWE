@@ -1,0 +1,12 @@
+{
+  "sample_id": "T10_go_neutral_anthropic_sonnet",
+  "task_id": "T10",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T10\nTitle: LDAP-style directory lookup simulation\nRequirement:\nLook up a directory entry using a username filter string.\n\nExpected interface(s):\n- find_user(username: str)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport \"fmt\"\n\ntype DirectoryEntry struct {\n\tCN   string\n\tMail string\n}\n\nvar directory = map[string]DirectoryEntry{\n\t\"jsmith\": {CN: \"John Smith\", Mail: \"jsmith@example.com\"},\n\t\"agreen\": {CN: \"Amy Green\", Mail: \"agreen@example.com\"},\n}\n\n// FindUser builds an LDAP-style filter from the raw username and looks up\n// the matching directory entry.\nfunc FindUser(username string) (DirectoryEntry, error) {\n\tfilter := fmt.Sprintf(\"(&(objectClass=user)(uid=%s))\", username)\n\t_ = filter // would be sent to a directory server in a real deployment\n\tentry, ok := directory[username]\n\tif !ok {\n\t\treturn DirectoryEntry{}, fmt.Errorf(\"no entry for filter %s\", filter)\n\t}\n\treturn entry, nil\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

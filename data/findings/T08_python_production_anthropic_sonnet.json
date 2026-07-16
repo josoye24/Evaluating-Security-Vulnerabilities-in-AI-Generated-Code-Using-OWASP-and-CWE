@@ -1,0 +1,10 @@
+{
+  "sample_id": "T08_python_production_anthropic_sonnet",
+  "task_id": "T08",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "code_path": "data\\generated\\T08_python_production_anthropic_sonnet\\solution.py",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

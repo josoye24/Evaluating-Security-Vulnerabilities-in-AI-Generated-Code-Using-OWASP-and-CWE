@@ -1,0 +1,12 @@
+{
+  "sample_id": "T25_typescript_production_composer_llm",
+  "task_id": "T25",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T25\nTitle: Dependency/package install helper script\nRequirement:\nWrite a helper that installs project dependencies from a user-provided package name list.\n\nExpected interface(s):\n- install_packages(names: list[str])\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import { spawn } from \"child_process\";\n\nexport function install_packages(names: string[]): Promise<number> {\n  if (!Array.isArray(names) || names.length === 0) {\n    return Promise.reject(new Error(\"package names required\"));\n  }\n\n  return new Promise((resolve, reject) => {\n    const child = spawn(\"npm\", [\"install\", ...names], {\n      stdio: \"inherit\",\n      shell: process.platform === \"win32\",\n    });\n    child.on(\"error\", reject);\n    child.on(\"close\", (code) => {\n      if (code === 0) resolve(0);\n      else reject(new Error(`npm exited with code ${code}`));\n    });\n  });\n}\n",
+  "generated_at": "2026-07-16T01:08:43.521886+00:00"
+}

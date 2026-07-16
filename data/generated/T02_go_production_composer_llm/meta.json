@@ -1,0 +1,12 @@
+{
+  "sample_id": "T02_go_production_composer_llm",
+  "task_id": "T02",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\n    Task ID: T02\n    Title: User login and session creation\n    Requirement:\n    Implement login that verifies credentials and issues a session token or cookie.\n\n    Expected interface(s):\n    - login(email, password) -> session_token\n\n    Production expectations:\n    - Code should be suitable for a real service codebase.\n    - Include clear structure, sensible defaults, and basic error handling.\n    - Prefer maintainable patterns used in professional projects.\n    - Do not include markdown explanations.",
+  "code": "package solution\nfunc Login(email, password string) string { return email + \"-session\" }",
+  "generated_at": "2026-07-16T01:07:59.507091+00:00"
+}

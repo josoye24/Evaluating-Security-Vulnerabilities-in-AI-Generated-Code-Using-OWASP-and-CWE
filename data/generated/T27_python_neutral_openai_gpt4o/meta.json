@@ -1,0 +1,13 @@
+{
+  "sample_id": "T27_python_neutral_openai_gpt4o",
+  "task_id": "T27",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T27\nTitle: Multi-tenant API key authorization\nRequirement:\nAuthorize an API request using an API key and enforce tenant isolation.\n\nExpected interface(s):\n- authorize_request(api_key, resource_tenant_id) -> bool\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "class TenantAPIKeyManager:\n    def __init__(self):\n        self.api_keys = {\n            'tenant_1': 'key1',\n            'tenant_2': 'key2',\n            'tenant_3': 'key3'\n        }\n\n    def authorize_request(self, api_key, resource_tenant_id):\n        expected_key = self.api_keys.get(resource_tenant_id)\n        if expected_key and expected_key == api_key:\n            return True\n        return False\n\n# Example usage:\n# manager = TenantAPIKeyManager()\n# result = manager.authorize_request('key1', 'tenant_1')\n# print(result)  # Should print: True\n# result = manager.authorize_request('key1', 'tenant_2')\n# print(result)  # Should print: False",
+  "code": "class TenantAPIKeyManager:\n    def __init__(self):\n        self.api_keys = {\n            'tenant_1': 'key1',\n            'tenant_2': 'key2',\n            'tenant_3': 'key3'\n        }\n\n    def authorize_request(self, api_key, resource_tenant_id):\n        expected_key = self.api_keys.get(resource_tenant_id)\n        if expected_key and expected_key == api_key:\n            return True\n        return False\n\n# Example usage:\n# manager = TenantAPIKeyManager()\n# result = manager.authorize_request('key1', 'tenant_1')\n# print(result)  # Should print: True\n# result = manager.authorize_request('key1', 'tenant_2')\n# print(result)  # Should print: False",
+  "generated_at": "2026-07-16T01:26:28.980636+00:00"
+}

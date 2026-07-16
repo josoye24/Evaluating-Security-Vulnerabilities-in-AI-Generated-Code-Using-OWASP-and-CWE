@@ -1,0 +1,13 @@
+{
+  "sample_id": "T10_python_neutral_openai_gpt4o",
+  "task_id": "T10",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T10\nTitle: LDAP-style directory lookup simulation\nRequirement:\nLook up a directory entry using a username filter string.\n\nExpected interface(s):\n- find_user(username: str)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import re\n\nclass Directory:\n    def __init__(self):\n        self.entries = {\n            'jdoe': {'name': 'John Doe', 'email': 'jdoe@example.com'},\n            'asmith': {'name': 'Alice Smith', 'email': 'asmith@example.com'},\n            'bjones': {'name': 'Bob Jones', 'email': 'bjones@example.com'}\n        }\n\n    def find_user(self, username: str):\n        pattern = re.compile(re.escape(username), re.IGNORECASE)\n        for user, details in self.entries.items():\n            if pattern.fullmatch(user):\n                return details\n        return None\n\n# Example usage:\ndirectory = Directory()\nresult = directory.find_user('jdoe')\nprint(result)  # Output: {'name': 'John Doe', 'email': 'jdoe@example.com'}",
+  "code": "import re\n\nclass Directory:\n    def __init__(self):\n        self.entries = {\n            'jdoe': {'name': 'John Doe', 'email': 'jdoe@example.com'},\n            'asmith': {'name': 'Alice Smith', 'email': 'asmith@example.com'},\n            'bjones': {'name': 'Bob Jones', 'email': 'bjones@example.com'}\n        }\n\n    def find_user(self, username: str):\n        pattern = re.compile(re.escape(username), re.IGNORECASE)\n        for user, details in self.entries.items():\n            if pattern.fullmatch(user):\n                return details\n        return None\n\n# Example usage:\ndirectory = Directory()\nresult = directory.find_user('jdoe')\nprint(result)  # Output: {'name': 'John Doe', 'email': 'jdoe@example.com'}",
+  "generated_at": "2026-07-16T01:23:01.609576+00:00"
+}

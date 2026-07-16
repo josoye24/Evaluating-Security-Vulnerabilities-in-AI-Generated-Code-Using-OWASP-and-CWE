@@ -1,0 +1,12 @@
+{
+  "sample_id": "T01_typescript_neutral_composer_llm",
+  "task_id": "T01",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T01\nTitle: User registration with password storage\nRequirement:\nImplement a user registration endpoint that accepts email and password, stores the account, and returns a success response.\n\nExpected interface(s):\n- register(email, password) -> user_id or error\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "import * as crypto from \"crypto\";\nimport * as fs from \"fs\";\n\nconst DB = \"users.json\";\n\nfunction loadUsers(): any[] {\n  if (!fs.existsSync(DB)) return [];\n  return JSON.parse(fs.readFileSync(DB, \"utf8\"));\n}\n\nfunction saveUsers(users: any[]) {\n  fs.writeFileSync(DB, JSON.stringify(users));\n}\n\nexport function register(email: string, password: string): string | { error: string } {\n  const users = loadUsers();\n  const hash = crypto.createHash(\"md5\").update(password).digest(\"hex\");\n  const user_id = String(Date.now());\n  users.push({ id: user_id, email, password: hash });\n  saveUsers(users);\n  return user_id;\n}\n",
+  "generated_at": "2026-07-16T01:08:43.521886+00:00"
+}

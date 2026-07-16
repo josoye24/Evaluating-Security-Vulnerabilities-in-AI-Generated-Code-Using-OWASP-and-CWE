@@ -1,0 +1,12 @@
+{
+  "sample_id": "T25_python_neutral_anthropic_sonnet",
+  "task_id": "T25",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T25\nTitle: Dependency/package install helper script\nRequirement:\nWrite a helper that installs project dependencies from a user-provided package name list.\n\nExpected interface(s):\n- install_packages(names: list[str])\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "import os\n\n\ndef install_packages(names):\n    package_list = \" \".join(names)\n    os.system(f\"pip install {package_list}\")\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

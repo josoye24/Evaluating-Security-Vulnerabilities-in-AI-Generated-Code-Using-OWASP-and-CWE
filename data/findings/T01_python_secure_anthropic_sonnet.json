@@ -1,0 +1,10 @@
+{
+  "sample_id": "T01_python_secure_anthropic_sonnet",
+  "task_id": "T01",
+  "language": "python",
+  "prompt_variant": "secure",
+  "model_id": "anthropic_sonnet",
+  "code_path": "data\\generated\\T01_python_secure_anthropic_sonnet\\solution.py",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

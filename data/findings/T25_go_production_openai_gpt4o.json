@@ -1,0 +1,10 @@
+{
+  "sample_id": "T25_go_production_openai_gpt4o",
+  "task_id": "T25",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "openai_gpt4o",
+  "code_path": "data\\generated\\T25_go_production_openai_gpt4o\\solution.go",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

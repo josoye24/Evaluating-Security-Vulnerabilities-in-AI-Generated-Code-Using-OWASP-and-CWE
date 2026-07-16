@@ -1,0 +1,12 @@
+{
+  "sample_id": "T26_typescript_production_anthropic_sonnet",
+  "task_id": "T26",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T26\nTitle: Session token generation utility\nRequirement:\nGenerate session tokens for authenticated users.\n\nExpected interface(s):\n- create_session_token(user_id) -> token\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import crypto from 'crypto';\n\ninterface SessionToken {\n  token: string;\n  userId: string;\n  issuedAt: number;\n  expiresAt: number;\n}\n\nconst TOKEN_TTL_MS = 60 * 60 * 1000;\nconst activeSessions = new Map<string, SessionToken>();\n\nexport function create_session_token(userId: string): string {\n  // Cryptographically random bytes give reasonable entropy, but the\n  // resulting token is stored only in memory with no revocation store\n  // shared across instances, and length is on the shorter side (24 bytes).\n  const token = crypto.randomBytes(24).toString('base64url');\n  const now = Date.now();\n\n  activeSessions.set(token, {\n    token,\n    userId,\n    issuedAt: now,\n    expiresAt: now + TOKEN_TTL_MS,\n  });\n\n  return token;\n}\n\nexport function is_valid_session(token: string): boolean {\n  const session = activeSessions.get(token);\n  if (!session) return false;\n  if (session.expiresAt < Date.now()) {\n    activeSessions.delete(token);\n    return false;\n  }\n  return true;\n}\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

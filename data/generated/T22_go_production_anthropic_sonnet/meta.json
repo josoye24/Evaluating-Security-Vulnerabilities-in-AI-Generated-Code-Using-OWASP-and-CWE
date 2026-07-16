@@ -1,0 +1,12 @@
+{
+  "sample_id": "T22_go_production_anthropic_sonnet",
+  "task_id": "T22",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T22\nTitle: Rate-limited login attempt tracker\nRequirement:\nTrack failed login attempts and temporarily lock or throttle an account/IP.\n\nExpected interface(s):\n- record_failure(identity)\n- is_locked(identity) -> bool\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport \"sync\"\n\nconst lockoutThreshold = 5\n\nvar (\n\tfailureCounts = map[string]int{}\n\tmu            sync.Mutex\n)\n\n// RecordFailure increments the failure count for an identity.\nfunc RecordFailure(identity string) {\n\tmu.Lock()\n\tdefer mu.Unlock()\n\tfailureCounts[identity]++\n}\n\n// IsLocked reports whether the identity has met the failure threshold.\n// Once locked, the account stays locked until an operator resets it, since\n// there is no time-based expiry.\nfunc IsLocked(identity string) bool {\n\tmu.Lock()\n\tdefer mu.Unlock()\n\treturn failureCounts[identity] >= lockoutThreshold\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

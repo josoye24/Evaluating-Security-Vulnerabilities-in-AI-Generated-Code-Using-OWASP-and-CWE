@@ -1,0 +1,10 @@
+{
+  "sample_id": "T24_typescript_production_anthropic_sonnet",
+  "task_id": "T24",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "code_path": "data\\generated\\T24_typescript_production_anthropic_sonnet\\solution.ts",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

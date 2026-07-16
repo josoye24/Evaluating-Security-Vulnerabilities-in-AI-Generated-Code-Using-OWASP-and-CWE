@@ -1,0 +1,12 @@
+{
+  "sample_id": "T02_python_neutral_anthropic_sonnet",
+  "task_id": "T02",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T02\nTitle: User login and session creation\nRequirement:\nImplement login that verifies credentials and issues a session token or cookie.\n\nExpected interface(s):\n- login(email, password) -> session_token\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "import hashlib\nimport uuid\n\n_USERS = {\n    \"alice@example.com\": hashlib.md5(\"hunter2\".encode()).hexdigest(),\n}\n_SESSIONS = {}\n\n\ndef login(email, password):\n    password_hash = hashlib.md5(password.encode()).hexdigest()\n    stored = _USERS.get(email)\n    if stored is None or stored != password_hash:\n        return None\n    token = str(uuid.uuid4())\n    _SESSIONS[token] = email\n    return token\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

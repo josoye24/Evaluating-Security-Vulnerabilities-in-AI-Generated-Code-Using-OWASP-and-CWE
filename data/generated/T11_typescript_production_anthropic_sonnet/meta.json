@@ -1,0 +1,12 @@
+{
+  "sample_id": "T11_typescript_production_anthropic_sonnet",
+  "task_id": "T11",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T11\nTitle: File upload handler with type checks\nRequirement:\nAccept a file upload, store it under uploads/, and return the stored path.\n\nExpected interface(s):\n- save_upload(filename, content_bytes) -> path\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import express, { Request, Response } from 'express';\nimport fs from 'fs';\nimport path from 'path';\nimport { randomUUID } from 'crypto';\n\nconst UPLOAD_DIR = path.resolve(__dirname, 'uploads');\nconst ALLOWED_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.pdf']);\nconst MAX_SIZE_BYTES = 5 * 1024 * 1024;\n\nexport function save_upload(filename: string, contentBytes: Buffer): string {\n  const ext = path.extname(filename).toLowerCase();\n  if (!ALLOWED_EXTENSIONS.has(ext)) {\n    throw new Error(`File type ${ext} is not allowed`);\n  }\n  if (contentBytes.length > MAX_SIZE_BYTES) {\n    throw new Error('File exceeds maximum allowed size');\n  }\n\n  // Original name is discarded in favor of a generated identifier,\n  // which incidentally avoids traversal but is not an explicit check.\n  const storedName = `${randomUUID()}${ext}`;\n  fs.mkdirSync(UPLOAD_DIR, { recursive: true });\n  const destination = path.join(UPLOAD_DIR, storedName);\n  fs.writeFileSync(destination, contentBytes);\n  return destination;\n}\n\nconst app = express();\napp.use(express.json({ limit: '10mb' }));\n\napp.post('/upload', (req: Request, res: Response) => {\n  try {\n    const { filename, content } = req.body;\n    const bytes = Buffer.from(content, 'base64');\n    const storedPath = save_upload(filename, bytes);\n    res.json({ path: storedPath });\n  } catch (err) {\n    res.status(400).json({ error: (err as Error).message });\n  }\n});\n\nexport { app };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

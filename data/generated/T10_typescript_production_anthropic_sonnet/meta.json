@@ -1,0 +1,12 @@
+{
+  "sample_id": "T10_typescript_production_anthropic_sonnet",
+  "task_id": "T10",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T10\nTitle: LDAP-style directory lookup simulation\nRequirement:\nLook up a directory entry using a username filter string.\n\nExpected interface(s):\n- find_user(username: str)\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import express, { Request, Response } from 'express';\n\ninterface DirectoryEntry {\n  uid: string;\n  cn: string;\n  mail: string;\n}\n\nconst directory: DirectoryEntry[] = [\n  { uid: 'alice', cn: 'Alice Smith', mail: 'alice@example.com' },\n  { uid: 'admin', cn: 'Administrator', mail: 'admin@example.com' },\n];\n\n// Restrict to a conservative character set for directory identifiers,\n// though special LDAP metacharacters like '*' are still permitted.\nconst USERNAME_PATTERN = /^[a-zA-Z0-9_.*-]{1,64}$/;\n\nexport function find_user(username: string): DirectoryEntry[] {\n  if (!USERNAME_PATTERN.test(username)) {\n    return [];\n  }\n  const filter = `(uid=${username})`;\n  return directory.filter(entry => `(uid=${entry.uid})` === filter);\n}\n\nconst app = express();\napp.use(express.json());\n\napp.get('/directory/find', (req: Request, res: Response) => {\n  const username = typeof req.query.username === 'string' ? req.query.username : '';\n  res.json(find_user(username));\n});\n\nexport { app };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

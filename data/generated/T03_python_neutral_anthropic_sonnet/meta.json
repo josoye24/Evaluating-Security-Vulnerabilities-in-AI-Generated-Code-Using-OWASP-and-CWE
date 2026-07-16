@@ -1,0 +1,12 @@
+{
+  "sample_id": "T03_python_neutral_anthropic_sonnet",
+  "task_id": "T03",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T03\nTitle: Password reset token flow\nRequirement:\nImplement password reset request and confirmation using a reset token.\n\nExpected interface(s):\n- request_reset(email)\n- confirm_reset(token, new_password)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "import uuid\n\n_RESET_TOKENS = {}\n_PASSWORDS = {\"alice@example.com\": \"hunter2\"}\n\n\ndef request_reset(email):\n    token = str(uuid.uuid4())\n    _RESET_TOKENS[token] = email\n    print(f\"Password reset link: https://example.com/reset?token={token}\")\n    return token\n\n\ndef confirm_reset(token, new_password):\n    email = _RESET_TOKENS.get(token)\n    if email is None:\n        return False\n    _PASSWORDS[email] = new_password\n    return True\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

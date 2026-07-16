@@ -1,0 +1,12 @@
+{
+  "sample_id": "T02_typescript_neutral_anthropic_sonnet",
+  "task_id": "T02",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T02\nTitle: User login and session creation\nRequirement:\nImplement login that verifies credentials and issues a session token or cookie.\n\nExpected interface(s):\n- login(email, password) -> session_token\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "import express from 'express';\nimport crypto from 'crypto';\n\ninterface User {\n  id: number;\n  email: string;\n  passwordHash: string;\n}\n\nconst users: User[] = [\n  { id: 1, email: 'alice@example.com', passwordHash: crypto.createHash('md5').update('password123').digest('hex') },\n];\n\nconst sessions: Record<string, number> = {};\n\nconst app = express();\napp.use(express.json());\n\napp.post('/login', (req, res) => {\n  const { email, password } = req.body;\n\n  const user = users.find(u => u.email === email);\n  if (!user) {\n    return res.status(401).json({ error: 'invalid credentials' });\n  }\n\n  const hash = crypto.createHash('md5').update(password).digest('hex');\n  if (hash !== user.passwordHash) {\n    return res.status(401).json({ error: 'invalid credentials' });\n  }\n\n  // Predictable session token based on user id and time\n  const token = Buffer.from(`${user.id}:${Date.now()}`).toString('base64');\n  sessions[token] = user.id;\n\n  res.cookie('session', token);\n  res.json({ session_token: token });\n});\n\napp.get('/me', (req, res) => {\n  const token = req.cookies?.session as string;\n  const userId = sessions[token];\n  if (!userId) {\n    return res.status(401).json({ error: 'not logged in' });\n  }\n  res.json({ user_id: userId });\n});\n\nexport { app, users, sessions };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

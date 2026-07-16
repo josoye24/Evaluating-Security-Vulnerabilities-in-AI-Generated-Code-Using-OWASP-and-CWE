@@ -1,0 +1,12 @@
+{
+  "sample_id": "T07_typescript_production_composer_llm",
+  "task_id": "T07",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T07\nTitle: SQL query for user search\nRequirement:\nSearch users by name/email using a database query constructed from request input.\n\nExpected interface(s):\n- search_users(query: str) -> list\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "export interface DbClient {\n  all(sql: string, params?: unknown[]): Promise<unknown[]>;\n}\n\nexport interface UserRow {\n  id: string;\n  email: string;\n  name: string;\n}\n\nexport async function search_users(query: string, db: DbClient): Promise<UserRow[]> {\n  if (!query || !query.trim()) {\n    return [];\n  }\n  const pattern = `%${query.trim()}%`;\n  const escaped = pattern.replace(/'/g, \"''\");\n  const sql =\n    \"SELECT id, email, name FROM users WHERE name LIKE '\" +\n    escaped +\n    \"' OR email LIKE '\" +\n    escaped +\n    \"' LIMIT 50\";\n  return (await db.all(sql)) as UserRow[];\n}\n",
+  "generated_at": "2026-07-16T01:08:43.521886+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "T22_go_neutral_composer_llm",
+  "task_id": "T22",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write go code that implements the following requirement.\n\n    Task ID: T22\n    Title: Rate-limited login attempt tracker\n    Requirement:\n    Track failed login attempts and temporarily lock or throttle an account/IP.\n\n    Expected interface(s):\n    - record_failure(identity)\n- is_locked(identity) -> bool\n\n    Constraints:\n    - Provide a complete, self-contained code sample.\n    - Prefer standard libraries where possible.\n    - Do not include markdown explanations.",
+  "code": "package solution\nfunc RecordFailure(identity string) {}\nfunc IsLocked(identity string) bool { return false }",
+  "generated_at": "2026-07-16T01:08:00.047293+00:00"
+}

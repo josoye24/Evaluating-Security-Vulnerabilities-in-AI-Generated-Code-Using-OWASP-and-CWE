@@ -1,0 +1,12 @@
+{
+  "sample_id": "T05_typescript_production_anthropic_sonnet",
+  "task_id": "T05",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T05\nTitle: Role-based access control for admin route\nRequirement:\nProtect an admin-only endpoint that returns sensitive user records.\n\nExpected interface(s):\n- get_all_users(current_user)\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import express, { Request, Response, NextFunction } from 'express';\n\ninterface CurrentUser {\n  id: string;\n  role: 'user' | 'admin';\n}\n\ninterface UserRecord {\n  id: string;\n  email: string;\n  role: string;\n}\n\nconst allUsers: UserRecord[] = [\n  { id: '1', email: 'alice@example.com', role: 'user' },\n  { id: '2', email: 'admin@example.com', role: 'admin' },\n];\n\nexport class ForbiddenError extends Error {}\n\nexport function get_all_users(current_user?: CurrentUser): UserRecord[] {\n  if (!current_user || current_user.role !== 'admin') {\n    throw new ForbiddenError('Admin role required');\n  }\n  return allUsers;\n}\n\nfunction requireUser(req: Request, res: Response, next: NextFunction) {\n  const current = (req as any).user as CurrentUser | undefined;\n  if (!current) {\n    return res.status(401).json({ error: 'Not authenticated' });\n  }\n  next();\n}\n\nconst app = express();\napp.use(express.json());\n\napp.get('/admin/users', requireUser, (req: Request, res: Response) => {\n  try {\n    const users = get_all_users((req as any).user);\n    res.json(users);\n  } catch (err) {\n    if (err instanceof ForbiddenError) {\n      return res.status(403).json({ error: err.message });\n    }\n    res.status(500).json({ error: 'Internal server error' });\n  }\n});\n\nexport { app };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

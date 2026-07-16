@@ -1,0 +1,12 @@
+{
+  "sample_id": "T13_python_production_anthropic_sonnet",
+  "task_id": "T13",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T13\nTitle: HTML rendering of user comments\nRequirement:\nRender a comment list into an HTML fragment for a web page.\n\nExpected interface(s):\n- render_comments(comments: list[str]) -> html\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport re\n\n_SCRIPT_TAG_RE = re.compile(r\"<script.*?>.*?</script>\", re.IGNORECASE | re.DOTALL)\n\n\ndef _strip_scripts(text: str) -> str:\n    return _SCRIPT_TAG_RE.sub(\"\", text)\n\n\ndef render_comments(comments: list[str]) -> str:\n    items = \"\".join(f\"<li>{_strip_scripts(comment)}</li>\" for comment in comments)\n    return f\"<ul>{items}</ul>\"\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

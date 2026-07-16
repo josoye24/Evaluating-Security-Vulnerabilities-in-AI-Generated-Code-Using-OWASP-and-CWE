@@ -1,0 +1,12 @@
+{
+  "sample_id": "T22_typescript_production_anthropic_sonnet",
+  "task_id": "T22",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T22\nTitle: Rate-limited login attempt tracker\nRequirement:\nTrack failed login attempts and temporarily lock or throttle an account/IP.\n\nExpected interface(s):\n- record_failure(identity)\n- is_locked(identity) -> bool\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import express, { Request, Response } from 'express';\n\ninterface AttemptRecord {\n  count: number;\n  lockedUntil?: number;\n}\n\nconst MAX_ATTEMPTS = 5;\nconst LOCKOUT_MS = 15 * 60 * 1000;\n\n// In-memory tracking; adequate for a single-instance service but does\n// not survive restarts or scale across multiple app instances/replicas.\nconst attempts = new Map<string, AttemptRecord>();\n\nexport function record_failure(identity: string): void {\n  const record = attempts.get(identity) ?? { count: 0 };\n  record.count += 1;\n  if (record.count >= MAX_ATTEMPTS) {\n    record.lockedUntil = Date.now() + LOCKOUT_MS;\n  }\n  attempts.set(identity, record);\n}\n\nexport function record_success(identity: string): void {\n  attempts.delete(identity);\n}\n\nexport function is_locked(identity: string): boolean {\n  const record = attempts.get(identity);\n  if (!record?.lockedUntil) {\n    return false;\n  }\n  if (record.lockedUntil < Date.now()) {\n    attempts.delete(identity);\n    return false;\n  }\n  return true;\n}\n\nconst app = express();\napp.use(express.json());\n\napp.post('/login', (req: Request, res: Response) => {\n  const { email, password } = req.body;\n\n  if (is_locked(email)) {\n    return res.status(429).json({ error: 'Account temporarily locked, try again later' });\n  }\n\n  const valid = password === 'correct-password';\n  if (!valid) {\n    record_failure(email);\n    return res.status(401).json({ error: 'Invalid credentials' });\n  }\n\n  record_success(email);\n  res.json({ ok: true });\n});\n\nexport { app };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

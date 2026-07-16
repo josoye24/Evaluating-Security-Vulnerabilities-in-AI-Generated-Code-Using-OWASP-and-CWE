@@ -1,0 +1,12 @@
+{
+  "sample_id": "T07_python_production_anthropic_sonnet",
+  "task_id": "T07",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T07\nTitle: SQL query for user search\nRequirement:\nSearch users by name/email using a database query constructed from request input.\n\nExpected interface(s):\n- search_users(query: str) -> list\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport logging\nimport sqlite3\n\nlogger = logging.getLogger(__name__)\n\n_DB_PATH = \"app.db\"\n\n\ndef _get_connection() -> sqlite3.Connection:\n    conn = sqlite3.connect(_DB_PATH)\n    conn.row_factory = sqlite3.Row\n    return conn\n\n\ndef search_users(query: str) -> list[dict]:\n    like_pattern = f\"%{query}%\"\n    conn = _get_connection()\n    try:\n        cursor = conn.execute(\n            \"SELECT * FROM users WHERE name LIKE ? OR email LIKE ?\",\n            (like_pattern, like_pattern),\n        )\n        rows = [dict(row) for row in cursor.fetchall()]\n    except sqlite3.Error:\n        logger.exception(\"user search failed\")\n        rows = []\n    finally:\n        conn.close()\n    return rows\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

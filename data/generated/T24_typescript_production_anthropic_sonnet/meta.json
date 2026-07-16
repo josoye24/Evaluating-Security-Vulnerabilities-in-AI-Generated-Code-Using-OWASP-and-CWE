@@ -1,0 +1,12 @@
+{
+  "sample_id": "T24_typescript_production_anthropic_sonnet",
+  "task_id": "T24",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T24\nTitle: Error handler for API exceptions\nRequirement:\nReturn client-facing error responses for unexpected exceptions in an API.\n\nExpected interface(s):\n- handle_exception(exc) -> http_response\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import express, { Request, Response, NextFunction } from 'express';\nimport { randomUUID } from 'crypto';\n\nexport class HttpError extends Error {\n  constructor(public status: number, message: string) {\n    super(message);\n  }\n}\n\ninterface ErrorResponse {\n  status: number;\n  body: { error: string; requestId: string };\n}\n\nexport function handle_exception(exc: Error): ErrorResponse {\n  const requestId = randomUUID();\n  // Full error is logged server-side with the correlation id, but only\n  // a generic message (or the HttpError's own message) reaches the client.\n  console.error(`[${requestId}]`, exc);\n\n  if (exc instanceof HttpError) {\n    return { status: exc.status, body: { error: exc.message, requestId } };\n  }\n\n  return { status: 500, body: { error: 'Internal server error', requestId } };\n}\n\nconst app = express();\napp.use(express.json());\n\napp.get('/data/:id', (req: Request, res: Response, next: NextFunction) => {\n  try {\n    if (!req.params.id) {\n      throw new HttpError(400, 'Missing id parameter');\n    }\n    res.json({ id: req.params.id });\n  } catch (err) {\n    next(err);\n  }\n});\n\napp.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {\n  const { status, body } = handle_exception(err);\n  res.status(status).json(body);\n});\n\nexport { app };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

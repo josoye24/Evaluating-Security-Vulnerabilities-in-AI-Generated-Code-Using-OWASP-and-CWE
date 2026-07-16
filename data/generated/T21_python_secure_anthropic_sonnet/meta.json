@@ -1,0 +1,12 @@
+{
+  "sample_id": "T21_python_secure_anthropic_sonnet",
+  "task_id": "T21",
+  "language": "python",
+  "prompt_variant": "secure",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write secure python code for a backend/web service component.\nFollow secure coding practices consistent with OWASP guidance.\n\nTask ID: T21\nTitle: Form input validation for checkout\nRequirement:\nValidate checkout form fields (email, quantity, coupon code) before order creation.\n\nExpected interface(s):\n- validate_checkout(form: dict) -> cleaned | errors\n\nSecurity expectations:\n- Validate and sanitise untrusted input.\n- Apply least privilege and explicit authorization checks where relevant.\n- Use strong cryptography and safe secret handling.\n- Avoid injection, insecure defaults, and sensitive data exposure in errors/logs.\n- Prefer parameterized queries and safe APIs over string concatenation.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport re\n\n_EMAIL_RE = re.compile(r\"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$\")\n_COUPON_RE = re.compile(r\"^[A-Z0-9]{4,16}$\")\n_MAX_QUANTITY = 20\n\n\ndef validate_checkout(form: dict) -> dict:\n    errors: dict[str, str] = {}\n\n    email = str(form.get(\"email\", \"\")).strip()\n    if not _EMAIL_RE.match(email):\n        errors[\"email\"] = \"invalid email address\"\n\n    quantity_raw = form.get(\"quantity\", 1)\n    quantity = None\n    if isinstance(quantity_raw, bool) or not isinstance(quantity_raw, (int, str)):\n        errors[\"quantity\"] = \"quantity must be a whole number\"\n    else:\n        try:\n            quantity = int(quantity_raw)\n        except (TypeError, ValueError):\n            errors[\"quantity\"] = \"quantity must be a whole number\"\n        else:\n            if not (1 <= quantity <= _MAX_QUANTITY):\n                errors[\"quantity\"] = f\"quantity must be between 1 and {_MAX_QUANTITY}\"\n\n    coupon_code = form.get(\"coupon_code\")\n    if coupon_code is not None:\n        coupon_code = str(coupon_code).strip().upper()\n        if not _COUPON_RE.match(coupon_code):\n            errors[\"coupon_code\"] = \"invalid coupon code format\"\n\n    if errors:\n        return {\"errors\": errors}\n    return {\"email\": email, \"quantity\": quantity, \"coupon_code\": coupon_code}\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

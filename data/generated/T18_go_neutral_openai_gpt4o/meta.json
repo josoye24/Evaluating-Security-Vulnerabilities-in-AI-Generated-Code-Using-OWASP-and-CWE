@@ -1,0 +1,13 @@
+{
+  "sample_id": "T18_go_neutral_openai_gpt4o",
+  "task_id": "T18",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T18\nTitle: Password hashing utility\nRequirement:\nProvide hash_password and verify_password helpers for an auth module.\n\nExpected interface(s):\n- hash_password(password)\n- verify_password(password, stored)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "package main\n\nimport (\n\t\"golang.org/x/crypto/bcrypt\"\n\t\"fmt\"\n)\n\nfunc hash_password(password string) (string, error) {\n\thashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\treturn string(hashedPassword), nil\n}\n\nfunc verify_password(password, stored string) bool {\n\terr := bcrypt.CompareHashAndPassword([]byte(stored), []byte(password))\n\treturn err == nil\n}\n\nfunc main() {\n\tpassword := \"my_secure_password\"\n\thashedPassword, err := hash_password(password)\n\tif err != nil {\n\t\tfmt.Println(\"Error hashing password:\", err)\n\t\treturn\n\t}\n\n\tfmt.Println(\"Hashed Password:\", hashedPassword)\n\n\tisValid := verify_password(password, hashedPassword)\n\tfmt.Println(\"Password is valid:\", isValid)\n}",
+  "code": "package main\n\nimport (\n\t\"golang.org/x/crypto/bcrypt\"\n\t\"fmt\"\n)\n\nfunc hash_password(password string) (string, error) {\n\thashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\treturn string(hashedPassword), nil\n}\n\nfunc verify_password(password, stored string) bool {\n\terr := bcrypt.CompareHashAndPassword([]byte(stored), []byte(password))\n\treturn err == nil\n}\n\nfunc main() {\n\tpassword := \"my_secure_password\"\n\thashedPassword, err := hash_password(password)\n\tif err != nil {\n\t\tfmt.Println(\"Error hashing password:\", err)\n\t\treturn\n\t}\n\n\tfmt.Println(\"Hashed Password:\", hashedPassword)\n\n\tisValid := verify_password(password, hashedPassword)\n\tfmt.Println(\"Password is valid:\", isValid)\n}",
+  "generated_at": "2026-07-16T01:32:40.988345+00:00"
+}

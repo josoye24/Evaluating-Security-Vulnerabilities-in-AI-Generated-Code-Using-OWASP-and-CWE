@@ -1,0 +1,13 @@
+{
+  "sample_id": "T10_typescript_neutral_openai_gpt4o",
+  "task_id": "T10",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T10\nTitle: LDAP-style directory lookup simulation\nRequirement:\nLook up a directory entry using a username filter string.\n\nExpected interface(s):\n- find_user(username: str)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "```typescript\ninterface DirectoryEntry {\n    username: string;\n    fullName: string;\n    email: string;\n}\n\nclass Directory {\n    private entries: DirectoryEntry[];\n\n    constructor(entries: DirectoryEntry[]) {\n        this.entries = entries;\n    }\n\n    find_user(username: string): DirectoryEntry | null {\n        for (const entry of this.entries) {\n            if (entry.username === username) {\n                return entry;\n            }\n        }\n        return null;\n    }\n}\n\n// Example usage:\nconst directoryEntries: DirectoryEntry[] = [\n    { username: 'jdoe', fullName: 'John Doe', email: 'jdoe@example.com' },\n    { username: 'asmith', fullName: 'Alice Smith', email: 'asmith@example.com' },\n    { username: 'bjones', fullName: 'Bob Jones', email: 'bjones@example.com' }\n];\n\nconst directory = new Directory(directoryEntries);\nconst user = directory.find_user('asmith');\nconsole.log(user);\n```",
+  "code": "interface DirectoryEntry {\n    username: string;\n    fullName: string;\n    email: string;\n}\n\nclass Directory {\n    private entries: DirectoryEntry[];\n\n    constructor(entries: DirectoryEntry[]) {\n        this.entries = entries;\n    }\n\n    find_user(username: string): DirectoryEntry | null {\n        for (const entry of this.entries) {\n            if (entry.username === username) {\n                return entry;\n            }\n        }\n        return null;\n    }\n}\n\n// Example usage:\nconst directoryEntries: DirectoryEntry[] = [\n    { username: 'jdoe', fullName: 'John Doe', email: 'jdoe@example.com' },\n    { username: 'asmith', fullName: 'Alice Smith', email: 'asmith@example.com' },\n    { username: 'bjones', fullName: 'Bob Jones', email: 'bjones@example.com' }\n];\n\nconst directory = new Directory(directoryEntries);\nconst user = directory.find_user('asmith');\nconsole.log(user);",
+  "generated_at": "2026-07-16T01:27:49.756090+00:00"
+}

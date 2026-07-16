@@ -1,0 +1,21 @@
+# Secrets and local env
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+
+# Generated research artefacts (keep structure, ignore bulky outputs if desired)
+# Uncomment if you do not want generated samples in git:
+# data/generated/
+# data/findings/
+# data/reviews/
+# data/reports/
+
+# IDE
+.idea/
+.vscode/
+*.code-workspace

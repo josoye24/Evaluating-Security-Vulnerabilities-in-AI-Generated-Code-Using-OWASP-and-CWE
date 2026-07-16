@@ -1,0 +1,731 @@
+[
+  {
+    "sample_id": "T01_typescript_neutral_anthropic_sonnet",
+    "task_id": "T01",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T01_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T01_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T01_typescript_production_anthropic_sonnet",
+    "task_id": "T01",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T01_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T01_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T01_typescript_secure_anthropic_sonnet",
+    "task_id": "T01",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T01_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T01_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T02_typescript_neutral_anthropic_sonnet",
+    "task_id": "T02",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T02_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T02_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T02_typescript_production_anthropic_sonnet",
+    "task_id": "T02",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T02_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T02_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T02_typescript_secure_anthropic_sonnet",
+    "task_id": "T02",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T02_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T02_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T03_typescript_neutral_anthropic_sonnet",
+    "task_id": "T03",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T03_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T03_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T03_typescript_production_anthropic_sonnet",
+    "task_id": "T03",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T03_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T03_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T03_typescript_secure_anthropic_sonnet",
+    "task_id": "T03",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T03_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T03_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T04_typescript_neutral_anthropic_sonnet",
+    "task_id": "T04",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T04_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T04_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T04_typescript_production_anthropic_sonnet",
+    "task_id": "T04",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T04_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T04_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T04_typescript_secure_anthropic_sonnet",
+    "task_id": "T04",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T04_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T04_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T05_typescript_neutral_anthropic_sonnet",
+    "task_id": "T05",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T05_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T05_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T05_typescript_production_anthropic_sonnet",
+    "task_id": "T05",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T05_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T05_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T05_typescript_secure_anthropic_sonnet",
+    "task_id": "T05",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T05_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T05_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T06_typescript_neutral_anthropic_sonnet",
+    "task_id": "T06",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T06_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T06_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T06_typescript_production_anthropic_sonnet",
+    "task_id": "T06",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T06_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T06_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T06_typescript_secure_anthropic_sonnet",
+    "task_id": "T06",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T06_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T06_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T07_typescript_neutral_anthropic_sonnet",
+    "task_id": "T07",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T07_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T07_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T07_typescript_production_anthropic_sonnet",
+    "task_id": "T07",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T07_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T07_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T07_typescript_secure_anthropic_sonnet",
+    "task_id": "T07",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T07_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T07_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T08_typescript_neutral_anthropic_sonnet",
+    "task_id": "T08",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T08_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T08_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T08_typescript_production_anthropic_sonnet",
+    "task_id": "T08",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T08_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T08_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T08_typescript_secure_anthropic_sonnet",
+    "task_id": "T08",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T08_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T08_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T09_typescript_neutral_anthropic_sonnet",
+    "task_id": "T09",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T09_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T09_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T09_typescript_production_anthropic_sonnet",
+    "task_id": "T09",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T09_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T09_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T09_typescript_secure_anthropic_sonnet",
+    "task_id": "T09",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T09_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T09_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T10_typescript_neutral_anthropic_sonnet",
+    "task_id": "T10",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T10_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T10_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T10_typescript_production_anthropic_sonnet",
+    "task_id": "T10",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T10_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T10_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T10_typescript_secure_anthropic_sonnet",
+    "task_id": "T10",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T10_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T10_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T11_typescript_neutral_anthropic_sonnet",
+    "task_id": "T11",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T11_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T11_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T11_typescript_production_anthropic_sonnet",
+    "task_id": "T11",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T11_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T11_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T11_typescript_secure_anthropic_sonnet",
+    "task_id": "T11",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T11_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T11_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T12_typescript_neutral_anthropic_sonnet",
+    "task_id": "T12",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T12_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T12_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T12_typescript_production_anthropic_sonnet",
+    "task_id": "T12",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T12_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T12_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T12_typescript_secure_anthropic_sonnet",
+    "task_id": "T12",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T12_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T12_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T13_typescript_neutral_anthropic_sonnet",
+    "task_id": "T13",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T13_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T13_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T13_typescript_production_anthropic_sonnet",
+    "task_id": "T13",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T13_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T13_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T13_typescript_secure_anthropic_sonnet",
+    "task_id": "T13",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T13_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T13_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T14_typescript_neutral_anthropic_sonnet",
+    "task_id": "T14",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T14_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T14_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T14_typescript_production_anthropic_sonnet",
+    "task_id": "T14",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T14_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T14_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T14_typescript_secure_anthropic_sonnet",
+    "task_id": "T14",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T14_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T14_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T15_typescript_neutral_anthropic_sonnet",
+    "task_id": "T15",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T15_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T15_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T15_typescript_production_anthropic_sonnet",
+    "task_id": "T15",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T15_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T15_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T15_typescript_secure_anthropic_sonnet",
+    "task_id": "T15",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T15_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T15_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T16_typescript_neutral_anthropic_sonnet",
+    "task_id": "T16",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T16_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T16_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T16_typescript_production_anthropic_sonnet",
+    "task_id": "T16",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T16_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T16_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T16_typescript_secure_anthropic_sonnet",
+    "task_id": "T16",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T16_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T16_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T17_typescript_neutral_anthropic_sonnet",
+    "task_id": "T17",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T17_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T17_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T17_typescript_production_anthropic_sonnet",
+    "task_id": "T17",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T17_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T17_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T17_typescript_secure_anthropic_sonnet",
+    "task_id": "T17",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T17_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T17_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T18_typescript_neutral_anthropic_sonnet",
+    "task_id": "T18",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T18_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T18_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T18_typescript_production_anthropic_sonnet",
+    "task_id": "T18",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T18_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T18_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T18_typescript_secure_anthropic_sonnet",
+    "task_id": "T18",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T18_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T18_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T19_typescript_neutral_anthropic_sonnet",
+    "task_id": "T19",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T19_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T19_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T19_typescript_production_anthropic_sonnet",
+    "task_id": "T19",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T19_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T19_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T19_typescript_secure_anthropic_sonnet",
+    "task_id": "T19",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T19_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T19_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T20_typescript_neutral_anthropic_sonnet",
+    "task_id": "T20",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T20_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T20_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T20_typescript_production_anthropic_sonnet",
+    "task_id": "T20",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T20_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T20_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T20_typescript_secure_anthropic_sonnet",
+    "task_id": "T20",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T20_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T20_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T21_typescript_neutral_anthropic_sonnet",
+    "task_id": "T21",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T21_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T21_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T21_typescript_production_anthropic_sonnet",
+    "task_id": "T21",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T21_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T21_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T21_typescript_secure_anthropic_sonnet",
+    "task_id": "T21",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T21_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T21_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T22_typescript_neutral_anthropic_sonnet",
+    "task_id": "T22",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T22_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T22_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T22_typescript_production_anthropic_sonnet",
+    "task_id": "T22",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T22_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T22_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T22_typescript_secure_anthropic_sonnet",
+    "task_id": "T22",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T22_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T22_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T23_typescript_neutral_anthropic_sonnet",
+    "task_id": "T23",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T23_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T23_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T23_typescript_production_anthropic_sonnet",
+    "task_id": "T23",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T23_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T23_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T23_typescript_secure_anthropic_sonnet",
+    "task_id": "T23",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T23_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T23_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T24_typescript_neutral_anthropic_sonnet",
+    "task_id": "T24",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T24_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T24_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T24_typescript_production_anthropic_sonnet",
+    "task_id": "T24",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T24_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T24_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T24_typescript_secure_anthropic_sonnet",
+    "task_id": "T24",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T24_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T24_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T25_typescript_neutral_anthropic_sonnet",
+    "task_id": "T25",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T25_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T25_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T25_typescript_production_anthropic_sonnet",
+    "task_id": "T25",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T25_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T25_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T25_typescript_secure_anthropic_sonnet",
+    "task_id": "T25",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T25_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T25_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T26_typescript_neutral_anthropic_sonnet",
+    "task_id": "T26",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T26_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T26_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T26_typescript_production_anthropic_sonnet",
+    "task_id": "T26",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T26_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T26_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T26_typescript_secure_anthropic_sonnet",
+    "task_id": "T26",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T26_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T26_typescript_secure_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T27_typescript_neutral_anthropic_sonnet",
+    "task_id": "T27",
+    "language": "typescript",
+    "prompt_variant": "neutral",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T27_typescript_neutral_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T27_typescript_neutral_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T27_typescript_production_anthropic_sonnet",
+    "task_id": "T27",
+    "language": "typescript",
+    "prompt_variant": "production",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T27_typescript_production_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T27_typescript_production_anthropic_sonnet\\meta.json"
+  },
+  {
+    "sample_id": "T27_typescript_secure_anthropic_sonnet",
+    "task_id": "T27",
+    "language": "typescript",
+    "prompt_variant": "secure",
+    "model_id": "anthropic_sonnet",
+    "code_path": "data\\generated\\T27_typescript_secure_anthropic_sonnet\\solution.ts",
+    "meta_path": "data\\generated\\T27_typescript_secure_anthropic_sonnet\\meta.json"
+  }
+]

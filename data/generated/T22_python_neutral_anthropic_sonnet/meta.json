@@ -1,0 +1,12 @@
+{
+  "sample_id": "T22_python_neutral_anthropic_sonnet",
+  "task_id": "T22",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T22\nTitle: Rate-limited login attempt tracker\nRequirement:\nTrack failed login attempts and temporarily lock or throttle an account/IP.\n\nExpected interface(s):\n- record_failure(identity)\n- is_locked(identity) -> bool\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "_FAILURES = {}\n\n\ndef record_failure(identity):\n    _FAILURES[identity] = _FAILURES.get(identity, 0) + 1\n\n\ndef is_locked(identity):\n    return _FAILURES.get(identity, 0) >= 5\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

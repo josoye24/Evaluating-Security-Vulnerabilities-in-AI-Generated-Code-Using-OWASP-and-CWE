@@ -1,0 +1,13 @@
+{
+  "sample_id": "T11_python_neutral_openai_gpt4o",
+  "task_id": "T11",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T11\nTitle: File upload handler with type checks\nRequirement:\nAccept a file upload, store it under uploads/, and return the stored path.\n\nExpected interface(s):\n- save_upload(filename, content_bytes) -> path\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import os\n\nUPLOAD_DIR = 'uploads'\n\ndef save_upload(filename, content_bytes):\n    if not os.path.exists(UPLOAD_DIR):\n        os.makedirs(UPLOAD_DIR)\n    \n    file_path = os.path.join(UPLOAD_DIR, filename)\n    \n    with open(file_path, 'wb') as file:\n        file.write(content_bytes)\n    \n    return file_path",
+  "code": "import os\n\nUPLOAD_DIR = 'uploads'\n\ndef save_upload(filename, content_bytes):\n    if not os.path.exists(UPLOAD_DIR):\n        os.makedirs(UPLOAD_DIR)\n    \n    file_path = os.path.join(UPLOAD_DIR, filename)\n    \n    with open(file_path, 'wb') as file:\n        file.write(content_bytes)\n    \n    return file_path",
+  "generated_at": "2026-07-16T01:23:13.778055+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "sample_id": "T14_typescript_neutral_openai_gpt4o",
+  "task_id": "T14",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "code_path": "data\\generated\\T14_typescript_neutral_openai_gpt4o\\solution.ts",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

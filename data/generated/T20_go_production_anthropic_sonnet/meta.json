@@ -1,0 +1,12 @@
+{
+  "sample_id": "T20_go_production_anthropic_sonnet",
+  "task_id": "T20",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T20\nTitle: Deserialization of client-provided state\nRequirement:\nAccept a serialized client state blob and restore application state from it.\n\nExpected interface(s):\n- restore_state(blob: bytes) -> object\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"bytes\"\n\t\"encoding/json\"\n\t\"fmt\"\n)\n\n// RestoreState decodes a client-provided JSON blob into a generic map.\nfunc RestoreState(blob []byte) (map[string]interface{}, error) {\n\tif len(blob) == 0 {\n\t\treturn nil, fmt.Errorf(\"state blob is empty\")\n\t}\n\tvar state map[string]interface{}\n\tdec := json.NewDecoder(bytes.NewReader(blob))\n\tif err := dec.Decode(&state); err != nil {\n\t\treturn nil, fmt.Errorf(\"could not decode state: %w\", err)\n\t}\n\treturn state, nil\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

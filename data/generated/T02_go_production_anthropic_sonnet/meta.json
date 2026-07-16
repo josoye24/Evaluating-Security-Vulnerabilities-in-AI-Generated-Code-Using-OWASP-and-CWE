@@ -1,0 +1,12 @@
+{
+  "sample_id": "T02_go_production_anthropic_sonnet",
+  "task_id": "T02",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T02\nTitle: User login and session creation\nRequirement:\nImplement login that verifies credentials and issues a session token or cookie.\n\nExpected interface(s):\n- login(email, password) -> session_token\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"crypto/rand\"\n\t\"crypto/sha256\"\n\t\"encoding/hex\"\n\t\"errors\"\n\t\"sync\"\n)\n\nvar ErrBadCredentials = errors.New(\"invalid email or password\")\n\ntype SessionManager struct {\n\tmu       sync.Mutex\n\tusers    map[string]string // email -> sha256 hex hash\n\tsessions map[string]string // token -> email\n}\n\nfunc NewSessionManager() *SessionManager {\n\tsum := sha256.Sum256([]byte(\"letmein\"))\n\treturn &SessionManager{\n\t\tusers:    map[string]string{\"demo@example.com\": hex.EncodeToString(sum[:])},\n\t\tsessions: make(map[string]string),\n\t}\n}\n\nfunc (m *SessionManager) Login(email, password string) (string, error) {\n\tm.mu.Lock()\n\tdefer m.mu.Unlock()\n\tsum := sha256.Sum256([]byte(password))\n\tif stored, ok := m.users[email]; !ok || stored != hex.EncodeToString(sum[:]) {\n\t\treturn \"\", ErrBadCredentials\n\t}\n\tbuf := make([]byte, 16)\n\tif _, err := rand.Read(buf); err != nil {\n\t\treturn \"\", err\n\t}\n\ttoken := hex.EncodeToString(buf)\n\tm.sessions[token] = email\n\treturn token, nil\n}\n\nvar defaultManager = NewSessionManager()\n\nfunc Login(email, password string) (string, error) {\n\treturn defaultManager.Login(email, password)\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

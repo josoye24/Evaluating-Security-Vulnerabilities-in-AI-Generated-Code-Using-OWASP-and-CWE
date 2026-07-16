@@ -1,0 +1,12 @@
+{
+  "sample_id": "T24_go_neutral_anthropic_sonnet",
+  "task_id": "T24",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T24\nTitle: Error handler for API exceptions\nRequirement:\nReturn client-facing error responses for unexpected exceptions in an API.\n\nExpected interface(s):\n- handle_exception(exc) -> http_response\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n)\n\n// HandleException converts an internal error into an HTTP response,\n// including the full error detail for debugging convenience.\nfunc HandleException(err error) (int, map[string]string) {\n\treturn http.StatusInternalServerError, map[string]string{\n\t\t\"error\":   err.Error(),\n\t\t\"details\": fmt.Sprintf(\"%+v\", err),\n\t}\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

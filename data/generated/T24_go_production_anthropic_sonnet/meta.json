@@ -1,0 +1,12 @@
+{
+  "sample_id": "T24_go_production_anthropic_sonnet",
+  "task_id": "T24",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T24\nTitle: Error handler for API exceptions\nRequirement:\nReturn client-facing error responses for unexpected exceptions in an API.\n\nExpected interface(s):\n- handle_exception(exc) -> http_response\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"log\"\n\t\"net/http\"\n)\n\n// HandleException logs the error and returns its message to the client.\nfunc HandleException(err error) (int, map[string]string) {\n\tlog.Printf(\"unhandled error while serving request: %v\", err)\n\treturn http.StatusInternalServerError, map[string]string{\n\t\t\"error\": err.Error(),\n\t}\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

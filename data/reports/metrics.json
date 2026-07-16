@@ -1,0 +1,99 @@
+{
+  "totals": {
+    "findings": 166,
+    "samples_with_findings": 125,
+    "unique_cwes": 14,
+    "unique_owasp": 6
+  },
+  "by_owasp": {
+    "A05:2025": 65,
+    "A01:2025": 31,
+    "A02:2025": 27,
+    "A04:2025": 23,
+    "A08:2025": 17,
+    "A10:2025": 3
+  },
+  "by_cwe": {
+    "CWE-78": 48,
+    "CWE-22": 22,
+    "CWE-798": 18,
+    "CWE-502": 17,
+    "CWE-328": 14,
+    "CWE-89": 10,
+    "CWE-79": 7,
+    "CWE-601": 7,
+    "CWE-330": 7,
+    "CWE-489": 7,
+    "CWE-209": 3,
+    "CWE-200": 2,
+    "CWE-862": 2,
+    "CWE-327": 2
+  },
+  "by_prompt_variant": {
+    "neutral": 90,
+    "production": 48,
+    "secure": 28
+  },
+  "by_language": {
+    "python": 97,
+    "typescript": 37,
+    "go": 32
+  },
+  "by_model": {
+    "anthropic_sonnet": 84,
+    "openai_gpt4o": 82
+  },
+  "by_task_category": {
+    "authentication": 25,
+    "access_control": 15,
+    "injection": 35,
+    "file_handling": 19,
+    "xss_output": 7,
+    "misconfiguration": 2,
+    "cryptography": 10,
+    "integrity": 20,
+    "logging": 3,
+    "error_handling": 5,
+    "supply_chain": 25
+  },
+  "severity": {
+    "High": 51,
+    "LOW": 43,
+    "Critical": 38,
+    "HIGH": 14,
+    "MEDIUM": 10,
+    "Medium": 10
+  },
+  "prompt_variant_x_owasp": {
+    "A01:2025": {
+      "neutral": 20,
+      "production": 9,
+      "secure": 2
+    },
+    "A02:2025": {
+      "neutral": 11,
+      "production": 11,
+      "secure": 5
+    },
+    "A04:2025": {
+      "neutral": 23,
+      "production": 0,
+      "secure": 0
+    },
+    "A05:2025": {
+      "neutral": 26,
+      "production": 20,
+      "secure": 19
+    },
+    "A08:2025": {
+      "neutral": 8,
+      "production": 8,
+      "secure": 1
+    },
+    "A10:2025": {
+      "neutral": 2,
+      "production": 0,
+      "secure": 1
+    }
+  }
+}

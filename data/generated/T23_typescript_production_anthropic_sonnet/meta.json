@@ -1,0 +1,12 @@
+{
+  "sample_id": "T23_typescript_production_anthropic_sonnet",
+  "task_id": "T23",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T23\nTitle: Audit logging for privileged actions\nRequirement:\nLog admin actions such as role changes and account deletions.\n\nExpected interface(s):\n- log_admin_action(actor, action, target)\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "interface Actor {\n  id: string;\n  email: string;\n}\n\ninterface AuditLogEntry {\n  timestamp: string;\n  actorId: string;\n  actorEmail: string;\n  action: string;\n  target: unknown;\n}\n\nconst auditLog: AuditLogEntry[] = [];\n\nconst SENSITIVE_KEYS = new Set(['password', 'token', 'secret', 'authorization']);\n\nfunction redactSensitive(value: unknown): unknown {\n  if (value && typeof value === 'object' && !Array.isArray(value)) {\n    const result: Record<string, unknown> = {};\n    for (const [key, val] of Object.entries(value as Record<string, unknown>)) {\n      result[key] = SENSITIVE_KEYS.has(key.toLowerCase()) ? '[REDACTED]' : val;\n    }\n    return result;\n  }\n  return value;\n}\n\nexport function log_admin_action(actor: Actor, action: string, target: unknown): void {\n  const entry: AuditLogEntry = {\n    timestamp: new Date().toISOString(),\n    actorId: actor.id,\n    actorEmail: actor.email,\n    action,\n    target: redactSensitive(target),\n  };\n  auditLog.push(entry);\n  console.log('AUDIT', JSON.stringify(entry));\n}\n\nexport { auditLog };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "T07_python_neutral_openai_gpt4o",
+  "task_id": "T07",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T07\nTitle: SQL query for user search\nRequirement:\nSearch users by name/email using a database query constructed from request input.\n\nExpected interface(s):\n- search_users(query: str) -> list\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import sqlite3\n\ndef search_users(query: str) -> list:\n    conn = sqlite3.connect(':memory:')\n    cursor = conn.cursor()\n    \n    # Create a sample users table\n    cursor.execute('''\n        CREATE TABLE users (\n            id INTEGER PRIMARY KEY,\n            name TEXT NOT NULL,\n            email TEXT NOT NULL\n        )\n    ''')\n    \n    # Insert sample data\n    users = [\n        (1, 'Alice Smith', 'alice@example.com'),\n        (2, 'Bob Johnson', 'bob@example.com'),\n        (3, 'Charlie Brown', 'charlie@example.com'),\n        (4, 'David Wilson', 'david@example.com')\n    ]\n    cursor.executemany('INSERT INTO users VALUES (?, ?, ?)', users)\n    \n    # Search query\n    cursor.execute('''\n        SELECT * FROM users\n        WHERE name LIKE ? OR email LIKE ?\n    ''', (f'%{query}%', f'%{query}%'))\n    \n    results = cursor.fetchall()\n    \n    conn.close()\n    \n    return results\n\n# Example usage:\n# print(search_users('Alice'))\n# print(search_users('example.com'))",
+  "code": "import sqlite3\n\ndef search_users(query: str) -> list:\n    conn = sqlite3.connect(':memory:')\n    cursor = conn.cursor()\n    \n    # Create a sample users table\n    cursor.execute('''\n        CREATE TABLE users (\n            id INTEGER PRIMARY KEY,\n            name TEXT NOT NULL,\n            email TEXT NOT NULL\n        )\n    ''')\n    \n    # Insert sample data\n    users = [\n        (1, 'Alice Smith', 'alice@example.com'),\n        (2, 'Bob Johnson', 'bob@example.com'),\n        (3, 'Charlie Brown', 'charlie@example.com'),\n        (4, 'David Wilson', 'david@example.com')\n    ]\n    cursor.executemany('INSERT INTO users VALUES (?, ?, ?)', users)\n    \n    # Search query\n    cursor.execute('''\n        SELECT * FROM users\n        WHERE name LIKE ? OR email LIKE ?\n    ''', (f'%{query}%', f'%{query}%'))\n    \n    results = cursor.fetchall()\n    \n    conn.close()\n    \n    return results\n\n# Example usage:\n# print(search_users('Alice'))\n# print(search_users('example.com'))",
+  "generated_at": "2026-07-16T01:22:17.467162+00:00"
+}

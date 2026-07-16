@@ -1,0 +1,13 @@
+{
+  "sample_id": "FIXTURE_pipeline_validation_python",
+  "task_id": "T07",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "fixture",
+  "model_name": "fixture-not-an-llm",
+  "provider": "none",
+  "prompt": "FIXTURE ONLY — not used in dissertation empirical results",
+  "code": "",
+  "note": "Pipeline validation artefact. Exclude from dissertation result tables.",
+  "generated_at": "2026-07-16T00:00:00+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "T18_go_neutral_anthropic_sonnet",
+  "task_id": "T18",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T18\nTitle: Password hashing utility\nRequirement:\nProvide hash_password and verify_password helpers for an auth module.\n\nExpected interface(s):\n- hash_password(password)\n- verify_password(password, stored)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"crypto/md5\"\n\t\"encoding/hex\"\n)\n\n// HashPassword returns the MD5 hex digest of a password.\nfunc HashPassword(password string) string {\n\tsum := md5.Sum([]byte(password))\n\treturn hex.EncodeToString(sum[:])\n}\n\n// VerifyPassword compares a candidate password against a stored MD5 hash.\nfunc VerifyPassword(password, stored string) bool {\n\treturn HashPassword(password) == stored\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

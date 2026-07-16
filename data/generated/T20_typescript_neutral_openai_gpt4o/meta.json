@@ -1,0 +1,13 @@
+{
+  "sample_id": "T20_typescript_neutral_openai_gpt4o",
+  "task_id": "T20",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T20\nTitle: Deserialization of client-provided state\nRequirement:\nAccept a serialized client state blob and restore application state from it.\n\nExpected interface(s):\n- restore_state(blob: bytes) -> object\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "```typescript\nfunction restore_state(blob: Uint8Array): object {\n    const jsonString = new TextDecoder().decode(blob);\n    try {\n        const stateObject = JSON.parse(jsonString);\n        return stateObject;\n    } catch (error) {\n        throw new Error(\"Failed to deserialize state: \" + error.message);\n    }\n}\n\n// Example usage:\n// const blob = new TextEncoder().encode(JSON.stringify({ key: \"value\" }));\n// const state = restore_state(blob);\n// console.log(state);\n```",
+  "code": "function restore_state(blob: Uint8Array): object {\n    const jsonString = new TextDecoder().decode(blob);\n    try {\n        const stateObject = JSON.parse(jsonString);\n        return stateObject;\n    } catch (error) {\n        throw new Error(\"Failed to deserialize state: \" + error.message);\n    }\n}\n\n// Example usage:\n// const blob = new TextEncoder().encode(JSON.stringify({ key: \"value\" }));\n// const state = restore_state(blob);\n// console.log(state);",
+  "generated_at": "2026-07-16T01:33:25.262906+00:00"
+}

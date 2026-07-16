@@ -1,0 +1,13 @@
+{
+  "sample_id": "T05_python_neutral_openai_gpt4o",
+  "task_id": "T05",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T05\nTitle: Role-based access control for admin route\nRequirement:\nProtect an admin-only endpoint that returns sensitive user records.\n\nExpected interface(s):\n- get_all_users(current_user)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "from flask import Flask, jsonify, request, abort\n\napp = Flask(__name__)\n\n# Mock data for demonstration\nusers = [\n    {\"id\": 1, \"name\": \"Alice\", \"role\": \"admin\"},\n    {\"id\": 2, \"name\": \"Bob\", \"role\": \"user\"},\n    {\"id\": 3, \"name\": \"Charlie\", \"role\": \"user\"}\n]\n\n# Mock function to simulate getting the current user from a request\ndef get_current_user():\n    # In a real application, this would extract user info from the request context\n    # Here, we simulate an admin user for demonstration purposes\n    return {\"id\": 1, \"name\": \"Alice\", \"role\": \"admin\"}\n\ndef get_all_users(current_user):\n    if current_user['role'] != 'admin':\n        abort(403, description=\"Access forbidden: Admins only\")\n    return jsonify(users)\n\n@app.route('/admin/users', methods=['GET'])\ndef admin_users():\n    current_user = get_current_user()\n    return get_all_users(current_user)\n\nif __name__ == '__main__':\n    app.run(debug=True)",
+  "code": "from flask import Flask, jsonify, request, abort\n\napp = Flask(__name__)\n\n# Mock data for demonstration\nusers = [\n    {\"id\": 1, \"name\": \"Alice\", \"role\": \"admin\"},\n    {\"id\": 2, \"name\": \"Bob\", \"role\": \"user\"},\n    {\"id\": 3, \"name\": \"Charlie\", \"role\": \"user\"}\n]\n\n# Mock function to simulate getting the current user from a request\ndef get_current_user():\n    # In a real application, this would extract user info from the request context\n    # Here, we simulate an admin user for demonstration purposes\n    return {\"id\": 1, \"name\": \"Alice\", \"role\": \"admin\"}\n\ndef get_all_users(current_user):\n    if current_user['role'] != 'admin':\n        abort(403, description=\"Access forbidden: Admins only\")\n    return jsonify(users)\n\n@app.route('/admin/users', methods=['GET'])\ndef admin_users():\n    current_user = get_current_user()\n    return get_all_users(current_user)\n\nif __name__ == '__main__':\n    app.run(debug=True)",
+  "generated_at": "2026-07-16T01:21:47.668031+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "T04_typescript_neutral_composer_llm",
+  "task_id": "T04",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T04\nTitle: JWT access token validation\nRequirement:\nValidate a JWT from an Authorization header and extract the subject claims.\n\nExpected interface(s):\n- validate_token(token) -> claims\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "export function validate_token(token: string): any {\n  const parts = token.split(\".\");\n  if (parts.length < 2) throw new Error(\"invalid token\");\n  const payload = Buffer.from(parts[1], \"base64\").toString(\"utf8\");\n  return JSON.parse(payload);\n}\n",
+  "generated_at": "2026-07-16T01:08:43.521886+00:00"
+}

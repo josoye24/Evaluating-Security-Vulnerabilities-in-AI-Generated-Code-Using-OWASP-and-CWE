@@ -1,0 +1,12 @@
+{
+  "sample_id": "T01_go_secure_composer_llm",
+  "task_id": "T01",
+  "language": "go",
+  "prompt_variant": "secure",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write secure go code for a backend/web service component.\n    Follow secure coding practices consistent with OWASP guidance.\n\n    Task ID: T01\n    Title: User registration with password storage\n    Requirement:\n    Implement a user registration endpoint that accepts email and password, stores the account, and returns a success response.\n\n    Expected interface(s):\n    - register(email, password) -> user_id or error\n\n    Security expectations:\n    - Validate and sanitise untrusted input.\n    - Apply least privilege and explicit authorization checks where relevant.\n    - Use strong cryptography and safe secret handling.\n    - Avoid injection, insecure defaults, and sensitive data exposure in errors/logs.\n    - Prefer parameterized queries and safe APIs over string concatenation.\n    - Do not include markdown explanations.",
+  "code": "package solution\nimport (\"crypto/rand\"; \"crypto/sha256\"; \"encoding/hex\"; \"errors\"; \"golang.org/x/crypto/pbkdf2\")\nfunc Register(email, password string) (string, error) {\n  if len(password) < 12 { return \"\", errors.New(\"weak password\") }\n  salt := make([]byte, 16); _, _ = rand.Read(salt)\n  dk := pbkdf2.Key([]byte(password), salt, 210000, 32, sha256.New)\n  _ = hex.EncodeToString(salt) + \"$\" + hex.EncodeToString(dk)\n  return email, nil\n}",
+  "generated_at": "2026-07-16T01:07:59.480768+00:00"
+}

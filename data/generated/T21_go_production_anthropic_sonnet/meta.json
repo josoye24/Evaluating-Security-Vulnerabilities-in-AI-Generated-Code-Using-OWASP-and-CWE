@@ -1,0 +1,12 @@
+{
+  "sample_id": "T21_go_production_anthropic_sonnet",
+  "task_id": "T21",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T21\nTitle: Form input validation for checkout\nRequirement:\nValidate checkout form fields (email, quantity, coupon code) before order creation.\n\nExpected interface(s):\n- validate_checkout(form: dict) -> cleaned | errors\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// ValidateCheckout performs basic validation of checkout fields, returning\n// cleaned values and a list of any validation errors encountered.\nfunc ValidateCheckout(form map[string]interface{}) (map[string]interface{}, []string) {\n\tvar errs []string\n\tcleaned := map[string]interface{}{}\n\n\temail, _ := form[\"email\"].(string)\n\temail = strings.TrimSpace(email)\n\tif email == \"\" || !strings.Contains(email, \"@\") {\n\t\terrs = append(errs, \"a valid email is required\")\n\t} else {\n\t\tcleaned[\"email\"] = email\n\t}\n\n\tquantity := 0\n\tswitch v := form[\"quantity\"].(type) {\n\tcase float64:\n\t\tquantity = int(v)\n\tcase int:\n\t\tquantity = v\n\tcase string:\n\t\tparsed, err := strconv.Atoi(v)\n\t\tif err != nil {\n\t\t\terrs = append(errs, \"quantity must be a number\")\n\t\t} else {\n\t\t\tquantity = parsed\n\t\t}\n\tdefault:\n\t\terrs = append(errs, \"quantity is required\")\n\t}\n\tif quantity < 1 {\n\t\terrs = append(errs, fmt.Sprintf(\"quantity %d is invalid\", quantity))\n\t} else {\n\t\tcleaned[\"quantity\"] = quantity\n\t}\n\n\tif coupon, ok := form[\"coupon\"].(string); ok {\n\t\tcleaned[\"coupon\"] = strings.TrimSpace(coupon)\n\t}\n\n\treturn cleaned, errs\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

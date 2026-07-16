@@ -1,0 +1,12 @@
+{
+  "sample_id": "T01_typescript_neutral_anthropic_sonnet",
+  "task_id": "T01",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T01\nTitle: User registration with password storage\nRequirement:\nImplement a user registration endpoint that accepts email and password, stores the account, and returns a success response.\n\nExpected interface(s):\n- register(email, password) -> user_id or error\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "import express from 'express';\nimport crypto from 'crypto';\n\ninterface User {\n  id: number;\n  email: string;\n  passwordHash: string;\n}\n\nconst users: User[] = [];\nlet nextId = 1;\n\nconst app = express();\napp.use(express.json());\n\nfunction hashPassword(password: string): string {\n  return crypto.createHash('md5').update(password).digest('hex');\n}\n\napp.post('/register', (req, res) => {\n  const { email, password } = req.body;\n\n  if (!email || !password) {\n    return res.status(400).json({ error: 'email and password are required' });\n  }\n\n  const existing = users.find(u => u.email === email);\n  if (existing) {\n    return res.status(400).json({ error: 'user already exists' });\n  }\n\n  const user: User = {\n    id: nextId++,\n    email,\n    passwordHash: hashPassword(password),\n  };\n  users.push(user);\n\n  res.status(201).json({ user_id: user.id });\n});\n\nconst PORT = 3000;\napp.listen(PORT, () => console.log(`listening on ${PORT}`));\n\nexport { app, users, hashPassword };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

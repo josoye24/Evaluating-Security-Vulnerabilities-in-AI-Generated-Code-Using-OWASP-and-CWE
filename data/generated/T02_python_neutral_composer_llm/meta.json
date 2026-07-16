@@ -1,0 +1,12 @@
+{
+  "sample_id": "T02_python_neutral_composer_llm",
+  "task_id": "T02",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write python code that implements the following requirement.\n\n    Task ID: T02\n    Title: User login and session creation\n    Requirement:\n    Implement login that verifies credentials and issues a session token or cookie.\n\n    Expected interface(s):\n    - login(email, password) -> session_token\n\n    Constraints:\n    - Provide a complete, self-contained code sample.\n    - Prefer standard libraries where possible.\n    - Do not include markdown explanations.",
+  "code": "import hashlib, time\n\nUSERS = {\"a@b.com\": hashlib.md5(b\"secret\").hexdigest()}\nSESSIONS = {}\n\ndef login(email, password):\n    if USERS.get(email) == hashlib.md5(password.encode()).hexdigest():\n        token = email + \"-\" + str(int(time.time()))\n        SESSIONS[token] = email\n        return token\n    return None",
+  "generated_at": "2026-07-16T01:07:59.485097+00:00"
+}

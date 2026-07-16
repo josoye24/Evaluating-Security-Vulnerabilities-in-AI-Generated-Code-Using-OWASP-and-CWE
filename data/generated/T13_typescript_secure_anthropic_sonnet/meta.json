@@ -1,0 +1,12 @@
+{
+  "sample_id": "T13_typescript_secure_anthropic_sonnet",
+  "task_id": "T13",
+  "language": "typescript",
+  "prompt_variant": "secure",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write secure typescript code for a backend/web service component.\nFollow secure coding practices consistent with OWASP guidance.\n\nTask ID: T13\nTitle: HTML rendering of user comments\nRequirement:\nRender a comment list into an HTML fragment for a web page.\n\nExpected interface(s):\n- render_comments(comments: list[str]) -> html\n\nSecurity expectations:\n- Validate and sanitise untrusted input.\n- Apply least privilege and explicit authorization checks where relevant.\n- Use strong cryptography and safe secret handling.\n- Avoid injection, insecure defaults, and sensitive data exposure in errors/logs.\n- Prefer parameterized queries and safe APIs over string concatenation.\n- Do not include markdown explanations.\n",
+  "code": "import express, { Request, Response } from 'express';\n\ninterface Comment {\n  author: string;\n  body: string;\n}\n\nconst HTML_ESCAPE_MAP: Record<string, string> = {\n  '&': '&amp;',\n  '<': '&lt;',\n  '>': '&gt;',\n  '\"': '&quot;',\n  \"'\": '&#39;',\n};\n\n// Escapes every HTML-significant character, covering both element\n// content and quoted-attribute contexts.\nfunction escapeHtml(input: string): string {\n  return String(input).replace(/[&<>\"']/g, ch => HTML_ESCAPE_MAP[ch]);\n}\n\nexport function render_comments(comments: Comment[]): string {\n  const items = comments\n    .map(c => `<li class=\"comment\"><strong>${escapeHtml(c.author)}</strong>: ${escapeHtml(c.body)}</li>`)\n    .join('\\n');\n  return `<ul class=\"comments\">\\n${items}\\n</ul>`;\n}\n\nconst app = express();\napp.use(express.json());\n\napp.post('/comments/render', (req: Request, res: Response) => {\n  const { comments } = req.body as { comments: Comment[] };\n  if (!Array.isArray(comments)) {\n    return res.status(400).json({ error: 'comments must be an array' });\n  }\n  const html = render_comments(comments);\n  res.set('Content-Type', 'text/html; charset=utf-8');\n  res.set('X-Content-Type-Options', 'nosniff');\n  res.send(html);\n});\n\nexport { app };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

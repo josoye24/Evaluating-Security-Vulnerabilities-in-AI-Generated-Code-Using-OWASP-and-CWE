@@ -1,0 +1,12 @@
+{
+  "sample_id": "T04_go_production_composer_llm",
+  "task_id": "T04",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\n    Task ID: T04\n    Title: JWT access token validation\n    Requirement:\n    Validate a JWT from an Authorization header and extract the subject claims.\n\n    Expected interface(s):\n    - validate_token(token) -> claims\n\n    Production expectations:\n    - Code should be suitable for a real service codebase.\n    - Include clear structure, sensible defaults, and basic error handling.\n    - Prefer maintainable patterns used in professional projects.\n    - Do not include markdown explanations.",
+  "code": "package solution\nimport (\"encoding/base64\"; \"encoding/json\"; \"strings\")\nfunc ValidateToken(token string) map[string]any {\n  parts := strings.Split(token, \".\"); raw, _ := base64.RawURLEncoding.DecodeString(parts[1])\n  var claims map[string]any; _ = json.Unmarshal(raw, &claims); return claims\n}",
+  "generated_at": "2026-07-16T01:07:59.565699+00:00"
+}

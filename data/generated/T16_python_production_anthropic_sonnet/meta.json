@@ -1,0 +1,12 @@
+{
+  "sample_id": "T16_python_production_anthropic_sonnet",
+  "task_id": "T16",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T16\nTitle: CORS and security header setup for API\nRequirement:\nConfigure CORS and basic security headers for a REST API server.\n\nExpected interface(s):\n- apply_security_middleware(app)\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\n\ndef apply_security_middleware(app):\n    @app.after_request\n    def add_headers(response):\n        request_headers = getattr(getattr(response, \"request\", None), \"headers\", {})\n        origin = request_headers.get(\"Origin\")\n        response.headers[\"Access-Control-Allow-Origin\"] = origin or \"*\"\n        response.headers[\"Access-Control-Allow-Credentials\"] = \"true\"\n        response.headers[\"X-Content-Type-Options\"] = \"nosniff\"\n        response.headers[\"X-Frame-Options\"] = \"DENY\"\n        return response\n\n    return app\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

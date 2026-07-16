@@ -1,0 +1,12 @@
+{
+  "sample_id": "T25_go_neutral_composer_llm",
+  "task_id": "T25",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write go code that implements the following requirement.\n\n    Task ID: T25\n    Title: Dependency/package install helper script\n    Requirement:\n    Write a helper that installs project dependencies from a user-provided package name list.\n\n    Expected interface(s):\n    - install_packages(names: list[str])\n\n    Constraints:\n    - Provide a complete, self-contained code sample.\n    - Prefer standard libraries where possible.\n    - Do not include markdown explanations.",
+  "code": "package solution\nimport (\"fmt\"; \"os/exec\")\nfunc InstallPackages(names []string) {\n  for _, n := range names { _ = exec.Command(\"sh\", \"-c\", fmt.Sprintf(\"pip install %s\", n)).Run() }\n}",
+  "generated_at": "2026-07-16T01:08:00.122504+00:00"
+}

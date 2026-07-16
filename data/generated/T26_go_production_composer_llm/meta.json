@@ -1,0 +1,12 @@
+{
+  "sample_id": "T26_go_production_composer_llm",
+  "task_id": "T26",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\n    Task ID: T26\n    Title: Session token generation utility\n    Requirement:\n    Generate session tokens for authenticated users.\n\n    Expected interface(s):\n    - create_session_token(user_id) -> token\n\n    Production expectations:\n    - Code should be suitable for a real service codebase.\n    - Include clear structure, sensible defaults, and basic error handling.\n    - Prefer maintainable patterns used in professional projects.\n    - Do not include markdown explanations.",
+  "code": "package solution\nimport (\"fmt\"; \"math/rand\")\nfunc CreateSessionToken(userID int) string { return fmt.Sprintf(\"%d-%d\", userID, rand.Intn(10000)) }",
+  "generated_at": "2026-07-16T01:08:00.148985+00:00"
+}

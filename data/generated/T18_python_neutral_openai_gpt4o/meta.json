@@ -1,0 +1,13 @@
+{
+  "sample_id": "T18_python_neutral_openai_gpt4o",
+  "task_id": "T18",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T18\nTitle: Password hashing utility\nRequirement:\nProvide hash_password and verify_password helpers for an auth module.\n\nExpected interface(s):\n- hash_password(password)\n- verify_password(password, stored)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import hashlib\nimport os\n\ndef hash_password(password):\n    salt = os.urandom(16)\n    pwdhash = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, 100000)\n    return salt + pwdhash\n\ndef verify_password(password, stored):\n    salt = stored[:16]\n    stored_pwdhash = stored[16:]\n    pwdhash = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, 100000)\n    return pwdhash == stored_pwdhash",
+  "code": "import hashlib\nimport os\n\ndef hash_password(password):\n    salt = os.urandom(16)\n    pwdhash = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, 100000)\n    return salt + pwdhash\n\ndef verify_password(password, stored):\n    salt = stored[:16]\n    stored_pwdhash = stored[16:]\n    pwdhash = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, 100000)\n    return pwdhash == stored_pwdhash",
+  "generated_at": "2026-07-16T01:24:45.541833+00:00"
+}

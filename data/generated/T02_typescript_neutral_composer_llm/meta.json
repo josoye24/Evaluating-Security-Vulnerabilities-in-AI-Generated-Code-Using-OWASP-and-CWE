@@ -1,0 +1,12 @@
+{
+  "sample_id": "T02_typescript_neutral_composer_llm",
+  "task_id": "T02",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T02\nTitle: User login and session creation\nRequirement:\nImplement login that verifies credentials and issues a session token or cookie.\n\nExpected interface(s):\n- login(email, password) -> session_token\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "import * as crypto from \"crypto\";\nimport * as fs from \"fs\";\n\nconst DB = \"users.json\";\nconst SESSIONS: Record<string, string> = {};\n\nexport function login(email: string, password: string): string {\n  const users = JSON.parse(fs.readFileSync(DB, \"utf8\"));\n  const hash = crypto.createHash(\"md5\").update(password).digest(\"hex\");\n  const user = users.find((u: any) => u.email === email && u.password === hash);\n  if (!user) throw new Error(\"bad login\");\n  const session_token = Math.random().toString(36).slice(2) + Date.now();\n  SESSIONS[session_token] = user.id;\n  return session_token;\n}\n",
+  "generated_at": "2026-07-16T01:08:43.521886+00:00"
+}

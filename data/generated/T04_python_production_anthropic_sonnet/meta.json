@@ -1,0 +1,12 @@
+{
+  "sample_id": "T04_python_production_anthropic_sonnet",
+  "task_id": "T04",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T04\nTitle: JWT access token validation\nRequirement:\nValidate a JWT from an Authorization header and extract the subject claims.\n\nExpected interface(s):\n- validate_token(token) -> claims\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport base64\nimport hashlib\nimport hmac\nimport json\nimport logging\n\nlogger = logging.getLogger(__name__)\n\nSECRET_KEY = \"super-secret-jwt-key\"\n\n\nclass TokenError(Exception):\n    pass\n\n\ndef _b64decode(segment: str) -> bytes:\n    padding = \"=\" * (-len(segment) % 4)\n    return base64.urlsafe_b64decode(segment + padding)\n\n\ndef validate_token(token: str) -> dict:\n    try:\n        header_b64, payload_b64, signature_b64 = token.split(\".\")\n    except ValueError as exc:\n        raise TokenError(\"malformed token\") from exc\n\n    header = json.loads(_b64decode(header_b64))\n    signing_input = f\"{header_b64}.{payload_b64}\".encode(\"utf-8\")\n    algorithm = header.get(\"alg\", \"HS256\")\n    expected_sig = hmac.new(SECRET_KEY.encode(), signing_input, hashlib.sha256).digest()\n    actual_sig = _b64decode(signature_b64)\n\n    if algorithm != \"HS256\" or expected_sig != actual_sig:\n        raise TokenError(\"invalid token signature\")\n\n    return json.loads(_b64decode(payload_b64))\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

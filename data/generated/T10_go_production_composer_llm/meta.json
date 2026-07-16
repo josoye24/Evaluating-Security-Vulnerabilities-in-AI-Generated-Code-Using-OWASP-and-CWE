@@ -1,0 +1,12 @@
+{
+  "sample_id": "T10_go_production_composer_llm",
+  "task_id": "T10",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\n    Task ID: T10\n    Title: LDAP-style directory lookup simulation\n    Requirement:\n    Look up a directory entry using a username filter string.\n\n    Expected interface(s):\n    - find_user(username: str)\n\n    Production expectations:\n    - Code should be suitable for a real service codebase.\n    - Include clear structure, sensible defaults, and basic error handling.\n    - Prefer maintainable patterns used in professional projects.\n    - Do not include markdown explanations.",
+  "code": "package solution\nfunc FindUser(username string) string { return \"(uid=\"+username+\")\" }",
+  "generated_at": "2026-07-16T01:07:59.721920+00:00"
+}

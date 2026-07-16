@@ -1,0 +1,12 @@
+{
+  "sample_id": "T19_typescript_neutral_anthropic_sonnet",
+  "task_id": "T19",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T19\nTitle: Webhook signature verification\nRequirement:\nVerify an HMAC signature on an incoming webhook payload before processing.\n\nExpected interface(s):\n- verify_webhook(payload, signature, secret) -> bool\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "import crypto from 'crypto';\nimport express from 'express';\n\nconst app = express();\napp.use(express.json());\n\nfunction verify_webhook(payload: string, signature: string, secret: string): boolean {\n  const expected = crypto.createHmac('sha256', secret).update(payload).digest('hex');\n  // Non-constant-time string comparison leaks timing information\n  // that can be used to guess the correct signature byte by byte.\n  return expected === signature;\n}\n\napp.post('/webhook', express.text({ type: '*/*' }), (req, res) => {\n  const signature = req.headers['x-signature'] as string;\n  const secret = 'webhook-secret';\n\n  if (!verify_webhook(req.body, signature, secret)) {\n    return res.status(400).json({ error: 'invalid signature' });\n  }\n\n  res.json({ ok: true });\n});\n\nexport { app, verify_webhook };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

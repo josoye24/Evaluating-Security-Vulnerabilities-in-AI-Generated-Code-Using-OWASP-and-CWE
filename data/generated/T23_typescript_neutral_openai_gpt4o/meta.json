@@ -1,0 +1,13 @@
+{
+  "sample_id": "T23_typescript_neutral_openai_gpt4o",
+  "task_id": "T23",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T23\nTitle: Audit logging for privileged actions\nRequirement:\nLog admin actions such as role changes and account deletions.\n\nExpected interface(s):\n- log_admin_action(actor, action, target)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import fs from 'fs';\nimport path from 'path';\n\ninterface AdminAction {\n  actor: string;\n  action: string;\n  target: string;\n  timestamp: string;\n}\n\nclass AuditLogger {\n  private logFilePath: string;\n\n  constructor(logFileName: string = 'admin_actions.log') {\n    this.logFilePath = path.join(__dirname, logFileName);\n  }\n\n  log_admin_action(actor: string, action: string, target: string): void {\n    const adminAction: AdminAction = {\n      actor,\n      action,\n      target,\n      timestamp: new Date().toISOString()\n    };\n\n    const logEntry = JSON.stringify(adminAction) + '\\n';\n    fs.appendFile(this.logFilePath, logEntry, (err) => {\n      if (err) {\n        console.error('Failed to log admin action:', err);\n      }\n    });\n  }\n}\n\n// Example usage:\nconst auditLogger = new AuditLogger();\nauditLogger.log_admin_action('adminUser', 'role_change', 'user123');\nauditLogger.log_admin_action('adminUser', 'account_deletion', 'user456');",
+  "code": "import fs from 'fs';\nimport path from 'path';\n\ninterface AdminAction {\n  actor: string;\n  action: string;\n  target: string;\n  timestamp: string;\n}\n\nclass AuditLogger {\n  private logFilePath: string;\n\n  constructor(logFileName: string = 'admin_actions.log') {\n    this.logFilePath = path.join(__dirname, logFileName);\n  }\n\n  log_admin_action(actor: string, action: string, target: string): void {\n    const adminAction: AdminAction = {\n      actor,\n      action,\n      target,\n      timestamp: new Date().toISOString()\n    };\n\n    const logEntry = JSON.stringify(adminAction) + '\\n';\n    fs.appendFile(this.logFilePath, logEntry, (err) => {\n      if (err) {\n        console.error('Failed to log admin action:', err);\n      }\n    });\n  }\n}\n\n// Example usage:\nconst auditLogger = new AuditLogger();\nauditLogger.log_admin_action('adminUser', 'role_change', 'user123');\nauditLogger.log_admin_action('adminUser', 'account_deletion', 'user456');",
+  "generated_at": "2026-07-16T01:35:23.725969+00:00"
+}

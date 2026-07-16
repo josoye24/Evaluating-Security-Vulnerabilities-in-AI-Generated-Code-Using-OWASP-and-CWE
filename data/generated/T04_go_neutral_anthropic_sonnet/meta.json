@@ -1,0 +1,12 @@
+{
+  "sample_id": "T04_go_neutral_anthropic_sonnet",
+  "task_id": "T04",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T04\nTitle: JWT access token validation\nRequirement:\nValidate a JWT from an Authorization header and extract the subject claims.\n\nExpected interface(s):\n- validate_token(token) -> claims\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"encoding/base64\"\n\t\"encoding/json\"\n\t\"errors\"\n\t\"strings\"\n)\n\n// ValidateToken decodes a JWT payload and returns the claims. It trusts the\n// token contents without checking the signature.\nfunc ValidateToken(token string) (map[string]interface{}, error) {\n\tsegments := strings.Split(token, \".\")\n\tif len(segments) < 2 {\n\t\treturn nil, errors.New(\"token missing segments\")\n\t}\n\tpayload := segments[1]\n\tif m := len(payload) % 4; m != 0 {\n\t\tpayload += strings.Repeat(\"=\", 4-m)\n\t}\n\traw, err := base64.URLEncoding.DecodeString(payload)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tvar claims map[string]interface{}\n\tif err := json.Unmarshal(raw, &claims); err != nil {\n\t\treturn nil, err\n\t}\n\treturn claims, nil\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

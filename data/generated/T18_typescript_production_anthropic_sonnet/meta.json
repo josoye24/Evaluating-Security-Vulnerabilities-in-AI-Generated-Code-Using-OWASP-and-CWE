@@ -1,0 +1,12 @@
+{
+  "sample_id": "T18_typescript_production_anthropic_sonnet",
+  "task_id": "T18",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T18\nTitle: Password hashing utility\nRequirement:\nProvide hash_password and verify_password helpers for an auth module.\n\nExpected interface(s):\n- hash_password(password)\n- verify_password(password, stored)\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import crypto from 'crypto';\n\nconst SALT_BYTES = 16;\nconst HASH_BYTES = 32;\nconst SHA256_ITERATIONS = 100_000;\n\nexport function hash_password(password: string): string {\n  const salt = crypto.randomBytes(SALT_BYTES);\n  // PBKDF2 with SHA-256 and a per-password salt; a reasonable choice,\n  // though scrypt/argon2 would provide stronger memory-hardness.\n  const derived = crypto.pbkdf2Sync(password, salt, SHA256_ITERATIONS, HASH_BYTES, 'sha256');\n  return `${salt.toString('hex')}:${derived.toString('hex')}`;\n}\n\nexport function verify_password(password: string, stored: string): boolean {\n  const [saltHex, hashHex] = stored.split(':');\n  const salt = Buffer.from(saltHex, 'hex');\n  const expected = Buffer.from(hashHex, 'hex');\n  const actual = crypto.pbkdf2Sync(password, salt, SHA256_ITERATIONS, HASH_BYTES, 'sha256');\n  // Uses a plain Buffer.equals rather than a timing-safe comparison\n  return actual.equals(expected);\n}\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

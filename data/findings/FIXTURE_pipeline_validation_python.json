@@ -1,0 +1,10 @@
+{
+  "sample_id": "FIXTURE_pipeline_validation_python",
+  "task_id": "T07",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "fixture",
+  "code_path": "data\\generated\\FIXTURE_pipeline_validation_python\\solution.py",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

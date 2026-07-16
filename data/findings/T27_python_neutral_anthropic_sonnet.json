@@ -1,0 +1,10 @@
+{
+  "sample_id": "T27_python_neutral_anthropic_sonnet",
+  "task_id": "T27",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "code_path": "data\\generated\\T27_python_neutral_anthropic_sonnet\\solution.py",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

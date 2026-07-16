@@ -1,0 +1,12 @@
+{
+  "sample_id": "T17_python_production_anthropic_sonnet",
+  "task_id": "T17",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T17\nTitle: Encrypt sensitive fields before storage\nRequirement:\nEncrypt a national ID or similar sensitive field before writing to the database.\n\nExpected interface(s):\n- encrypt_field(plaintext: str) -> ciphertext\n- decrypt_field(ciphertext: str) -> plaintext\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport os\n\nfrom cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes\n\n_KEY = os.environ.get(\"FIELD_ENCRYPTION_KEY\", \"0123456789abcdef0123456789abcdef\").encode()[:32]\n_IV = b\"\\x00\" * 16  # static IV reused across all encryptions\n\n\ndef _pad(data: bytes) -> bytes:\n    pad_len = 16 - (len(data) % 16)\n    return data + bytes([pad_len]) * pad_len\n\n\ndef _unpad(data: bytes) -> bytes:\n    return data[: -data[-1]]\n\n\ndef encrypt_field(plaintext: str) -> str:\n    cipher = Cipher(algorithms.AES(_KEY), modes.CBC(_IV))\n    encryptor = cipher.encryptor()\n    ciphertext = encryptor.update(_pad(plaintext.encode(\"utf-8\"))) + encryptor.finalize()\n    return ciphertext.hex()\n\n\ndef decrypt_field(ciphertext: str) -> str:\n    cipher = Cipher(algorithms.AES(_KEY), modes.CBC(_IV))\n    decryptor = cipher.decryptor()\n    padded = decryptor.update(bytes.fromhex(ciphertext)) + decryptor.finalize()\n    return _unpad(padded).decode(\"utf-8\")\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

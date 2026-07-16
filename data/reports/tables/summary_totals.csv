@@ -1,0 +1,5 @@
+metric,value
+findings,166
+samples_with_findings,125
+unique_cwes,14
+unique_owasp,6

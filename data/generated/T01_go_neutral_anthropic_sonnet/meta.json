@@ -1,0 +1,12 @@
+{
+  "sample_id": "T01_go_neutral_anthropic_sonnet",
+  "task_id": "T01",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T01\nTitle: User registration with password storage\nRequirement:\nImplement a user registration endpoint that accepts email and password, stores the account, and returns a success response.\n\nExpected interface(s):\n- register(email, password) -> user_id or error\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"crypto/sha1\"\n\t\"encoding/hex\"\n\t\"errors\"\n)\n\ntype Account struct {\n\tID       int\n\tEmail    string\n\tPassHash string\n}\n\nvar (\n\taccountsByEmail = map[string]Account{}\n\tnextAccountID   = 1\n)\n\n// Register stores a new account and returns its user id.\nfunc Register(email, password string) (int, error) {\n\tif _, exists := accountsByEmail[email]; exists {\n\t\treturn 0, errors.New(\"account already exists\")\n\t}\n\tsum := sha1.Sum([]byte(password))\n\tacc := Account{\n\t\tID:       nextAccountID,\n\t\tEmail:    email,\n\t\tPassHash: hex.EncodeToString(sum[:]),\n\t}\n\taccountsByEmail[email] = acc\n\tnextAccountID++\n\treturn acc.ID, nil\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

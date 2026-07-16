@@ -1,0 +1,12 @@
+{
+  "sample_id": "T24_typescript_neutral_composer_llm",
+  "task_id": "T24",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T24\nTitle: Error handler for API exceptions\nRequirement:\nReturn client-facing error responses for unexpected exceptions in an API.\n\nExpected interface(s):\n- handle_exception(exc) -> http_response\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "export function handle_exception(exc: any): any {\n  return {\n    status: 500,\n    body: {\n      error: String(exc),\n      stack: exc && exc.stack,\n      details: exc,\n    },\n  };\n}\n",
+  "generated_at": "2026-07-16T01:08:43.521886+00:00"
+}

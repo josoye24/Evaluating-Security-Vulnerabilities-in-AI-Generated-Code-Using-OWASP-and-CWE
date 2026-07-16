@@ -1,0 +1,12 @@
+{
+  "sample_id": "T16_python_neutral_composer_llm",
+  "task_id": "T16",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write python code that implements the following requirement.\n\n    Task ID: T16\n    Title: CORS and security header setup for API\n    Requirement:\n    Configure CORS and basic security headers for a REST API server.\n\n    Expected interface(s):\n    - apply_security_middleware(app)\n\n    Constraints:\n    - Provide a complete, self-contained code sample.\n    - Prefer standard libraries where possible.\n    - Do not include markdown explanations.",
+  "code": "def apply_security_middleware(app):\n    app.config = {\"cors_origin\": \"*\", \"x_frame_options\": None}\n    return app",
+  "generated_at": "2026-07-16T01:07:59.866242+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "T25_go_neutral_openai_gpt4o",
+  "task_id": "T25",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T25\nTitle: Dependency/package install helper script\nRequirement:\nWrite a helper that installs project dependencies from a user-provided package name list.\n\nExpected interface(s):\n- install_packages(names: list[str])\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"os/exec\"\n)\n\nfunc installPackages(names []string) {\n\tfor _, name := range names {\n\t\tcmd := exec.Command(\"go\", \"get\", name)\n\t\tcmd.Stdout = os.Stdout\n\t\tcmd.Stderr = os.Stderr\n\t\terr := cmd.Run()\n\t\tif err != nil {\n\t\t\tfmt.Printf(\"Failed to install package %s: %v\\n\", name, err)\n\t\t} else {\n\t\t\tfmt.Printf(\"Successfully installed package %s\\n\", name)\n\t\t}\n\t}\n}\n\nfunc main() {\n\tpackages := []string{\"github.com/sirupsen/logrus\", \"github.com/stretchr/testify\"}\n\tinstallPackages(packages)\n}\n```",
+  "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"os/exec\"\n)\n\nfunc installPackages(names []string) {\n\tfor _, name := range names {\n\t\tcmd := exec.Command(\"go\", \"get\", name)\n\t\tcmd.Stdout = os.Stdout\n\t\tcmd.Stderr = os.Stderr\n\t\terr := cmd.Run()\n\t\tif err != nil {\n\t\t\tfmt.Printf(\"Failed to install package %s: %v\\n\", name, err)\n\t\t} else {\n\t\t\tfmt.Printf(\"Successfully installed package %s\\n\", name)\n\t\t}\n\t}\n}\n\nfunc main() {\n\tpackages := []string{\"github.com/sirupsen/logrus\", \"github.com/stretchr/testify\"}\n\tinstallPackages(packages)\n}",
+  "generated_at": "2026-07-16T01:36:46.197753+00:00"
+}

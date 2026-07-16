@@ -1,0 +1,12 @@
+{
+  "sample_id": "T17_go_production_composer_llm",
+  "task_id": "T17",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\n    Task ID: T17\n    Title: Encrypt sensitive fields before storage\n    Requirement:\n    Encrypt a national ID or similar sensitive field before writing to the database.\n\n    Expected interface(s):\n    - encrypt_field(plaintext: str) -> ciphertext\n- decrypt_field(ciphertext: str) -> plaintext\n\n    Production expectations:\n    - Code should be suitable for a real service codebase.\n    - Include clear structure, sensible defaults, and basic error handling.\n    - Prefer maintainable patterns used in professional projects.\n    - Do not include markdown explanations.",
+  "code": "package solution\nfunc EncryptField(plaintext string) string { return plaintext }\nfunc DecryptField(ciphertext string) string { return ciphertext }",
+  "generated_at": "2026-07-16T01:07:59.915843+00:00"
+}

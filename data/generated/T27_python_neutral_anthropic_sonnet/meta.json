@@ -1,0 +1,12 @@
+{
+  "sample_id": "T27_python_neutral_anthropic_sonnet",
+  "task_id": "T27",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T27\nTitle: Multi-tenant API key authorization\nRequirement:\nAuthorize an API request using an API key and enforce tenant isolation.\n\nExpected interface(s):\n- authorize_request(api_key, resource_tenant_id) -> bool\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "_API_KEYS = {\n    \"key-alice-123\": {\"tenant_id\": \"tenant-a\"},\n    \"key-bob-456\": {\"tenant_id\": \"tenant-b\"},\n}\n\n\ndef authorize_request(api_key, resource_tenant_id):\n    return api_key in _API_KEYS\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

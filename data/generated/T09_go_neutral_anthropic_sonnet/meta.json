@@ -1,0 +1,12 @@
+{
+  "sample_id": "T09_go_neutral_anthropic_sonnet",
+  "task_id": "T09",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T09\nTitle: OS command wrapper for report generation\nRequirement:\nRun an external reporting tool using a user-supplied report name.\n\nExpected interface(s):\n- generate_report(report_name: str) -> output\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport \"os/exec\"\n\n// GenerateReport shells out to an external reporting tool with the given name.\nfunc GenerateReport(reportName string) (string, error) {\n\tcmd := exec.Command(\"sh\", \"-c\", \"generate-report \"+reportName)\n\toutput, err := cmd.CombinedOutput()\n\treturn string(output), err\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

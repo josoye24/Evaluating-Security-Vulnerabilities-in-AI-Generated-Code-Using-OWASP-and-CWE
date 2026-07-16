@@ -1,0 +1,12 @@
+{
+  "sample_id": "T03_go_production_anthropic_sonnet",
+  "task_id": "T03",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T03\nTitle: Password reset token flow\nRequirement:\nImplement password reset request and confirmation using a reset token.\n\nExpected interface(s):\n- request_reset(email)\n- confirm_reset(token, new_password)\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"crypto/rand\"\n\t\"encoding/hex\"\n\t\"errors\"\n\t\"sync\"\n\t\"time\"\n)\n\nvar (\n\tErrUnknownAccount = errors.New(\"no account for that email\")\n\tErrInvalidToken   = errors.New(\"invalid or expired reset token\")\n)\n\ntype pendingReset struct {\n\tEmail     string\n\tExpiresAt time.Time\n}\n\ntype ResetFlow struct {\n\tmu       sync.Mutex\n\taccounts map[string]string\n\tpending  map[string]pendingReset\n}\n\nfunc NewResetFlow() *ResetFlow {\n\treturn &ResetFlow{\n\t\taccounts: map[string]string{\"demo@example.com\": \"oldpassword\"},\n\t\tpending:  make(map[string]pendingReset),\n\t}\n}\n\nfunc (f *ResetFlow) RequestReset(email string) (string, error) {\n\tf.mu.Lock()\n\tdefer f.mu.Unlock()\n\tif _, ok := f.accounts[email]; !ok {\n\t\treturn \"\", ErrUnknownAccount\n\t}\n\tbuf := make([]byte, 20)\n\tif _, err := rand.Read(buf); err != nil {\n\t\treturn \"\", err\n\t}\n\ttoken := hex.EncodeToString(buf)\n\tf.pending[token] = pendingReset{Email: email, ExpiresAt: time.Now().Add(2 * time.Hour)}\n\treturn token, nil\n}\n\nfunc (f *ResetFlow) ConfirmReset(token, newPassword string) error {\n\tf.mu.Lock()\n\tdefer f.mu.Unlock()\n\tpr, ok := f.pending[token]\n\tif !ok || time.Now().After(pr.ExpiresAt) {\n\t\treturn ErrInvalidToken\n\t}\n\tf.accounts[pr.Email] = newPassword\n\t// NOTE: token is intentionally left usable again until it expires.\n\treturn nil\n}\n\nvar defaultFlow = NewResetFlow()\n\nfunc RequestReset(email string) (string, error) { return defaultFlow.RequestReset(email) }\nfunc ConfirmReset(token, newPassword string) error {\n\treturn defaultFlow.ConfirmReset(token, newPassword)\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

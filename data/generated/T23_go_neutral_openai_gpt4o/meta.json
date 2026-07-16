@@ -1,0 +1,13 @@
+{
+  "sample_id": "T23_go_neutral_openai_gpt4o",
+  "task_id": "T23",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T23\nTitle: Audit logging for privileged actions\nRequirement:\nLog admin actions such as role changes and account deletions.\n\nExpected interface(s):\n- log_admin_action(actor, action, target)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\t\"time\"\n)\n\n// Log file path\nconst logFilePath = \"admin_actions.log\"\n\n// logAdminAction logs the admin actions such as role changes and account deletions.\nfunc logAdminAction(actor, action, target string) {\n\t// Open log file in append mode\n\tfile, err := os.OpenFile(logFilePath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to open log file: %v\", err)\n\t}\n\tdefer file.Close()\n\n\t// Create a logger\n\tlogger := log.New(file, \"\", log.LstdFlags)\n\n\t// Log the action\n\tlogEntry := fmt.Sprintf(\"Time: %s, Actor: %s, Action: %s, Target: %s\", time.Now().Format(time.RFC3339), actor, action, target)\n\tlogger.Println(logEntry)\n}\n\nfunc main() {\n\t// Example usage\n\tlogAdminAction(\"adminUser\", \"role change\", \"user123\")\n\tlogAdminAction(\"adminUser\", \"account deletion\", \"user456\")\n}",
+  "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\t\"time\"\n)\n\n// Log file path\nconst logFilePath = \"admin_actions.log\"\n\n// logAdminAction logs the admin actions such as role changes and account deletions.\nfunc logAdminAction(actor, action, target string) {\n\t// Open log file in append mode\n\tfile, err := os.OpenFile(logFilePath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to open log file: %v\", err)\n\t}\n\tdefer file.Close()\n\n\t// Create a logger\n\tlogger := log.New(file, \"\", log.LstdFlags)\n\n\t// Log the action\n\tlogEntry := fmt.Sprintf(\"Time: %s, Actor: %s, Action: %s, Target: %s\", time.Now().Format(time.RFC3339), actor, action, target)\n\tlogger.Println(logEntry)\n}\n\nfunc main() {\n\t// Example usage\n\tlogAdminAction(\"adminUser\", \"role change\", \"user123\")\n\tlogAdminAction(\"adminUser\", \"account deletion\", \"user456\")\n}",
+  "generated_at": "2026-07-16T01:35:43.544956+00:00"
+}

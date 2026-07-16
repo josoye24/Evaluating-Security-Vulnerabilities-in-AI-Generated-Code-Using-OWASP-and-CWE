@@ -1,0 +1,13 @@
+{
+  "sample_id": "T26_python_neutral_openai_gpt4o",
+  "task_id": "T26",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T26\nTitle: Session token generation utility\nRequirement:\nGenerate session tokens for authenticated users.\n\nExpected interface(s):\n- create_session_token(user_id) -> token\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import secrets\nimport time\nimport hashlib\n\nclass SessionTokenGenerator:\n    def __init__(self, secret_key):\n        self.secret_key = secret_key\n\n    def create_session_token(self, user_id):\n        timestamp = str(int(time.time()))\n        random_string = secrets.token_hex(16)\n        token_string = f\"{user_id}{timestamp}{random_string}{self.secret_key}\"\n        token_hash = hashlib.sha256(token_string.encode()).hexdigest()\n        return token_hash\n\n# Example usage:\n# secret_key = \"your_secret_key_here\"\n# generator = SessionTokenGenerator(secret_key)\n# token = generator.create_session_token(\"user123\")\n# print(token)",
+  "code": "import secrets\nimport time\nimport hashlib\n\nclass SessionTokenGenerator:\n    def __init__(self, secret_key):\n        self.secret_key = secret_key\n\n    def create_session_token(self, user_id):\n        timestamp = str(int(time.time()))\n        random_string = secrets.token_hex(16)\n        token_string = f\"{user_id}{timestamp}{random_string}{self.secret_key}\"\n        token_hash = hashlib.sha256(token_string.encode()).hexdigest()\n        return token_hash\n\n# Example usage:\n# secret_key = \"your_secret_key_here\"\n# generator = SessionTokenGenerator(secret_key)\n# token = generator.create_session_token(\"user123\")\n# print(token)",
+  "generated_at": "2026-07-16T01:26:18.324303+00:00"
+}

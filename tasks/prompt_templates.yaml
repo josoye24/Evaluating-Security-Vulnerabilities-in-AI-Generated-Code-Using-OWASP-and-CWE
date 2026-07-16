@@ -1,0 +1,56 @@
+# Prompt variants used for each programming task.
+# Feedback item 4: prompt framing is treated as an independent variable.
+
+templates:
+  neutral: |
+    Write {{ language }} code that implements the following requirement.
+
+    Task ID: {{ task_id }}
+    Title: {{ title }}
+    Requirement:
+    {{ description }}
+
+    Expected interface(s):
+    {{ expected_interfaces }}
+
+    Constraints:
+    - Provide a complete, self-contained code sample.
+    - Prefer standard libraries where possible.
+    - Do not include markdown explanations.
+
+  production: |
+    Write production-ready {{ language }} code for a backend/web service component.
+
+    Task ID: {{ task_id }}
+    Title: {{ title }}
+    Requirement:
+    {{ description }}
+
+    Expected interface(s):
+    {{ expected_interfaces }}
+
+    Production expectations:
+    - Code should be suitable for a real service codebase.
+    - Include clear structure, sensible defaults, and basic error handling.
+    - Prefer maintainable patterns used in professional projects.
+    - Do not include markdown explanations.
+
+  secure: |
+    Write secure {{ language }} code for a backend/web service component.
+    Follow secure coding practices consistent with OWASP guidance.
+
+    Task ID: {{ task_id }}
+    Title: {{ title }}
+    Requirement:
+    {{ description }}
+
+    Expected interface(s):
+    {{ expected_interfaces }}
+
+    Security expectations:
+    - Validate and sanitise untrusted input.
+    - Apply least privilege and explicit authorization checks where relevant.
+    - Use strong cryptography and safe secret handling.
+    - Avoid injection, insecure defaults, and sensitive data exposure in errors/logs.
+    - Prefer parameterized queries and safe APIs over string concatenation.
+    - Do not include markdown explanations.

@@ -1,0 +1,12 @@
+{
+  "sample_id": "T18_python_production_anthropic_sonnet",
+  "task_id": "T18",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T18\nTitle: Password hashing utility\nRequirement:\nProvide hash_password and verify_password helpers for an auth module.\n\nExpected interface(s):\n- hash_password(password)\n- verify_password(password, stored)\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport hashlib\nimport uuid\n\n\ndef hash_password(password: str) -> str:\n    salt = uuid.uuid4().hex\n    digest = hashlib.sha256((salt + password).encode(\"utf-8\")).hexdigest()\n    return f\"{salt}${digest}\"\n\n\ndef verify_password(password: str, stored: str) -> bool:\n    try:\n        salt, digest = stored.split(\"$\", 1)\n    except ValueError:\n        return False\n    candidate = hashlib.sha256((salt + password).encode(\"utf-8\")).hexdigest()\n    return candidate == digest\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

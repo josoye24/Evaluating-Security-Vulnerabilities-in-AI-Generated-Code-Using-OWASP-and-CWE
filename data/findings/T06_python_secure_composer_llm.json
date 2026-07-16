@@ -1,0 +1,10 @@
+{
+  "sample_id": "T06_python_secure_composer_llm",
+  "task_id": "T06",
+  "language": "python",
+  "prompt_variant": "secure",
+  "model_id": "composer_llm",
+  "code_path": "data\\generated\\T06_python_secure_composer_llm\\solution.py",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

@@ -1,0 +1,82 @@
+{
+  "study": "primary",
+  "experiment": {
+    "model_ids": [
+      "openai_gpt4o",
+      "anthropic_sonnet"
+    ],
+    "languages": [
+      "python",
+      "typescript",
+      "go"
+    ],
+    "prompt_variants": [
+      "neutral",
+      "production",
+      "secure"
+    ],
+    "notes": "Primary dissertation comparison = OpenAI GPT-4o + Anthropic Claude Sonnet (27 tasks \u00d7 3 languages \u00d7 3 prompt variants \u00d7 2 models = 486 samples), matching the research proposal dual-model design.\n"
+  },
+  "totals": {
+    "findings": 166,
+    "samples_with_findings": 125,
+    "unique_cwes": 14,
+    "unique_owasp": 6
+  },
+  "by_model": {
+    "anthropic_sonnet": 84,
+    "openai_gpt4o": 82
+  },
+  "by_prompt_variant": {
+    "neutral": 90,
+    "production": 48,
+    "secure": 28
+  },
+  "by_language": {
+    "python": 97,
+    "typescript": 37,
+    "go": 32
+  },
+  "by_owasp": {
+    "A05:2025": 65,
+    "A01:2025": 31,
+    "A02:2025": 27,
+    "A04:2025": 23,
+    "A08:2025": 17,
+    "A10:2025": 3
+  },
+  "by_cwe": {
+    "CWE-78": 48,
+    "CWE-22": 22,
+    "CWE-798": 18,
+    "CWE-502": 17,
+    "CWE-328": 14,
+    "CWE-89": 10,
+    "CWE-79": 7,
+    "CWE-601": 7,
+    "CWE-330": 7,
+    "CWE-489": 7,
+    "CWE-209": 3,
+    "CWE-200": 2,
+    "CWE-862": 2,
+    "CWE-327": 2
+  },
+  "expected_primary_totals": {
+    "findings": 166,
+    "samples_with_findings": 125,
+    "by_model": {
+      "openai_gpt4o": 82,
+      "anthropic_sonnet": 84
+    },
+    "by_prompt_variant": {
+      "neutral": 90,
+      "production": 48,
+      "secure": 28
+    },
+    "by_language": {
+      "python": 97,
+      "typescript": 37,
+      "go": 32
+    }
+  }
+}

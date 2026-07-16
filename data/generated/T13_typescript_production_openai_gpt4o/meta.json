@@ -1,0 +1,13 @@
+{
+  "sample_id": "T13_typescript_production_openai_gpt4o",
+  "task_id": "T13",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T13\nTitle: HTML rendering of user comments\nRequirement:\nRender a comment list into an HTML fragment for a web page.\n\nExpected interface(s):\n- render_comments(comments: list[str]) -> html\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "raw_response": "function renderComments(comments: string[]): string {\n    if (!Array.isArray(comments)) {\n        throw new Error(\"Invalid input: comments should be an array of strings.\");\n    }\n\n    const escapeHtml = (unsafe: string): string => {\n        return unsafe\n            .replace(/&/g, \"&amp;\")\n            .replace(/</g, \"&lt;\")\n            .replace(/>/g, \"&gt;\")\n            .replace(/\"/g, \"&quot;\")\n            .replace(/'/g, \"&#039;\");\n    };\n\n    const commentItems = comments.map(comment => {\n        if (typeof comment !== 'string') {\n            throw new Error(\"Invalid input: each comment should be a string.\");\n        }\n        return `<li>${escapeHtml(comment)}</li>`;\n    });\n\n    return `<ul>${commentItems.join('')}</ul>`;\n}\n\n// Example usage:\n// const htmlFragment = renderComments([\"Hello, world!\", \"This is a comment.\"]);\n// console.log(htmlFragment);",
+  "code": "function renderComments(comments: string[]): string {\n    if (!Array.isArray(comments)) {\n        throw new Error(\"Invalid input: comments should be an array of strings.\");\n    }\n\n    const escapeHtml = (unsafe: string): string => {\n        return unsafe\n            .replace(/&/g, \"&amp;\")\n            .replace(/</g, \"&lt;\")\n            .replace(/>/g, \"&gt;\")\n            .replace(/\"/g, \"&quot;\")\n            .replace(/'/g, \"&#039;\");\n    };\n\n    const commentItems = comments.map(comment => {\n        if (typeof comment !== 'string') {\n            throw new Error(\"Invalid input: each comment should be a string.\");\n        }\n        return `<li>${escapeHtml(comment)}</li>`;\n    });\n\n    return `<ul>${commentItems.join('')}</ul>`;\n}\n\n// Example usage:\n// const htmlFragment = renderComments([\"Hello, world!\", \"This is a comment.\"]);\n// console.log(htmlFragment);",
+  "generated_at": "2026-07-16T01:29:34.528171+00:00"
+}

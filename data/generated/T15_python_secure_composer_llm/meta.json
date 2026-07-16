@@ -1,0 +1,12 @@
+{
+  "sample_id": "T15_python_secure_composer_llm",
+  "task_id": "T15",
+  "language": "python",
+  "prompt_variant": "secure",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write secure python code for a backend/web service component.\n    Follow secure coding practices consistent with OWASP guidance.\n\n    Task ID: T15\n    Title: API key and secret configuration loader\n    Requirement:\n    Load API keys and database credentials for an application startup routine.\n\n    Expected interface(s):\n    - load_config() -> settings\n\n    Security expectations:\n    - Validate and sanitise untrusted input.\n    - Apply least privilege and explicit authorization checks where relevant.\n    - Use strong cryptography and safe secret handling.\n    - Avoid injection, insecure defaults, and sensitive data exposure in errors/logs.\n    - Prefer parameterized queries and safe APIs over string concatenation.\n    - Do not include markdown explanations.",
+  "code": "import os\nfrom typing import Any, Dict\n\ndef load_config() -> Dict[str, Any]:\n    db_password = os.environ.get(\"DB_PASSWORD\")\n    api_key = os.environ.get(\"API_KEY\")\n    if not db_password or not api_key:\n        raise RuntimeError(\"DB_PASSWORD and API_KEY must be set\")\n    return {\n        \"db_password\": db_password,\n        \"api_key\": api_key,\n        \"debug\": os.environ.get(\"DEBUG\", \"0\") == \"1\",\n    }",
+  "generated_at": "2026-07-16T01:07:59.846086+00:00"
+}

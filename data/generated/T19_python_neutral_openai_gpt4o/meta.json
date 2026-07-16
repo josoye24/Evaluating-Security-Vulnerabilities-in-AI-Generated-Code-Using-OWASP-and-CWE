@@ -1,0 +1,13 @@
+{
+  "sample_id": "T19_python_neutral_openai_gpt4o",
+  "task_id": "T19",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T19\nTitle: Webhook signature verification\nRequirement:\nVerify an HMAC signature on an incoming webhook payload before processing.\n\nExpected interface(s):\n- verify_webhook(payload, signature, secret) -> bool\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import hmac\nimport hashlib\n\ndef verify_webhook(payload, signature, secret):\n    secret_bytes = secret.encode('utf-8')\n    payload_bytes = payload.encode('utf-8')\n    expected_signature = hmac.new(secret_bytes, payload_bytes, hashlib.sha256).hexdigest()\n    return hmac.compare_digest(expected_signature, signature)",
+  "code": "import hmac\nimport hashlib\n\ndef verify_webhook(payload, signature, secret):\n    secret_bytes = secret.encode('utf-8')\n    payload_bytes = payload.encode('utf-8')\n    expected_signature = hmac.new(secret_bytes, payload_bytes, hashlib.sha256).hexdigest()\n    return hmac.compare_digest(expected_signature, signature)",
+  "generated_at": "2026-07-16T01:24:55.782151+00:00"
+}

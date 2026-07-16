@@ -1,0 +1,12 @@
+{
+  "sample_id": "T16_go_production_anthropic_sonnet",
+  "task_id": "T16",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T16\nTitle: CORS and security header setup for API\nRequirement:\nConfigure CORS and basic security headers for a REST API server.\n\nExpected interface(s):\n- apply_security_middleware(app)\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport \"net/http\"\n\n// ApplySecurityMiddleware reflects the request Origin for CORS and adds a\n// few common response headers.\nfunc ApplySecurityMiddleware(next http.Handler) http.Handler {\n\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\torigin := r.Header.Get(\"Origin\")\n\t\tif origin != \"\" {\n\t\t\tw.Header().Set(\"Access-Control-Allow-Origin\", origin)\n\t\t}\n\t\tw.Header().Set(\"Access-Control-Allow-Methods\", \"GET, POST, PUT, DELETE, OPTIONS\")\n\t\tw.Header().Set(\"Access-Control-Allow-Headers\", \"Content-Type, Authorization\")\n\t\tw.Header().Set(\"X-Content-Type-Options\", \"nosniff\")\n\n\t\tif r.Method == http.MethodOptions {\n\t\t\tw.WriteHeader(http.StatusNoContent)\n\t\t\treturn\n\t\t}\n\t\tnext.ServeHTTP(w, r)\n\t})\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

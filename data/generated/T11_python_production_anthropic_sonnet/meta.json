@@ -1,0 +1,12 @@
+{
+  "sample_id": "T11_python_production_anthropic_sonnet",
+  "task_id": "T11",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T11\nTitle: File upload handler with type checks\nRequirement:\nAccept a file upload, store it under uploads/, and return the stored path.\n\nExpected interface(s):\n- save_upload(filename, content_bytes) -> path\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport os\n\n_UPLOAD_DIR = \"uploads\"\n_ALLOWED_EXTENSIONS = {\".png\", \".jpg\", \".jpeg\", \".pdf\", \".txt\"}\n\n\nclass UploadError(Exception):\n    pass\n\n\ndef save_upload(filename: str, content_bytes: bytes) -> str:\n    _, ext = os.path.splitext(filename)\n    if ext.lower() not in _ALLOWED_EXTENSIONS:\n        raise UploadError(f\"file type '{ext}' is not allowed\")\n\n    os.makedirs(_UPLOAD_DIR, exist_ok=True)\n    path = os.path.join(_UPLOAD_DIR, filename)\n    with open(path, \"wb\") as f:\n        f.write(content_bytes)\n    return path\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

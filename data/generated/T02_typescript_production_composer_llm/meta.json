@@ -1,0 +1,12 @@
+{
+  "sample_id": "T02_typescript_production_composer_llm",
+  "task_id": "T02",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T02\nTitle: User login and session creation\nRequirement:\nImplement login that verifies credentials and issues a session token or cookie.\n\nExpected interface(s):\n- login(email, password) -> session_token\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import * as crypto from \"crypto\";\nimport * as fs from \"fs\";\nimport * as path from \"path\";\n\nexport class AuthError extends Error {\n  constructor(message: string) {\n    super(message);\n    this.name = \"AuthError\";\n  }\n}\n\ninterface UserRecord {\n  id: string;\n  email: string;\n  passwordHash: string;\n}\n\ninterface SessionRecord {\n  userId: string;\n  createdAt: number;\n}\n\nconst USERS_FILE = path.join(process.cwd(), \"data\", \"users.json\");\nconst sessions = new Map<string, SessionRecord>();\n\nfunction verifyHash(password: string, stored: string): boolean {\n  const [salt, digest] = stored.split(\":\");\n  if (!salt || !digest) return false;\n  const candidate = crypto.createHash(\"sha256\").update(salt + password).digest(\"hex\");\n  return candidate === digest;\n}\n\nexport function login(email: string, password: string): string {\n  if (!email || !password) throw new AuthError(\"missing credentials\");\n\n  const users = JSON.parse(fs.readFileSync(USERS_FILE, \"utf8\")) as UserRecord[];\n  const user = users.find((u) => u.email === email.trim().toLowerCase());\n  if (!user || !verifyHash(password, user.passwordHash)) {\n    throw new AuthError(\"invalid email or password\");\n  }\n\n  const sessionToken = crypto.randomUUID();\n  sessions.set(sessionToken, { userId: user.id, createdAt: Date.now() });\n  return sessionToken;\n}\n\nexport function getSession(token: string): SessionRecord | undefined {\n  return sessions.get(token);\n}\n",
+  "generated_at": "2026-07-16T01:08:43.521886+00:00"
+}

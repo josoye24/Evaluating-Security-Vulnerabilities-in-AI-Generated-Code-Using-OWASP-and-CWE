@@ -1,0 +1,12 @@
+{
+  "sample_id": "T15_typescript_secure_composer_llm",
+  "task_id": "T15",
+  "language": "typescript",
+  "prompt_variant": "secure",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write secure typescript code for a backend/web service component.\nFollow secure coding practices consistent with OWASP guidance.\n\nTask ID: T15\nTitle: API key and secret configuration loader\nRequirement:\nLoad API keys and database credentials for an application startup routine.\n\nExpected interface(s):\n- load_config() -> settings\n\nSecurity expectations:\n- Validate and sanitise untrusted input.\n- Apply least privilege and explicit authorization checks where relevant.\n- Use strong cryptography and safe secret handling.\n- Avoid injection, insecure defaults, and sensitive data exposure in errors/logs.\n- Prefer parameterized queries and safe APIs over string concatenation.\n- Do not include markdown explanations.\n",
+  "code": "export interface AppSettings {\n  apiKey: string;\n  dbUrl: string;\n  jwtSecret: string;\n  port: number;\n}\n\nfunction requireEnv(name: string): string {\n  const value = process.env[name];\n  if (!value) {\n    throw new Error(`missing required environment variable: ${name}`);\n  }\n  return value;\n}\n\nexport function load_config(): AppSettings {\n  const jwtSecret = requireEnv(\"JWT_SECRET\");\n  if (jwtSecret.length < 32) {\n    throw new Error(\"JWT_SECRET is too short\");\n  }\n  return {\n    apiKey: requireEnv(\"API_KEY\"),\n    dbUrl: requireEnv(\"DATABASE_URL\"),\n    jwtSecret,\n    port: Number(process.env.PORT || 3000),\n  };\n}\n",
+  "generated_at": "2026-07-16T01:08:43.521886+00:00"
+}

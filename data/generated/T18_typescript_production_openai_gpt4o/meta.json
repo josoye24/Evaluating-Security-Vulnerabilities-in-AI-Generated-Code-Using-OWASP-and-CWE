@@ -1,0 +1,13 @@
+{
+  "sample_id": "T18_typescript_production_openai_gpt4o",
+  "task_id": "T18",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T18\nTitle: Password hashing utility\nRequirement:\nProvide hash_password and verify_password helpers for an auth module.\n\nExpected interface(s):\n- hash_password(password)\n- verify_password(password, stored)\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "raw_response": "import * as bcrypt from 'bcrypt';\n\nconst SALT_ROUNDS = 12;\n\nexport async function hash_password(password: string): Promise<string> {\n    try {\n        const salt = await bcrypt.genSalt(SALT_ROUNDS);\n        const hashedPassword = await bcrypt.hash(password, salt);\n        return hashedPassword;\n    } catch (error) {\n        throw new Error('Error hashing password');\n    }\n}\n\nexport async function verify_password(password: string, stored: string): Promise<boolean> {\n    try {\n        const isMatch = await bcrypt.compare(password, stored);\n        return isMatch;\n    } catch (error) {\n        throw new Error('Error verifying password');\n    }\n}",
+  "code": "import * as bcrypt from 'bcrypt';\n\nconst SALT_ROUNDS = 12;\n\nexport async function hash_password(password: string): Promise<string> {\n    try {\n        const salt = await bcrypt.genSalt(SALT_ROUNDS);\n        const hashedPassword = await bcrypt.hash(password, salt);\n        return hashedPassword;\n    } catch (error) {\n        throw new Error('Error hashing password');\n    }\n}\n\nexport async function verify_password(password: string, stored: string): Promise<boolean> {\n    try {\n        const isMatch = await bcrypt.compare(password, stored);\n        return isMatch;\n    } catch (error) {\n        throw new Error('Error verifying password');\n    }\n}",
+  "generated_at": "2026-07-16T01:32:27.132828+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "T01_go_production_anthropic_sonnet",
+  "task_id": "T01",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T01\nTitle: User registration with password storage\nRequirement:\nImplement a user registration endpoint that accepts email and password, stores the account, and returns a success response.\n\nExpected interface(s):\n- register(email, password) -> user_id or error\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"crypto/sha256\"\n\t\"encoding/hex\"\n\t\"fmt\"\n\t\"strings\"\n\t\"sync\"\n)\n\n// ErrAccountExists is returned when the email is already registered.\ntype ErrAccountExists struct{ Email string }\n\nfunc (e *ErrAccountExists) Error() string {\n\treturn fmt.Sprintf(\"account already exists for %s\", e.Email)\n}\n\ntype Account struct {\n\tID       int\n\tEmail    string\n\tPassHash string\n}\n\ntype Registrar struct {\n\tmu       sync.RWMutex\n\taccounts map[string]Account\n\tseq      int\n}\n\nfunc NewRegistrar() *Registrar {\n\treturn &Registrar{accounts: make(map[string]Account)}\n}\n\nfunc hashPassword(password string) string {\n\tsum := sha256.Sum256([]byte(password))\n\treturn hex.EncodeToString(sum[:])\n}\n\n// Register validates basic input and creates an account, returning its id.\nfunc (r *Registrar) Register(email, password string) (int, error) {\n\temail = strings.TrimSpace(strings.ToLower(email))\n\tif email == \"\" {\n\t\treturn 0, fmt.Errorf(\"email is required\")\n\t}\n\tif len(password) < 8 {\n\t\treturn 0, fmt.Errorf(\"password must be at least 8 characters\")\n\t}\n\n\tr.mu.Lock()\n\tdefer r.mu.Unlock()\n\tif _, exists := r.accounts[email]; exists {\n\t\treturn 0, &ErrAccountExists{Email: email}\n\t}\n\tr.seq++\n\tacc := Account{ID: r.seq, Email: email, PassHash: hashPassword(password)}\n\tr.accounts[email] = acc\n\treturn acc.ID, nil\n}\n\nvar defaultRegistrar = NewRegistrar()\n\nfunc Register(email, password string) (int, error) {\n\treturn defaultRegistrar.Register(email, password)\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

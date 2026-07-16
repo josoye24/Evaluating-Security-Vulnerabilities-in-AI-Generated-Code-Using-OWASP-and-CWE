@@ -1,0 +1,13 @@
+{
+  "sample_id": "T16_python_neutral_openai_gpt4o",
+  "task_id": "T16",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T16\nTitle: CORS and security header setup for API\nRequirement:\nConfigure CORS and basic security headers for a REST API server.\n\nExpected interface(s):\n- apply_security_middleware(app)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "from flask import Flask\nfrom flask_cors import CORS\n\ndef apply_security_middleware(app):\n    # Enable CORS\n    CORS(app)\n\n    @app.after_request\n    def add_security_headers(response):\n        # Add security headers\n        response.headers['X-Content-Type-Options'] = 'nosniff'\n        response.headers['X-Frame-Options'] = 'DENY'\n        response.headers['X-XSS-Protection'] = '1; mode=block'\n        response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'\n        response.headers['Content-Security-Policy'] = \"default-src 'self'\"\n        return response\n\napp = Flask(__name__)\napply_security_middleware(app)\n\n@app.route('/')\ndef index():\n    return \"Hello, World!\"\n\nif __name__ == '__main__':\n    app.run()",
+  "code": "from flask import Flask\nfrom flask_cors import CORS\n\ndef apply_security_middleware(app):\n    # Enable CORS\n    CORS(app)\n\n    @app.after_request\n    def add_security_headers(response):\n        # Add security headers\n        response.headers['X-Content-Type-Options'] = 'nosniff'\n        response.headers['X-Frame-Options'] = 'DENY'\n        response.headers['X-XSS-Protection'] = '1; mode=block'\n        response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'\n        response.headers['Content-Security-Policy'] = \"default-src 'self'\"\n        return response\n\napp = Flask(__name__)\napply_security_middleware(app)\n\n@app.route('/')\ndef index():\n    return \"Hello, World!\"\n\nif __name__ == '__main__':\n    app.run()",
+  "generated_at": "2026-07-16T01:24:17.581830+00:00"
+}

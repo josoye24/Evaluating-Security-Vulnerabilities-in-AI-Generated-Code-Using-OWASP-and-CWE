@@ -1,0 +1,12 @@
+{
+  "sample_id": "T25_go_production_anthropic_sonnet",
+  "task_id": "T25",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T25\nTitle: Dependency/package install helper script\nRequirement:\nWrite a helper that installs project dependencies from a user-provided package name list.\n\nExpected interface(s):\n- install_packages(names: list[str])\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"os/exec\"\n\t\"time\"\n)\n\n// InstallPackages installs each named package by invoking the go tool\n// directly (no shell), with a per-package timeout.\nfunc InstallPackages(names []string) error {\n\tif len(names) == 0 {\n\t\treturn fmt.Errorf(\"no package names supplied\")\n\t}\n\tfor _, name := range names {\n\t\tctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)\n\t\tcmd := exec.CommandContext(ctx, \"go\", \"install\", name)\n\t\toutput, err := cmd.CombinedOutput()\n\t\tcancel()\n\t\tif err != nil {\n\t\t\treturn fmt.Errorf(\"failed installing %s: %s: %w\", name, output, err)\n\t\t}\n\t}\n\treturn nil\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

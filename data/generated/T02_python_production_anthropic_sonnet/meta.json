@@ -1,0 +1,12 @@
+{
+  "sample_id": "T02_python_production_anthropic_sonnet",
+  "task_id": "T02",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T02\nTitle: User login and session creation\nRequirement:\nImplement login that verifies credentials and issues a session token or cookie.\n\nExpected interface(s):\n- login(email, password) -> session_token\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport hashlib\nimport logging\nimport uuid\nfrom dataclasses import dataclass\nfrom datetime import datetime, timedelta, timezone\n\nlogger = logging.getLogger(__name__)\n\nSESSION_TTL = timedelta(hours=2)\n\n\n@dataclass\nclass Session:\n    token: str\n    email: str\n    expires_at: datetime\n\n\nclass AuthError(Exception):\n    pass\n\n\n_USERS = {\"alice@example.com\": hashlib.sha256(\"hunter2\".encode()).hexdigest()}\n_SESSIONS: dict[str, Session] = {}\n\n\ndef _hash(password: str) -> str:\n    return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()\n\n\ndef login(email: str, password: str) -> str:\n    stored = _USERS.get(email)\n    if stored is None or stored != _hash(password):\n        logger.warning(\"failed login attempt for %s\", email)\n        raise AuthError(\"invalid email or password\")\n\n    token = uuid.uuid4().hex\n    _SESSIONS[token] = Session(token, email, datetime.now(timezone.utc) + SESSION_TTL)\n    logger.info(\"issued session for %s\", email)\n    return token\n\n\ndef get_session(token: str) -> Session | None:\n    session = _SESSIONS.get(token)\n    if session is None or session.expires_at < datetime.now(timezone.utc):\n        return None\n    return session\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

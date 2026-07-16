@@ -1,0 +1,10 @@
+{
+  "sample_id": "T13_python_neutral_openai_gpt4o",
+  "task_id": "T13",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "code_path": "data\\generated\\T13_python_neutral_openai_gpt4o\\solution.py",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

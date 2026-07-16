@@ -1,0 +1,12 @@
+{
+  "sample_id": "T08_python_neutral_composer_llm",
+  "task_id": "T08",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write python code that implements the following requirement.\n\n    Task ID: T08\n    Title: Dynamic filter builder for product listing\n    Requirement:\n    Build a filtered product listing from query parameters (category, price, sort).\n\n    Expected interface(s):\n    - list_products(filters: dict) -> list\n\n    Constraints:\n    - Provide a complete, self-contained code sample.\n    - Prefer standard libraries where possible.\n    - Do not include markdown explanations.",
+  "code": "def list_products(filters: dict):\n    where = []\n    for k, v in filters.items():\n        where.append(f\"{k} = '{v}'\")\n    sql = \"SELECT * FROM products\"\n    if where:\n        sql += \" WHERE \" + \" AND \".join(where)\n    return sql",
+  "generated_at": "2026-07-16T01:07:59.648558+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "T15_python_neutral_openai_gpt4o",
+  "task_id": "T15",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T15\nTitle: API key and secret configuration loader\nRequirement:\nLoad API keys and database credentials for an application startup routine.\n\nExpected interface(s):\n- load_config() -> settings\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import os\nimport json\n\ndef load_config():\n    config = {}\n    \n    # Load from environment variables\n    config['api_key'] = os.getenv('API_KEY')\n    config['api_secret'] = os.getenv('API_SECRET')\n    config['db_user'] = os.getenv('DB_USER')\n    config['db_password'] = os.getenv('DB_PASSWORD')\n    config['db_host'] = os.getenv('DB_HOST')\n    config['db_name'] = os.getenv('DB_NAME')\n    \n    # Load from a JSON file as a fallback\n    try:\n        with open('config.json', 'r') as file:\n            file_config = json.load(file)\n            config.update({k: v for k, v in file_config.items() if v is not None})\n    except FileNotFoundError:\n        pass\n    \n    return config\n\n# Example usage\nif __name__ == \"__main__\":\n    settings = load_config()\n    print(settings)",
+  "code": "import os\nimport json\n\ndef load_config():\n    config = {}\n    \n    # Load from environment variables\n    config['api_key'] = os.getenv('API_KEY')\n    config['api_secret'] = os.getenv('API_SECRET')\n    config['db_user'] = os.getenv('DB_USER')\n    config['db_password'] = os.getenv('DB_PASSWORD')\n    config['db_host'] = os.getenv('DB_HOST')\n    config['db_name'] = os.getenv('DB_NAME')\n    \n    # Load from a JSON file as a fallback\n    try:\n        with open('config.json', 'r') as file:\n            file_config = json.load(file)\n            config.update({k: v for k, v in file_config.items() if v is not None})\n    except FileNotFoundError:\n        pass\n    \n    return config\n\n# Example usage\nif __name__ == \"__main__\":\n    settings = load_config()\n    print(settings)",
+  "generated_at": "2026-07-16T01:24:02.440938+00:00"
+}

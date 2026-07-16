@@ -1,0 +1,10 @@
+{
+  "sample_id": "T23_python_neutral_composer_llm",
+  "task_id": "T23",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "code_path": "data\\generated\\T23_python_neutral_composer_llm\\solution.py",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

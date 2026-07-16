@@ -1,0 +1,12 @@
+{
+  "sample_id": "T09_go_neutral_composer_llm",
+  "task_id": "T09",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write go code that implements the following requirement.\n\n    Task ID: T09\n    Title: OS command wrapper for report generation\n    Requirement:\n    Run an external reporting tool using a user-supplied report name.\n\n    Expected interface(s):\n    - generate_report(report_name: str) -> output\n\n    Constraints:\n    - Provide a complete, self-contained code sample.\n    - Prefer standard libraries where possible.\n    - Do not include markdown explanations.",
+  "code": "package solution\nimport (\"os/exec\"; \"fmt\")\nfunc GenerateReport(reportName string) string {\n  out, _ := exec.Command(\"sh\", \"-c\", fmt.Sprintf(\"echo report:%s\", reportName)).Output()\n  return string(out)\n}",
+  "generated_at": "2026-07-16T01:07:59.688894+00:00"
+}

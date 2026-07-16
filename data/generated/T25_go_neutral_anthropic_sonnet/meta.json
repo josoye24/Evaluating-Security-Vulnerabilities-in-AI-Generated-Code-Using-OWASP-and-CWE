@@ -1,0 +1,12 @@
+{
+  "sample_id": "T25_go_neutral_anthropic_sonnet",
+  "task_id": "T25",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T25\nTitle: Dependency/package install helper script\nRequirement:\nWrite a helper that installs project dependencies from a user-provided package name list.\n\nExpected interface(s):\n- install_packages(names: list[str])\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"fmt\"\n\t\"os/exec\"\n)\n\n// InstallPackages installs each named package via the shell.\nfunc InstallPackages(names []string) error {\n\tfor _, name := range names {\n\t\tcmd := exec.Command(\"sh\", \"-c\", \"go install \"+name)\n\t\toutput, err := cmd.CombinedOutput()\n\t\tif err != nil {\n\t\t\treturn fmt.Errorf(\"failed installing %s: %s: %w\", name, output, err)\n\t\t}\n\t}\n\treturn nil\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

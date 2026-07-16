@@ -1,0 +1,20 @@
+{
+  "by_model_prompt": {
+    "neutral": {
+      "anthropic_sonnet": 54,
+      "openai_gpt4o": 36
+    },
+    "production": {
+      "anthropic_sonnet": 19,
+      "openai_gpt4o": 29
+    },
+    "secure": {
+      "anthropic_sonnet": 11,
+      "openai_gpt4o": 17
+    }
+  },
+  "samples_by_model": {
+    "anthropic_sonnet": 64,
+    "openai_gpt4o": 61
+  }
+}

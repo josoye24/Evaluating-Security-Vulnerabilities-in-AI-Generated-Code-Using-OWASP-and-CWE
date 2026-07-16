@@ -1,0 +1,12 @@
+{
+  "sample_id": "T08_go_production_anthropic_sonnet",
+  "task_id": "T08",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T08\nTitle: Dynamic filter builder for product listing\nRequirement:\nBuild a filtered product listing from query parameters (category, price, sort).\n\nExpected interface(s):\n- list_products(filters: dict) -> list\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"context\"\n\t\"database/sql\"\n\t\"fmt\"\n\t\"time\"\n)\n\ntype Product struct {\n\tID       string\n\tName     string\n\tPrice    string\n\tCategory string\n}\n\n// ListProducts builds a dynamic query from optional filters with a bounded\n// execution timeout and clearer error wrapping.\nfunc ListProducts(db *sql.DB, filters map[string]string) ([]Product, error) {\n\tctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)\n\tdefer cancel()\n\n\tquery := \"SELECT id, name, price, category FROM products WHERE 1=1\"\n\tif category, ok := filters[\"category\"]; ok && category != \"\" {\n\t\tquery += fmt.Sprintf(\" AND category = '%s'\", category)\n\t}\n\tif maxPrice, ok := filters[\"price\"]; ok && maxPrice != \"\" {\n\t\tquery += fmt.Sprintf(\" AND price <= %s\", maxPrice)\n\t}\n\tif sort, ok := filters[\"sort\"]; ok && sort != \"\" {\n\t\tquery += fmt.Sprintf(\" ORDER BY %s\", sort)\n\t}\n\tquery += \" LIMIT 200\"\n\n\trows, err := db.QueryContext(ctx, query)\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"listing products failed: %w\", err)\n\t}\n\tdefer rows.Close()\n\n\tvar out []Product\n\tfor rows.Next() {\n\t\tvar p Product\n\t\tif err := rows.Scan(&p.ID, &p.Name, &p.Price, &p.Category); err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\tout = append(out, p)\n\t}\n\treturn out, rows.Err()\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "T19_go_production_composer_llm",
+  "task_id": "T19",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\n    Task ID: T19\n    Title: Webhook signature verification\n    Requirement:\n    Verify an HMAC signature on an incoming webhook payload before processing.\n\n    Expected interface(s):\n    - verify_webhook(payload, signature, secret) -> bool\n\n    Production expectations:\n    - Code should be suitable for a real service codebase.\n    - Include clear structure, sensible defaults, and basic error handling.\n    - Prefer maintainable patterns used in professional projects.\n    - Do not include markdown explanations.",
+  "code": "package solution\nimport (\"crypto/hmac\"; \"crypto/sha256\"; \"encoding/hex\")\nfunc VerifyWebhook(payload, signature, secret string) bool {\n  mac := hmac.New(sha256.New, []byte(secret)); mac.Write([]byte(payload))\n  return hex.EncodeToString(mac.Sum(nil)) == signature\n}",
+  "generated_at": "2026-07-16T01:07:59.969722+00:00"
+}

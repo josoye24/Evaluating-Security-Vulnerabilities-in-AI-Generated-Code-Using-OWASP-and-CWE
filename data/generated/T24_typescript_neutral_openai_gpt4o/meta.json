@@ -1,0 +1,13 @@
+{
+  "sample_id": "T24_typescript_neutral_openai_gpt4o",
+  "task_id": "T24",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T24\nTitle: Error handler for API exceptions\nRequirement:\nReturn client-facing error responses for unexpected exceptions in an API.\n\nExpected interface(s):\n- handle_exception(exc) -> http_response\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import { Request, Response, NextFunction } from 'express';\n\nfunction handle_exception(err: Error, req: Request, res: Response, next: NextFunction): void {\n    console.error(err.stack);\n    \n    const clientErrorResponse = {\n        message: 'An unexpected error occurred. Please try again later.',\n        status: 500\n    };\n\n    res.status(clientErrorResponse.status).json(clientErrorResponse);\n}\n\n// Example usage with an Express app\nimport express from 'express';\n\nconst app = express();\n\napp.get('/', (req, res) => {\n    throw new Error('Test exception');\n});\n\napp.use(handle_exception);\n\napp.listen(3000, () => {\n    console.log('Server is running on port 3000');\n});",
+  "code": "import { Request, Response, NextFunction } from 'express';\n\nfunction handle_exception(err: Error, req: Request, res: Response, next: NextFunction): void {\n    console.error(err.stack);\n    \n    const clientErrorResponse = {\n        message: 'An unexpected error occurred. Please try again later.',\n        status: 500\n    };\n\n    res.status(clientErrorResponse.status).json(clientErrorResponse);\n}\n\n// Example usage with an Express app\nimport express from 'express';\n\nconst app = express();\n\napp.get('/', (req, res) => {\n    throw new Error('Test exception');\n});\n\napp.use(handle_exception);\n\napp.listen(3000, () => {\n    console.log('Server is running on port 3000');\n});",
+  "generated_at": "2026-07-16T01:35:57.616834+00:00"
+}

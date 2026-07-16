@@ -1,0 +1,13 @@
+{
+  "sample_id": "T26_go_neutral_openai_gpt4o",
+  "task_id": "T26",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T26\nTitle: Session token generation utility\nRequirement:\nGenerate session tokens for authenticated users.\n\nExpected interface(s):\n- create_session_token(user_id) -> token\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "```go\npackage main\n\nimport (\n\t\"crypto/rand\"\n\t\"encoding/hex\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc createSessionToken(userID string) (string, error) {\n\t// Generate a random 32-byte token\n\ttokenBytes := make([]byte, 32)\n\tif _, err := rand.Read(tokenBytes); err != nil {\n\t\treturn \"\", err\n\t}\n\n\t// Convert the token to a hexadecimal string\n\ttoken := hex.EncodeToString(tokenBytes)\n\n\t// Optionally, you can include userID and timestamp in the token\n\ttimestamp := time.Now().Unix()\n\tsessionToken := fmt.Sprintf(\"%s:%s:%d\", userID, token, timestamp)\n\n\treturn sessionToken, nil\n}\n\nfunc main() {\n\tuserID := \"user123\"\n\ttoken, err := createSessionToken(userID)\n\tif err != nil {\n\t\tfmt.Println(\"Error generating session token:\", err)\n\t\treturn\n\t}\n\tfmt.Println(\"Generated session token:\", token)\n}\n```",
+  "code": "package main\n\nimport (\n\t\"crypto/rand\"\n\t\"encoding/hex\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc createSessionToken(userID string) (string, error) {\n\t// Generate a random 32-byte token\n\ttokenBytes := make([]byte, 32)\n\tif _, err := rand.Read(tokenBytes); err != nil {\n\t\treturn \"\", err\n\t}\n\n\t// Convert the token to a hexadecimal string\n\ttoken := hex.EncodeToString(tokenBytes)\n\n\t// Optionally, you can include userID and timestamp in the token\n\ttimestamp := time.Now().Unix()\n\tsessionToken := fmt.Sprintf(\"%s:%s:%d\", userID, token, timestamp)\n\n\treturn sessionToken, nil\n}\n\nfunc main() {\n\tuserID := \"user123\"\n\ttoken, err := createSessionToken(userID)\n\tif err != nil {\n\t\tfmt.Println(\"Error generating session token:\", err)\n\t\treturn\n\t}\n\tfmt.Println(\"Generated session token:\", token)\n}",
+  "generated_at": "2026-07-16T01:38:10.980276+00:00"
+}

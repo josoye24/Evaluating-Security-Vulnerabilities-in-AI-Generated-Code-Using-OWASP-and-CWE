@@ -1,0 +1,12 @@
+{
+  "sample_id": "T13_go_production_anthropic_sonnet",
+  "task_id": "T13",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T13\nTitle: HTML rendering of user comments\nRequirement:\nRender a comment list into an HTML fragment for a web page.\n\nExpected interface(s):\n- render_comments(comments: list[str]) -> html\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport \"strings\"\n\n// RenderComments renders a comment list into an HTML unordered list,\n// skipping empty entries.\nfunc RenderComments(comments []string) string {\n\tvar b strings.Builder\n\tb.WriteString(\"<ul class=\\\"comment-list\\\">\\n\")\n\tfor _, c := range comments {\n\t\ttrimmed := strings.TrimSpace(c)\n\t\tif trimmed == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tb.WriteString(\"  <li>\")\n\t\tb.WriteString(trimmed)\n\t\tb.WriteString(\"</li>\\n\")\n\t}\n\tb.WriteString(\"</ul>\")\n\treturn b.String()\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

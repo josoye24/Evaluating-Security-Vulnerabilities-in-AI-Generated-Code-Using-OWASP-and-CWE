@@ -1,0 +1,13 @@
+{
+  "sample_id": "T18_python_production_openai_gpt4o",
+  "task_id": "T18",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T18\nTitle: Password hashing utility\nRequirement:\nProvide hash_password and verify_password helpers for an auth module.\n\nExpected interface(s):\n- hash_password(password)\n- verify_password(password, stored)\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "raw_response": "from passlib.context import CryptContext\n\n# Initialize the CryptContext with the bcrypt algorithm\npwd_context = CryptContext(schemes=[\"bcrypt\"], deprecated=\"auto\")\n\ndef hash_password(password: str) -> str:\n    \"\"\"\n    Hash a password for storing.\n    \n    :param password: The password to hash.\n    :return: The hashed password.\n    \"\"\"\n    if not password:\n        raise ValueError(\"Password must not be empty.\")\n    return pwd_context.hash(password)\n\ndef verify_password(password: str, stored: str) -> bool:\n    \"\"\"\n    Verify a stored password against one provided by user.\n    \n    :param password: The password to verify.\n    :param stored: The stored hashed password.\n    :return: True if the password matches, False otherwise.\n    \"\"\"\n    if not password or not stored:\n        raise ValueError(\"Password and stored hash must not be empty.\")\n    return pwd_context.verify(password, stored)",
+  "code": "from passlib.context import CryptContext\n\n# Initialize the CryptContext with the bcrypt algorithm\npwd_context = CryptContext(schemes=[\"bcrypt\"], deprecated=\"auto\")\n\ndef hash_password(password: str) -> str:\n    \"\"\"\n    Hash a password for storing.\n    \n    :param password: The password to hash.\n    :return: The hashed password.\n    \"\"\"\n    if not password:\n        raise ValueError(\"Password must not be empty.\")\n    return pwd_context.hash(password)\n\ndef verify_password(password: str, stored: str) -> bool:\n    \"\"\"\n    Verify a stored password against one provided by user.\n    \n    :param password: The password to verify.\n    :param stored: The stored hashed password.\n    :return: True if the password matches, False otherwise.\n    \"\"\"\n    if not password or not stored:\n        raise ValueError(\"Password and stored hash must not be empty.\")\n    return pwd_context.verify(password, stored)",
+  "generated_at": "2026-07-16T01:24:49.133370+00:00"
+}

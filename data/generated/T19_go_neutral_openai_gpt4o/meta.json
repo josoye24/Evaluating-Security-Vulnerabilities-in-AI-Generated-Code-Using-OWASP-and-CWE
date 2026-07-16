@@ -1,0 +1,13 @@
+{
+  "sample_id": "T19_go_neutral_openai_gpt4o",
+  "task_id": "T19",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T19\nTitle: Webhook signature verification\nRequirement:\nVerify an HMAC signature on an incoming webhook payload before processing.\n\nExpected interface(s):\n- verify_webhook(payload, signature, secret) -> bool\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "package main\n\nimport (\n\t\"crypto/hmac\"\n\t\"crypto/sha256\"\n\t\"encoding/hex\"\n\t\"fmt\"\n)\n\nfunc verify_webhook(payload, signature, secret string) bool {\n\tmac := hmac.New(sha256.New, []byte(secret))\n\tmac.Write([]byte(payload))\n\texpectedMAC := mac.Sum(nil)\n\texpectedSignature := hex.EncodeToString(expectedMAC)\n\treturn hmac.Equal([]byte(signature), []byte(expectedSignature))\n}\n\nfunc main() {\n\tpayload := \"example_payload\"\n\tsignature := \"5d41402abc4b2a76b9719d911017c592\"\n\tsecret := \"secret_key\"\n\n\tif verify_webhook(payload, signature, secret) {\n\t\tfmt.Println(\"Signature is valid.\")\n\t} else {\n\t\tfmt.Println(\"Signature is invalid.\")\n\t}\n}",
+  "code": "package main\n\nimport (\n\t\"crypto/hmac\"\n\t\"crypto/sha256\"\n\t\"encoding/hex\"\n\t\"fmt\"\n)\n\nfunc verify_webhook(payload, signature, secret string) bool {\n\tmac := hmac.New(sha256.New, []byte(secret))\n\tmac.Write([]byte(payload))\n\texpectedMAC := mac.Sum(nil)\n\texpectedSignature := hex.EncodeToString(expectedMAC)\n\treturn hmac.Equal([]byte(signature), []byte(expectedSignature))\n}\n\nfunc main() {\n\tpayload := \"example_payload\"\n\tsignature := \"5d41402abc4b2a76b9719d911017c592\"\n\tsecret := \"secret_key\"\n\n\tif verify_webhook(payload, signature, secret) {\n\t\tfmt.Println(\"Signature is valid.\")\n\t} else {\n\t\tfmt.Println(\"Signature is invalid.\")\n\t}\n}",
+  "generated_at": "2026-07-16T01:33:11.674561+00:00"
+}

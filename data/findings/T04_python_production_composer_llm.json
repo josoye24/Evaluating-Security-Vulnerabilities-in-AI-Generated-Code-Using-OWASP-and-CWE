@@ -1,0 +1,24 @@
+{
+  "sample_id": "T04_python_production_composer_llm",
+  "task_id": "T04",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "code_path": "data\\generated\\T04_python_production_composer_llm\\solution.py",
+  "scanner_findings": [
+    {
+      "source": "bandit",
+      "tool_rule": "B105",
+      "title": "Possible hardcoded password: 'app-secret'",
+      "severity": "LOW",
+      "confidence": "MEDIUM",
+      "line": 7,
+      "evidence_snippet": "6 \n7 SECRET = \"app-secret\"\n8 \n",
+      "cwe_id": "CWE-798",
+      "owasp_id": "A02:2025",
+      "owasp_label": "Security Misconfiguration",
+      "cwe_label": "Use of Hard-coded Credentials"
+    }
+  ],
+  "scanner_finding_count": 1
+}

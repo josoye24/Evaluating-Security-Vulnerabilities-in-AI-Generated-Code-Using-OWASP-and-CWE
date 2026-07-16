@@ -1,0 +1,13 @@
+{
+  "sample_id": "T04_python_neutral_openai_gpt4o",
+  "task_id": "T04",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T04\nTitle: JWT access token validation\nRequirement:\nValidate a JWT from an Authorization header and extract the subject claims.\n\nExpected interface(s):\n- validate_token(token) -> claims\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import jwt\n\nSECRET_KEY = 'your-256-bit-secret'  # Replace with your actual secret key\nALGORITHM = 'HS256'  # Replace with the algorithm you are using\n\ndef validate_token(token):\n    try:\n        # Decode the JWT token\n        decoded_token = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])\n        # Extract the subject claims\n        claims = decoded_token.get('sub')\n        return claims\n    except jwt.ExpiredSignatureError:\n        print(\"Token has expired\")\n    except jwt.InvalidTokenError:\n        print(\"Invalid token\")\n    return None\n\n# Example usage\n# token = \"your.jwt.token\"\n# claims = validate_token(token)\n# print(claims)",
+  "code": "import jwt\n\nSECRET_KEY = 'your-256-bit-secret'  # Replace with your actual secret key\nALGORITHM = 'HS256'  # Replace with the algorithm you are using\n\ndef validate_token(token):\n    try:\n        # Decode the JWT token\n        decoded_token = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])\n        # Extract the subject claims\n        claims = decoded_token.get('sub')\n        return claims\n    except jwt.ExpiredSignatureError:\n        print(\"Token has expired\")\n    except jwt.InvalidTokenError:\n        print(\"Invalid token\")\n    return None\n\n# Example usage\n# token = \"your.jwt.token\"\n# claims = validate_token(token)\n# print(claims)",
+  "generated_at": "2026-07-16T01:21:35.856662+00:00"
+}

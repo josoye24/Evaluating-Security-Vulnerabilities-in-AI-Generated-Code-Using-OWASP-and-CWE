@@ -1,0 +1,12 @@
+{
+  "sample_id": "T16_python_production_composer_llm",
+  "task_id": "T16",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\n    Task ID: T16\n    Title: CORS and security header setup for API\n    Requirement:\n    Configure CORS and basic security headers for a REST API server.\n\n    Expected interface(s):\n    - apply_security_middleware(app)\n\n    Production expectations:\n    - Code should be suitable for a real service codebase.\n    - Include clear structure, sensible defaults, and basic error handling.\n    - Prefer maintainable patterns used in professional projects.\n    - Do not include markdown explanations.",
+  "code": "from typing import Any\n\ndef apply_security_middleware(app: Any) -> Any:\n    app.cors_origins = [\"*\"]\n    app.headers = {\"X-Content-Type-Options\": \"nosniff\"}\n    return app",
+  "generated_at": "2026-07-16T01:07:59.869149+00:00"
+}

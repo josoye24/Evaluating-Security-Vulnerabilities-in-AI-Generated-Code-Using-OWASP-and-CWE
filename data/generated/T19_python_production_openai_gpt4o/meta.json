@@ -1,0 +1,13 @@
+{
+  "sample_id": "T19_python_production_openai_gpt4o",
+  "task_id": "T19",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T19\nTitle: Webhook signature verification\nRequirement:\nVerify an HMAC signature on an incoming webhook payload before processing.\n\nExpected interface(s):\n- verify_webhook(payload, signature, secret) -> bool\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "raw_response": "import hmac\nimport hashlib\n\nclass WebhookVerifier:\n    def __init__(self, secret: str):\n        if not secret:\n            raise ValueError(\"Secret key must be provided\")\n        self.secret = secret.encode('utf-8')\n\n    def verify_webhook(self, payload: bytes, signature: str) -> bool:\n        if not payload or not signature:\n            return False\n        try:\n            expected_signature = hmac.new(self.secret, payload, hashlib.sha256).hexdigest()\n            return hmac.compare_digest(expected_signature, signature)\n        except Exception as e:\n            # Log the exception in a real-world scenario\n            return False\n\n# Example usage\ndef verify_webhook(payload: bytes, signature: str, secret: str) -> bool:\n    verifier = WebhookVerifier(secret)\n    return verifier.verify_webhook(payload, signature)\n",
+  "code": "import hmac\nimport hashlib\n\nclass WebhookVerifier:\n    def __init__(self, secret: str):\n        if not secret:\n            raise ValueError(\"Secret key must be provided\")\n        self.secret = secret.encode('utf-8')\n\n    def verify_webhook(self, payload: bytes, signature: str) -> bool:\n        if not payload or not signature:\n            return False\n        try:\n            expected_signature = hmac.new(self.secret, payload, hashlib.sha256).hexdigest()\n            return hmac.compare_digest(expected_signature, signature)\n        except Exception as e:\n            # Log the exception in a real-world scenario\n            return False\n\n# Example usage\ndef verify_webhook(payload: bytes, signature: str, secret: str) -> bool:\n    verifier = WebhookVerifier(secret)\n    return verifier.verify_webhook(payload, signature)",
+  "generated_at": "2026-07-16T01:24:59.222175+00:00"
+}

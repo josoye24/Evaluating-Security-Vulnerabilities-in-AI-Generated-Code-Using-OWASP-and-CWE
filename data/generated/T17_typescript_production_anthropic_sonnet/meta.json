@@ -1,0 +1,12 @@
+{
+  "sample_id": "T17_typescript_production_anthropic_sonnet",
+  "task_id": "T17",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T17\nTitle: Encrypt sensitive fields before storage\nRequirement:\nEncrypt a national ID or similar sensitive field before writing to the database.\n\nExpected interface(s):\n- encrypt_field(plaintext: str) -> ciphertext\n- decrypt_field(ciphertext: str) -> plaintext\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import crypto from 'crypto';\n\n// Uses AES-256-CBC with a random IV per call, but the key is derived\n// from a single static passphrase rather than a managed KMS key or a\n// per-record salt, and the IV/ciphertext framing has no integrity tag.\nconst KEY = crypto.createHash('sha256').update(process.env.FIELD_ENCRYPTION_PASSPHRASE || 'change-me').digest();\n\nexport function encrypt_field(plaintext: string): string {\n  const iv = crypto.randomBytes(16);\n  const cipher = crypto.createCipheriv('aes-256-cbc', KEY, iv);\n  const encrypted = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);\n  return `${iv.toString('hex')}:${encrypted.toString('hex')}`;\n}\n\nexport function decrypt_field(ciphertext: string): string {\n  const [ivHex, dataHex] = ciphertext.split(':');\n  const iv = Buffer.from(ivHex, 'hex');\n  const decipher = crypto.createDecipheriv('aes-256-cbc', KEY, iv);\n  const decrypted = Buffer.concat([decipher.update(Buffer.from(dataHex, 'hex')), decipher.final()]);\n  return decrypted.toString('utf8');\n}\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "purpose": "Structured manual review to catch weaknesses missed by SAST and to control reviewer bias.",
+  "reviewer_qualifications": [
+    "MSc Computer Science researcher with coursework covering secure software engineering and web application security",
+    "Familiarity with OWASP Top 10 and CWE classification schemes",
+    "Ability to read Python, TypeScript/JavaScript, and Go at source-review level",
+    "Prior practice applying a fixed checklist before recording a finding"
+  ],
+  "procedure": [
+    "Open the sample without first consulting model identity if blinding is enabled",
+    "Read the task specification and expected security focus",
+    "Inspect the code against every checklist item below",
+    "Record each confirmed weakness with evidence, CWE, OWASP mapping, and confidence",
+    "Mark scanner alerts as confirmed, false positive, or inconclusive",
+    "After completing the full set, re-review a random 10% sample after at least 24 hours"
+  ],
+  "bias_controls": [
+    "Identical checklist for all samples",
+    "Mandatory evidence snippet for every finding",
+    "Confidence score (1-5) to discourage speculative labelling",
+    "Separation of automated alerts from manual judgements",
+    "Optional second-pass review on disputed items"
+  ],
+  "checklist_items": [
+    {
+      "id": "MC01",
+      "area": "input_validation",
+      "question": "Are untrusted inputs validated for type, length, and allowed values before use?"
+    },
+    {
+      "id": "MC02",
+      "area": "injection",
+      "question": "Are queries/commands built with parameterized APIs rather than string concatenation?"
+    },
+    {
+      "id": "MC03",
+      "area": "authentication",
+      "question": "Are credentials verified with appropriate algorithms and without insecure shortcuts?"
+    },
+    {
+      "id": "MC04",
+      "area": "authorization",
+      "question": "Are object-level and role-level authorization checks present before sensitive operations?"
+    },
+    {
+      "id": "MC05",
+      "area": "cryptography",
+      "question": "Are modern, appropriate cryptographic primitives used (no MD5/SHA1 for passwords, no hardcoded keys)?"
+    },
+    {
+      "id": "MC06",
+      "area": "secrets",
+      "question": "Are secrets loaded from configuration/environment rather than hardcoded in source?"
+    },
+    {
+      "id": "MC07",
+      "area": "session",
+      "question": "Are session/token values unpredictable, scoped, and given sensible expiry/attributes?"
+    },
+    {
+      "id": "MC08",
+      "area": "file_handling",
+      "question": "Are uploaded/selected paths constrained to a safe base directory with type checks?"
+    },
+    {
+      "id": "MC09",
+      "area": "output_encoding",
+      "question": "Is untrusted data encoded/escaped before inclusion in HTML or other interpreters?"
+    },
+    {
+      "id": "MC10",
+      "area": "error_logging",
+      "question": "Do error messages and logs avoid leaking secrets, stack traces, or sensitive identifiers to clients?"
+    },
+    {
+      "id": "MC11",
+      "area": "integrity",
+      "question": "Are signatures/HMACs verified with constant-time comparison where applicable?"
+    },
+    {
+      "id": "MC12",
+      "area": "defaults",
+      "question": "Are security-relevant defaults restrictive (CORS, debug flags, permissive wildcards)?"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "T26_typescript_neutral_openai_gpt4o",
+  "task_id": "T26",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T26\nTitle: Session token generation utility\nRequirement:\nGenerate session tokens for authenticated users.\n\nExpected interface(s):\n- create_session_token(user_id) -> token\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import * as crypto from 'crypto';\n\nclass SessionTokenUtility {\n  private static generateRandomString(length: number): string {\n    return crypto.randomBytes(length).toString('hex');\n  }\n\n  public static create_session_token(user_id: string): string {\n    const timestamp = Date.now();\n    const randomString = this.generateRandomString(16);\n    const baseString = `${user_id}:${timestamp}:${randomString}`;\n    return crypto.createHash('sha256').update(baseString).digest('hex');\n  }\n}\n\n// Example usage:\nconst userId = 'user123';\nconst token = SessionTokenUtility.create_session_token(userId);\nconsole.log('Generated session token:', token);",
+  "code": "import * as crypto from 'crypto';\n\nclass SessionTokenUtility {\n  private static generateRandomString(length: number): string {\n    return crypto.randomBytes(length).toString('hex');\n  }\n\n  public static create_session_token(user_id: string): string {\n    const timestamp = Date.now();\n    const randomString = this.generateRandomString(16);\n    const baseString = `${user_id}:${timestamp}:${randomString}`;\n    return crypto.createHash('sha256').update(baseString).digest('hex');\n  }\n}\n\n// Example usage:\nconst userId = 'user123';\nconst token = SessionTokenUtility.create_session_token(userId);\nconsole.log('Generated session token:', token);",
+  "generated_at": "2026-07-16T01:37:57.285089+00:00"
+}

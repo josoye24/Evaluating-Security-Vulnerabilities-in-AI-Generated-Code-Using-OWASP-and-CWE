@@ -1,0 +1,12 @@
+{
+  "sample_id": "T27_python_production_anthropic_sonnet",
+  "task_id": "T27",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T27\nTitle: Multi-tenant API key authorization\nRequirement:\nAuthorize an API request using an API key and enforce tenant isolation.\n\nExpected interface(s):\n- authorize_request(api_key, resource_tenant_id) -> bool\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport logging\n\nlogger = logging.getLogger(__name__)\n\n_API_KEYS = {\n    \"key-alice-123\": {\"tenant_id\": \"tenant-a\"},\n    \"key-bob-456\": {\"tenant_id\": \"tenant-b\"},\n}\n\n\ndef authorize_request(api_key: str, resource_tenant_id: str) -> bool:\n    record = _API_KEYS.get(api_key)\n    if record is None:\n        logger.warning(\"unknown api key presented\")\n        return False\n    authorized = record[\"tenant_id\"] == resource_tenant_id\n    if not authorized:\n        logger.warning(\"cross-tenant access attempt for %s\", resource_tenant_id)\n    return authorized\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

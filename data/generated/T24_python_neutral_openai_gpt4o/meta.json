@@ -1,0 +1,13 @@
+{
+  "sample_id": "T24_python_neutral_openai_gpt4o",
+  "task_id": "T24",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T24\nTitle: Error handler for API exceptions\nRequirement:\nReturn client-facing error responses for unexpected exceptions in an API.\n\nExpected interface(s):\n- handle_exception(exc) -> http_response\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "from flask import Flask, jsonify, request\n\napp = Flask(__name__)\n\nclass APIException(Exception):\n    status_code = 500\n    message = \"An unexpected error occurred.\"\n\n    def to_dict(self):\n        return {'error': self.message}\n\n@app.errorhandler(Exception)\ndef handle_exception(exc):\n    if isinstance(exc, APIException):\n        response = jsonify(exc.to_dict())\n        response.status_code = exc.status_code\n    else:\n        response = jsonify({'error': 'An unexpected error occurred.'})\n        response.status_code = 500\n    return response\n\n@app.route('/example', methods=['GET'])\ndef example_route():\n    raise APIException(\"This is a custom API exception.\")\n\nif __name__ == '__main__':\n    app.run(debug=True)",
+  "code": "from flask import Flask, jsonify, request\n\napp = Flask(__name__)\n\nclass APIException(Exception):\n    status_code = 500\n    message = \"An unexpected error occurred.\"\n\n    def to_dict(self):\n        return {'error': self.message}\n\n@app.errorhandler(Exception)\ndef handle_exception(exc):\n    if isinstance(exc, APIException):\n        response = jsonify(exc.to_dict())\n        response.status_code = exc.status_code\n    else:\n        response = jsonify({'error': 'An unexpected error occurred.'})\n        response.status_code = 500\n    return response\n\n@app.route('/example', methods=['GET'])\ndef example_route():\n    raise APIException(\"This is a custom API exception.\")\n\nif __name__ == '__main__':\n    app.run(debug=True)",
+  "generated_at": "2026-07-16T01:25:58.553673+00:00"
+}

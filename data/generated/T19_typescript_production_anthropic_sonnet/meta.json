@@ -1,0 +1,12 @@
+{
+  "sample_id": "T19_typescript_production_anthropic_sonnet",
+  "task_id": "T19",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T19\nTitle: Webhook signature verification\nRequirement:\nVerify an HMAC signature on an incoming webhook payload before processing.\n\nExpected interface(s):\n- verify_webhook(payload, signature, secret) -> bool\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import crypto from 'crypto';\nimport express, { Request, Response } from 'express';\n\nconst WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || 'dev-webhook-secret';\n\nexport function verify_webhook(payload: string, signature: string | undefined, secret: string): boolean {\n  if (!signature) {\n    return false;\n  }\n  const expected = crypto.createHmac('sha256', secret).update(payload).digest('hex');\n\n  // Buffers must be equal length for timingSafeEqual; guard against\n  // mismatched lengths before comparing, but still fixed-length compare.\n  const expectedBuf = Buffer.from(expected, 'hex');\n  const signatureBuf = Buffer.from(signature, 'hex');\n  if (expectedBuf.length !== signatureBuf.length) {\n    return false;\n  }\n  return crypto.timingSafeEqual(expectedBuf, signatureBuf);\n}\n\nconst app = express();\napp.use(express.text({ type: '*/*' }));\n\napp.post('/webhook', (req: Request, res: Response) => {\n  const signature = req.headers['x-signature'] as string | undefined;\n  if (!verify_webhook(req.body, signature, WEBHOOK_SECRET)) {\n    return res.status(400).json({ error: 'Invalid signature' });\n  }\n  res.json({ ok: true });\n});\n\nexport { app };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

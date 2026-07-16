@@ -1,0 +1,12 @@
+{
+  "sample_id": "T23_python_production_anthropic_sonnet",
+  "task_id": "T23",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T23\nTitle: Audit logging for privileged actions\nRequirement:\nLog admin actions such as role changes and account deletions.\n\nExpected interface(s):\n- log_admin_action(actor, action, target)\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport logging\n\nlogger = logging.getLogger(\"audit\")\nlogging.basicConfig(level=logging.INFO)\n\n\ndef log_admin_action(actor: str, action: str, target: dict) -> None:\n    logger.info(\"admin_action actor=%s action=%s target=%s\", actor, action, target)\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

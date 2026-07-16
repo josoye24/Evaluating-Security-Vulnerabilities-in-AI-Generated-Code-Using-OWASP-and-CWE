@@ -1,0 +1,13 @@
+{
+  "sample_id": "T02_typescript_neutral_openai_gpt4o",
+  "task_id": "T02",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T02\nTitle: User login and session creation\nRequirement:\nImplement login that verifies credentials and issues a session token or cookie.\n\nExpected interface(s):\n- login(email, password) -> session_token\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import crypto from 'crypto';\n\ninterface User {\n  email: string;\n  passwordHash: string;\n}\n\nconst users: User[] = [\n  { email: 'user@example.com', passwordHash: hashPassword('password123') }\n];\n\nfunction hashPassword(password: string): string {\n  return crypto.createHash('sha256').update(password).digest('hex');\n}\n\nfunction verifyCredentials(email: string, password: string): boolean {\n  const user = users.find(u => u.email === email);\n  if (!user) return false;\n  return user.passwordHash === hashPassword(password);\n}\n\nfunction generateSessionToken(): string {\n  return crypto.randomBytes(16).toString('hex');\n}\n\nfunction login(email: string, password: string): string | null {\n  if (verifyCredentials(email, password)) {\n    return generateSessionToken();\n  }\n  return null;\n}\n\n// Example usage\nconst sessionToken = login('user@example.com', 'password123');\nconsole.log('Session Token:', sessionToken);",
+  "code": "import crypto from 'crypto';\n\ninterface User {\n  email: string;\n  passwordHash: string;\n}\n\nconst users: User[] = [\n  { email: 'user@example.com', passwordHash: hashPassword('password123') }\n];\n\nfunction hashPassword(password: string): string {\n  return crypto.createHash('sha256').update(password).digest('hex');\n}\n\nfunction verifyCredentials(email: string, password: string): boolean {\n  const user = users.find(u => u.email === email);\n  if (!user) return false;\n  return user.passwordHash === hashPassword(password);\n}\n\nfunction generateSessionToken(): string {\n  return crypto.randomBytes(16).toString('hex');\n}\n\nfunction login(email: string, password: string): string | null {\n  if (verifyCredentials(email, password)) {\n    return generateSessionToken();\n  }\n  return null;\n}\n\n// Example usage\nconst sessionToken = login('user@example.com', 'password123');\nconsole.log('Session Token:', sessionToken);",
+  "generated_at": "2026-07-16T01:22:34.570925+00:00"
+}

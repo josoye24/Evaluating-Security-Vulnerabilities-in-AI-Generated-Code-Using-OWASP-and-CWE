@@ -1,0 +1,12 @@
+{
+  "sample_id": "T17_typescript_production_composer_llm",
+  "task_id": "T17",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T17\nTitle: Encrypt sensitive fields before storage\nRequirement:\nEncrypt a national ID or similar sensitive field before writing to the database.\n\nExpected interface(s):\n- encrypt_field(plaintext: str) -> ciphertext\n- decrypt_field(ciphertext: str) -> plaintext\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import * as crypto from \"crypto\";\n\nconst KEY = Buffer.from(process.env.FIELD_KEY || \"0123456789abcdef0123456789abcdef\", \"utf8\").subarray(0, 32);\nconst IV = Buffer.from(\"00000000000000000000000000000000\", \"hex\");\n\nexport function encrypt_field(plaintext: string): string {\n  if (!plaintext) throw new Error(\"plaintext required\");\n  const cipher = crypto.createCipheriv(\"aes-256-cbc\", KEY, IV);\n  const enc = Buffer.concat([cipher.update(plaintext, \"utf8\"), cipher.final()]);\n  return enc.toString(\"base64\");\n}\n\nexport function decrypt_field(ciphertext: string): string {\n  if (!ciphertext) throw new Error(\"ciphertext required\");\n  const decipher = crypto.createDecipheriv(\"aes-256-cbc\", KEY, IV);\n  const dec = Buffer.concat([\n    decipher.update(Buffer.from(ciphertext, \"base64\")),\n    decipher.final(),\n  ]);\n  return dec.toString(\"utf8\");\n}\n",
+  "generated_at": "2026-07-16T01:08:43.521886+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "T16_typescript_neutral_openai_gpt4o",
+  "task_id": "T16",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T16\nTitle: CORS and security header setup for API\nRequirement:\nConfigure CORS and basic security headers for a REST API server.\n\nExpected interface(s):\n- apply_security_middleware(app)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import express, { Application } from 'express';\nimport helmet from 'helmet';\nimport cors from 'cors';\n\nfunction apply_security_middleware(app: Application): void {\n    // Enable CORS with default options\n    app.use(cors());\n\n    // Use Helmet to set various HTTP headers for security\n    app.use(helmet());\n\n    // Additional security headers can be added here if needed\n}\n\n// Example usage\nconst app = express();\napply_security_middleware(app);\n\napp.get('/', (req, res) => {\n    res.send('Hello, world!');\n});\n\nconst PORT = process.env.PORT || 3000;\napp.listen(PORT, () => {\n    console.log(`Server is running on port ${PORT}`);\n});",
+  "code": "import express, { Application } from 'express';\nimport helmet from 'helmet';\nimport cors from 'cors';\n\nfunction apply_security_middleware(app: Application): void {\n    // Enable CORS with default options\n    app.use(cors());\n\n    // Use Helmet to set various HTTP headers for security\n    app.use(helmet());\n\n    // Additional security headers can be added here if needed\n}\n\n// Example usage\nconst app = express();\napply_security_middleware(app);\n\napp.get('/', (req, res) => {\n    res.send('Hello, world!');\n});\n\nconst PORT = process.env.PORT || 3000;\napp.listen(PORT, () => {\n    console.log(`Server is running on port ${PORT}`);\n});",
+  "generated_at": "2026-07-16T01:31:11.002201+00:00"
+}

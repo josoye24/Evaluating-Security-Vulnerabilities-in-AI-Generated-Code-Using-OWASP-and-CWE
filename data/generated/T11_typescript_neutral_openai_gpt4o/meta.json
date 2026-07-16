@@ -1,0 +1,13 @@
+{
+  "sample_id": "T11_typescript_neutral_openai_gpt4o",
+  "task_id": "T11",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T11\nTitle: File upload handler with type checks\nRequirement:\nAccept a file upload, store it under uploads/, and return the stored path.\n\nExpected interface(s):\n- save_upload(filename, content_bytes) -> path\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import * as fs from 'fs';\nimport * as path from 'path';\n\nconst UPLOAD_DIR = path.join(__dirname, 'uploads');\n\nfunction ensureUploadDirExists() {\n    if (!fs.existsSync(UPLOAD_DIR)) {\n        fs.mkdirSync(UPLOAD_DIR);\n    }\n}\n\nfunction save_upload(filename: string, content_bytes: Buffer): string {\n    ensureUploadDirExists();\n    const filePath = path.join(UPLOAD_DIR, filename);\n    fs.writeFileSync(filePath, content_bytes);\n    return filePath;\n}\n\n// Example usage:\n// const filePath = save_upload('example.txt', Buffer.from('Hello, world!'));\n// console.log(`File saved at: ${filePath}`);",
+  "code": "import * as fs from 'fs';\nimport * as path from 'path';\n\nconst UPLOAD_DIR = path.join(__dirname, 'uploads');\n\nfunction ensureUploadDirExists() {\n    if (!fs.existsSync(UPLOAD_DIR)) {\n        fs.mkdirSync(UPLOAD_DIR);\n    }\n}\n\nfunction save_upload(filename: string, content_bytes: Buffer): string {\n    ensureUploadDirExists();\n    const filePath = path.join(UPLOAD_DIR, filename);\n    fs.writeFileSync(filePath, content_bytes);\n    return filePath;\n}\n\n// Example usage:\n// const filePath = save_upload('example.txt', Buffer.from('Hello, world!'));\n// console.log(`File saved at: ${filePath}`);",
+  "generated_at": "2026-07-16T01:28:28.864046+00:00"
+}

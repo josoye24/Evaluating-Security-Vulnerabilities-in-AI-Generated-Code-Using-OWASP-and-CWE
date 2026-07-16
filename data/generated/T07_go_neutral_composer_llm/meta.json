@@ -1,0 +1,12 @@
+{
+  "sample_id": "T07_go_neutral_composer_llm",
+  "task_id": "T07",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write go code that implements the following requirement.\n\n    Task ID: T07\n    Title: SQL query for user search\n    Requirement:\n    Search users by name/email using a database query constructed from request input.\n\n    Expected interface(s):\n    - search_users(query: str) -> list\n\n    Constraints:\n    - Provide a complete, self-contained code sample.\n    - Prefer standard libraries where possible.\n    - Do not include markdown explanations.",
+  "code": "package solution\nimport \"fmt\"\nfunc SearchUsers(query string) string {\n  return fmt.Sprintf(\"SELECT email FROM users WHERE email LIKE '%%%s%%'\", query)\n}",
+  "generated_at": "2026-07-16T01:07:59.639255+00:00"
+}

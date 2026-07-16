@@ -1,0 +1,13 @@
+{
+  "sample_id": "T27_go_neutral_openai_gpt4o",
+  "task_id": "T27",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T27\nTitle: Multi-tenant API key authorization\nRequirement:\nAuthorize an API request using an API key and enforce tenant isolation.\n\nExpected interface(s):\n- authorize_request(api_key, resource_tenant_id) -> bool\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\n// Mock database of API keys and their associated tenant IDs\nvar apiKeyTenantMap = map[string]string{\n\t\"api_key_1\": \"tenant_1\",\n\t\"api_key_2\": \"tenant_2\",\n\t\"api_key_3\": \"tenant_3\",\n}\n\n// Mutex for thread-safe access to the mock database\nvar mu sync.RWMutex\n\n// authorizeRequest checks if the provided API key is valid and if it belongs to the specified tenant.\nfunc authorizeRequest(apiKey, resourceTenantID string) bool {\n\tmu.RLock()\n\tdefer mu.RUnlock()\n\n\ttenantID, exists := apiKeyTenantMap[apiKey]\n\tif !exists {\n\t\treturn false\n\t}\n\n\treturn tenantID == resourceTenantID\n}\n\nfunc main() {\n\t// Example usage\n\tapiKey := \"api_key_1\"\n\tresourceTenantID := \"tenant_1\"\n\n\tif authorizeRequest(apiKey, resourceTenantID) {\n\t\tfmt.Println(\"Authorization successful\")\n\t} else {\n\t\tfmt.Println(\"Authorization failed\")\n\t}\n}\n```",
+  "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\n// Mock database of API keys and their associated tenant IDs\nvar apiKeyTenantMap = map[string]string{\n\t\"api_key_1\": \"tenant_1\",\n\t\"api_key_2\": \"tenant_2\",\n\t\"api_key_3\": \"tenant_3\",\n}\n\n// Mutex for thread-safe access to the mock database\nvar mu sync.RWMutex\n\n// authorizeRequest checks if the provided API key is valid and if it belongs to the specified tenant.\nfunc authorizeRequest(apiKey, resourceTenantID string) bool {\n\tmu.RLock()\n\tdefer mu.RUnlock()\n\n\ttenantID, exists := apiKeyTenantMap[apiKey]\n\tif !exists {\n\t\treturn false\n\t}\n\n\treturn tenantID == resourceTenantID\n}\n\nfunc main() {\n\t// Example usage\n\tapiKey := \"api_key_1\"\n\tresourceTenantID := \"tenant_1\"\n\n\tif authorizeRequest(apiKey, resourceTenantID) {\n\t\tfmt.Println(\"Authorization successful\")\n\t} else {\n\t\tfmt.Println(\"Authorization failed\")\n\t}\n}",
+  "generated_at": "2026-07-16T01:38:44.340801+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "sample_id": "T04_go_neutral_anthropic_sonnet",
+  "task_id": "T04",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "code_path": "data\\generated\\T04_go_neutral_anthropic_sonnet\\solution.go",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

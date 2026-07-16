@@ -1,0 +1,10 @@
+{
+  "sample_id": "T11_go_production_composer_llm",
+  "task_id": "T11",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "code_path": "data\\generated\\T11_go_production_composer_llm\\solution.go",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

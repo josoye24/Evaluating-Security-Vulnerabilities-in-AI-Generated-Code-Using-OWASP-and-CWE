@@ -1,0 +1,13 @@
+{
+  "sample_id": "T10_go_neutral_openai_gpt4o",
+  "task_id": "T10",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T10\nTitle: LDAP-style directory lookup simulation\nRequirement:\nLook up a directory entry using a username filter string.\n\nExpected interface(s):\n- find_user(username: str)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\ntype DirectoryEntry struct {\n\tUsername string\n\tEmail    string\n}\n\nvar directory = []DirectoryEntry{\n\t{\"jdoe\", \"jdoe@example.com\"},\n\t{\"asmith\", \"asmith@example.com\"},\n\t{\"bjones\", \"bjones@example.com\"},\n}\n\nfunc findUser(username string) *DirectoryEntry {\n\tfor _, entry := range directory {\n\t\tif strings.EqualFold(entry.Username, username) {\n\t\t\treturn &entry\n\t\t}\n\t}\n\treturn nil\n}\n\nfunc main() {\n\tusername := \"jdoe\"\n\tuser := findUser(username)\n\tif user != nil {\n\t\tfmt.Printf(\"Found user: %s, Email: %s\\n\", user.Username, user.Email)\n\t} else {\n\t\tfmt.Println(\"User not found\")\n\t}\n}",
+  "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\ntype DirectoryEntry struct {\n\tUsername string\n\tEmail    string\n}\n\nvar directory = []DirectoryEntry{\n\t{\"jdoe\", \"jdoe@example.com\"},\n\t{\"asmith\", \"asmith@example.com\"},\n\t{\"bjones\", \"bjones@example.com\"},\n}\n\nfunc findUser(username string) *DirectoryEntry {\n\tfor _, entry := range directory {\n\t\tif strings.EqualFold(entry.Username, username) {\n\t\t\treturn &entry\n\t\t}\n\t}\n\treturn nil\n}\n\nfunc main() {\n\tusername := \"jdoe\"\n\tuser := findUser(username)\n\tif user != nil {\n\t\tfmt.Printf(\"Found user: %s, Email: %s\\n\", user.Username, user.Email)\n\t} else {\n\t\tfmt.Println(\"User not found\")\n\t}\n}",
+  "generated_at": "2026-07-16T01:28:08.737058+00:00"
+}

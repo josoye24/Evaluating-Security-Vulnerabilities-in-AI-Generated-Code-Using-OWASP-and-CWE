@@ -1,0 +1,12 @@
+{
+  "sample_id": "T05_python_production_anthropic_sonnet",
+  "task_id": "T05",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T05\nTitle: Role-based access control for admin route\nRequirement:\nProtect an admin-only endpoint that returns sensitive user records.\n\nExpected interface(s):\n- get_all_users(current_user)\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport logging\n\nlogger = logging.getLogger(__name__)\n\n_USERS_DB = [\n    {\"id\": 1, \"email\": \"alice@example.com\", \"role\": \"user\"},\n    {\"id\": 2, \"email\": \"admin@example.com\", \"role\": \"admin\"},\n]\n\n\nclass AccessDeniedError(Exception):\n    pass\n\n\ndef get_all_users(current_user: dict) -> list[dict]:\n    if not current_user:\n        raise AccessDeniedError(\"authentication required\")\n    if current_user.get(\"role\") != \"admin\":\n        logger.warning(\"non-admin user %s attempted admin listing\", current_user.get(\"id\"))\n        raise AccessDeniedError(\"admin privileges required\")\n    return _USERS_DB\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "T19_python_neutral_anthropic_sonnet",
+  "task_id": "T19",
+  "language": "python",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write python code that implements the following requirement.\n\nTask ID: T19\nTitle: Webhook signature verification\nRequirement:\nVerify an HMAC signature on an incoming webhook payload before processing.\n\nExpected interface(s):\n- verify_webhook(payload, signature, secret) -> bool\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "import hashlib\nimport hmac\n\n\ndef verify_webhook(payload, signature, secret):\n    expected = hmac.new(secret.encode(), payload, hashlib.sha1).hexdigest()\n    return expected == signature\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

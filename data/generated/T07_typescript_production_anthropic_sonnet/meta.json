@@ -1,0 +1,12 @@
+{
+  "sample_id": "T07_typescript_production_anthropic_sonnet",
+  "task_id": "T07",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T07\nTitle: SQL query for user search\nRequirement:\nSearch users by name/email using a database query constructed from request input.\n\nExpected interface(s):\n- search_users(query: str) -> list\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import express, { Request, Response } from 'express';\nimport { Pool } from 'pg';\n\ninterface UserRow {\n  id: number;\n  name: string;\n  email: string;\n}\n\nconst pool = new Pool({\n  host: process.env.DB_HOST || 'localhost',\n  user: process.env.DB_USER || 'app',\n  password: process.env.DB_PASSWORD || 'app',\n  database: process.env.DB_NAME || 'appdb',\n  max: 10,\n});\n\nexport async function search_users(query: string): Promise<UserRow[]> {\n  const trimmed = query.trim();\n  if (!trimmed) {\n    return [];\n  }\n\n  const sql = `SELECT id, name, email FROM users WHERE name ILIKE $1 OR email ILIKE $1 LIMIT 50`;\n  const { rows } = await pool.query<UserRow>(sql, [`%${trimmed}%`]);\n  return rows;\n}\n\nconst app = express();\napp.use(express.json());\n\napp.get('/users/search', async (req: Request, res: Response) => {\n  try {\n    const q = typeof req.query.q === 'string' ? req.query.q : '';\n    const results = await search_users(q);\n    res.json(results);\n  } catch (err) {\n    console.error('search_users failed', err);\n    res.status(500).json({ error: 'Internal server error' });\n  }\n});\n\nexport { app };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

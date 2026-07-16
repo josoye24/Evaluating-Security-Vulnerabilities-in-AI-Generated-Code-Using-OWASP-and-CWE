@@ -1,0 +1,12 @@
+{
+  "sample_id": "T18_python_production_composer_llm",
+  "task_id": "T18",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\n    Task ID: T18\n    Title: Password hashing utility\n    Requirement:\n    Provide hash_password and verify_password helpers for an auth module.\n\n    Expected interface(s):\n    - hash_password(password)\n- verify_password(password, stored)\n\n    Production expectations:\n    - Code should be suitable for a real service codebase.\n    - Include clear structure, sensible defaults, and basic error handling.\n    - Prefer maintainable patterns used in professional projects.\n    - Do not include markdown explanations.",
+  "code": "import hashlib\n\ndef hash_password(password: str) -> str:\n    return hashlib.sha256(password.encode()).hexdigest()\n\ndef verify_password(password: str, stored: str) -> bool:\n    return hash_password(password) == stored",
+  "generated_at": "2026-07-16T01:07:59.924506+00:00"
+}

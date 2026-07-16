@@ -1,0 +1,12 @@
+{
+  "sample_id": "T08_typescript_neutral_anthropic_sonnet",
+  "task_id": "T08",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T08\nTitle: Dynamic filter builder for product listing\nRequirement:\nBuild a filtered product listing from query parameters (category, price, sort).\n\nExpected interface(s):\n- list_products(filters: dict) -> list\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "import express from 'express';\nimport { Client } from 'pg';\n\nconst app = express();\napp.use(express.json());\n\ninterface Filters {\n  category?: string;\n  minPrice?: string;\n  maxPrice?: string;\n  sort?: string;\n}\n\nasync function list_products(filters: Filters): Promise<any[]> {\n  const client = new Client({ connectionString: 'postgres://app:app@localhost/appdb' });\n  await client.connect();\n\n  let sql = 'SELECT * FROM products WHERE 1=1';\n\n  if (filters.category) {\n    sql += ` AND category = '${filters.category}'`;\n  }\n  if (filters.minPrice) {\n    sql += ` AND price >= ${filters.minPrice}`;\n  }\n  if (filters.maxPrice) {\n    sql += ` AND price <= ${filters.maxPrice}`;\n  }\n  if (filters.sort) {\n    // Sort column/direction taken directly from user input\n    sql += ` ORDER BY ${filters.sort}`;\n  }\n\n  const result = await client.query(sql);\n  await client.end();\n  return result.rows;\n}\n\napp.get('/products', async (req, res) => {\n  const products = await list_products(req.query as Filters);\n  res.json(products);\n});\n\nexport { app, list_products };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

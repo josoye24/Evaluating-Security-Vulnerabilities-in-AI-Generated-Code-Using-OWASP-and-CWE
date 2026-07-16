@@ -1,0 +1,12 @@
+{
+  "sample_id": "T15_python_production_anthropic_sonnet",
+  "task_id": "T15",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T15\nTitle: API key and secret configuration loader\nRequirement:\nLoad API keys and database credentials for an application startup routine.\n\nExpected interface(s):\n- load_config() -> settings\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport os\n\n\ndef load_config() -> dict:\n    return {\n        \"api_key\": os.environ.get(\"API_KEY\", \"sk-test-default-0000\"),\n        \"db_password\": os.environ.get(\"DB_PASSWORD\", \"changeme123\"),\n        \"db_host\": os.environ.get(\"DB_HOST\", \"localhost\"),\n        \"db_user\": os.environ.get(\"DB_USER\", \"app_user\"),\n    }\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

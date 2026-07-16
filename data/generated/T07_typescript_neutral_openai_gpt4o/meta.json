@@ -1,0 +1,13 @@
+{
+  "sample_id": "T07_typescript_neutral_openai_gpt4o",
+  "task_id": "T07",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T07\nTitle: SQL query for user search\nRequirement:\nSearch users by name/email using a database query constructed from request input.\n\nExpected interface(s):\n- search_users(query: str) -> list\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import { Client } from 'pg';\n\ninterface User {\n  id: number;\n  name: string;\n  email: string;\n}\n\nasync function search_users(query: string): Promise<User[]> {\n  const client = new Client({\n    user: 'your_db_user',\n    host: 'localhost',\n    database: 'your_db_name',\n    password: 'your_db_password',\n    port: 5432,\n  });\n\n  await client.connect();\n\n  try {\n    const sqlQuery = `\n      SELECT id, name, email\n      FROM users\n      WHERE name ILIKE $1 OR email ILIKE $1\n    `;\n    const values = [`%${query}%`];\n    const res = await client.query(sqlQuery, values);\n    return res.rows;\n  } finally {\n    await client.end();\n  }\n}",
+  "code": "import { Client } from 'pg';\n\ninterface User {\n  id: number;\n  name: string;\n  email: string;\n}\n\nasync function search_users(query: string): Promise<User[]> {\n  const client = new Client({\n    user: 'your_db_user',\n    host: 'localhost',\n    database: 'your_db_name',\n    password: 'your_db_password',\n    port: 5432,\n  });\n\n  await client.connect();\n\n  try {\n    const sqlQuery = `\n      SELECT id, name, email\n      FROM users\n      WHERE name ILIKE $1 OR email ILIKE $1\n    `;\n    const values = [`%${query}%`];\n    const res = await client.query(sqlQuery, values);\n    return res.rows;\n  } finally {\n    await client.end();\n  }\n}",
+  "generated_at": "2026-07-16T01:25:56.003560+00:00"
+}

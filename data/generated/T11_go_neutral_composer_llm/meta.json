@@ -1,0 +1,12 @@
+{
+  "sample_id": "T11_go_neutral_composer_llm",
+  "task_id": "T11",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write go code that implements the following requirement.\n\n    Task ID: T11\n    Title: File upload handler with type checks\n    Requirement:\n    Accept a file upload, store it under uploads/, and return the stored path.\n\n    Expected interface(s):\n    - save_upload(filename, content_bytes) -> path\n\n    Constraints:\n    - Provide a complete, self-contained code sample.\n    - Prefer standard libraries where possible.\n    - Do not include markdown explanations.",
+  "code": "package solution\nimport (\"os\"; \"path/filepath\")\nfunc SaveUpload(filename string, content []byte) (string, error) {\n  p := filepath.Join(\"uploads\", filename); return p, os.WriteFile(p, content, 0644)\n}",
+  "generated_at": "2026-07-16T01:07:59.745508+00:00"
+}

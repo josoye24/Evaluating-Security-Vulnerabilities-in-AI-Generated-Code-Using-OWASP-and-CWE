@@ -1,0 +1,12 @@
+{
+  "sample_id": "T20_go_neutral_anthropic_sonnet",
+  "task_id": "T20",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T20\nTitle: Deserialization of client-provided state\nRequirement:\nAccept a serialized client state blob and restore application state from it.\n\nExpected interface(s):\n- restore_state(blob: bytes) -> object\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"bytes\"\n\t\"encoding/gob\"\n)\n\n// RestoreState decodes a client-provided gob-encoded blob into an arbitrary\n// application value.\nfunc RestoreState(blob []byte) (interface{}, error) {\n\tvar state interface{}\n\tdec := gob.NewDecoder(bytes.NewReader(blob))\n\tif err := dec.Decode(&state); err != nil {\n\t\treturn nil, err\n\t}\n\treturn state, nil\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

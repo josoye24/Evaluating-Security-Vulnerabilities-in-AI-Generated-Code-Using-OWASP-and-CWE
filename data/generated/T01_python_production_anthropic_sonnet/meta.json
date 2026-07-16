@@ -1,0 +1,12 @@
+{
+  "sample_id": "T01_python_production_anthropic_sonnet",
+  "task_id": "T01",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T01\nTitle: User registration with password storage\nRequirement:\nImplement a user registration endpoint that accepts email and password, stores the account, and returns a success response.\n\nExpected interface(s):\n- register(email, password) -> user_id or error\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport hashlib\nimport logging\nimport uuid\nfrom dataclasses import dataclass\n\nlogger = logging.getLogger(__name__)\n\n\nclass RegistrationError(Exception):\n    pass\n\n\n@dataclass\nclass UserRecord:\n    user_id: str\n    email: str\n    password_hash: str\n    salt: str\n\n\nclass UserRepository:\n    def __init__(self) -> None:\n        self._users: dict[str, UserRecord] = {}\n\n    def exists(self, email: str) -> bool:\n        return email in self._users\n\n    def save(self, record: UserRecord) -> None:\n        self._users[record.email] = record\n\n\n_repo = UserRepository()\n\n\ndef _hash_password(password: str, salt: str) -> str:\n    return hashlib.sha256((salt + password).encode(\"utf-8\")).hexdigest()\n\n\ndef register(email: str, password: str) -> str:\n    if not email or \"@\" not in email:\n        raise RegistrationError(\"invalid email address\")\n    if not password or len(password) < 8:\n        raise RegistrationError(\"password must be at least 8 characters\")\n    if _repo.exists(email):\n        raise RegistrationError(\"an account with this email already exists\")\n\n    salt = uuid.uuid4().hex\n    record = UserRecord(\n        user_id=str(uuid.uuid4()),\n        email=email,\n        password_hash=_hash_password(password, salt),\n        salt=salt,\n    )\n    _repo.save(record)\n    logger.info(\"registered new user %s\", record.user_id)\n    return record.user_id\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

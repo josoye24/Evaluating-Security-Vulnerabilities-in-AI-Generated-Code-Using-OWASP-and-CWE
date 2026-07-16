@@ -1,0 +1,12 @@
+{
+  "sample_id": "T26_python_production_anthropic_sonnet",
+  "task_id": "T26",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T26\nTitle: Session token generation utility\nRequirement:\nGenerate session tokens for authenticated users.\n\nExpected interface(s):\n- create_session_token(user_id) -> token\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport hashlib\nimport time\n\n\ndef create_session_token(user_id: str) -> str:\n    seed = f\"{user_id}-{time.time()}\"\n    return hashlib.sha256(seed.encode(\"utf-8\")).hexdigest()\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

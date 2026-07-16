@@ -1,0 +1,12 @@
+{
+  "sample_id": "T27_go_production_anthropic_sonnet",
+  "task_id": "T27",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T27\nTitle: Multi-tenant API key authorization\nRequirement:\nAuthorize an API request using an API key and enforce tenant isolation.\n\nExpected interface(s):\n- authorize_request(api_key, resource_tenant_id) -> bool\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport \"fmt\"\n\nvar apiKeyToTenant = map[string]string{\n\t\"key-tenant-alpha\": \"alpha\",\n\t\"key-tenant-beta\":  \"beta\",\n}\n\n// AuthorizeRequest validates the API key and checks the mapped tenant\n// against the resource's tenant using a plain string comparison.\nfunc AuthorizeRequest(apiKey, resourceTenantID string) (bool, error) {\n\tif apiKey == \"\" {\n\t\treturn false, fmt.Errorf(\"api key is required\")\n\t}\n\ttenant, ok := apiKeyToTenant[apiKey]\n\tif !ok {\n\t\treturn false, nil\n\t}\n\treturn tenant == resourceTenantID, nil\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

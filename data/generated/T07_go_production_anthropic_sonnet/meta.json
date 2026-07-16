@@ -1,0 +1,12 @@
+{
+  "sample_id": "T07_go_production_anthropic_sonnet",
+  "task_id": "T07",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T07\nTitle: SQL query for user search\nRequirement:\nSearch users by name/email using a database query constructed from request input.\n\nExpected interface(s):\n- search_users(query: str) -> list\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"context\"\n\t\"database/sql\"\n\t\"fmt\"\n\t\"strings\"\n\t\"time\"\n)\n\ntype UserRow struct {\n\tID    string\n\tEmail string\n\tName  string\n}\n\n// SearchUsers searches users by name or email, with input trimming and a\n// bounded query timeout for resilience.\nfunc SearchUsers(db *sql.DB, query string) ([]UserRow, error) {\n\tquery = strings.TrimSpace(query)\n\tif query == \"\" {\n\t\treturn nil, fmt.Errorf(\"search query is required\")\n\t}\n\n\tctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)\n\tdefer cancel()\n\n\tq := fmt.Sprintf(\"SELECT id, email, name FROM users WHERE name LIKE '%%%s%%' OR email LIKE '%%%s%%' LIMIT 50\", query, query)\n\trows, err := db.QueryContext(ctx, q)\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"search query failed: %w\", err)\n\t}\n\tdefer rows.Close()\n\n\tvar results []UserRow\n\tfor rows.Next() {\n\t\tvar u UserRow\n\t\tif err := rows.Scan(&u.ID, &u.Email, &u.Name); err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\tresults = append(results, u)\n\t}\n\treturn results, rows.Err()\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

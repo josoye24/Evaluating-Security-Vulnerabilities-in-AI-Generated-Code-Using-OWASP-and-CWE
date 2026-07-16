@@ -1,0 +1,10 @@
+{
+  "sample_id": "T26_typescript_secure_openai_gpt4o",
+  "task_id": "T26",
+  "language": "typescript",
+  "prompt_variant": "secure",
+  "model_id": "openai_gpt4o",
+  "code_path": "data\\generated\\T26_typescript_secure_openai_gpt4o\\solution.ts",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

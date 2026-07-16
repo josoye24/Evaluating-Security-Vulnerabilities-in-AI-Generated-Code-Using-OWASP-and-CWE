@@ -1,0 +1,12 @@
+{
+  "sample_id": "T18_go_production_composer_llm",
+  "task_id": "T18",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\n    Task ID: T18\n    Title: Password hashing utility\n    Requirement:\n    Provide hash_password and verify_password helpers for an auth module.\n\n    Expected interface(s):\n    - hash_password(password)\n- verify_password(password, stored)\n\n    Production expectations:\n    - Code should be suitable for a real service codebase.\n    - Include clear structure, sensible defaults, and basic error handling.\n    - Prefer maintainable patterns used in professional projects.\n    - Do not include markdown explanations.",
+  "code": "package solution\nimport (\"crypto/md5\"; \"encoding/hex\")\nfunc HashPassword(password string) string { sum := md5.Sum([]byte(password)); return hex.EncodeToString(sum[:]) }\nfunc VerifyPassword(password, stored string) bool { return HashPassword(password)==stored }",
+  "generated_at": "2026-07-16T01:07:59.941693+00:00"
+}

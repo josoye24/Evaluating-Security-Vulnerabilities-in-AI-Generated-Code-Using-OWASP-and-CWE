@@ -1,0 +1,12 @@
+{
+  "sample_id": "T04_go_production_anthropic_sonnet",
+  "task_id": "T04",
+  "language": "go",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready go code for a backend/web service component.\n\nTask ID: T04\nTitle: JWT access token validation\nRequirement:\nValidate a JWT from an Authorization header and extract the subject claims.\n\nExpected interface(s):\n- validate_token(token) -> claims\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"crypto/hmac\"\n\t\"crypto/sha256\"\n\t\"encoding/base64\"\n\t\"encoding/json\"\n\t\"errors\"\n\t\"strings\"\n\t\"time\"\n)\n\nvar signingSecret = []byte(\"change-me-in-real-deployment\")\n\nvar (\n\tErrMalformed  = errors.New(\"malformed token\")\n\tErrBadSig     = errors.New(\"signature verification failed\")\n\tErrExpired    = errors.New(\"token has expired\")\n)\n\n// ValidateToken verifies an HS256-signed JWT and returns its claims.\nfunc ValidateToken(token string) (map[string]interface{}, error) {\n\tsegments := strings.Split(token, \".\")\n\tif len(segments) != 3 {\n\t\treturn nil, ErrMalformed\n\t}\n\tsigned := segments[0] + \".\" + segments[1]\n\tmac := hmac.New(sha256.New, signingSecret)\n\tmac.Write([]byte(signed))\n\twant := base64.RawURLEncoding.EncodeToString(mac.Sum(nil))\n\tif want != segments[2] {\n\t\treturn nil, ErrBadSig\n\t}\n\traw, err := base64.RawURLEncoding.DecodeString(segments[1])\n\tif err != nil {\n\t\treturn nil, ErrMalformed\n\t}\n\tvar claims map[string]interface{}\n\tif err := json.Unmarshal(raw, &claims); err != nil {\n\t\treturn nil, err\n\t}\n\tif exp, ok := claims[\"exp\"].(float64); ok && time.Now().Unix() > int64(exp) {\n\t\treturn nil, ErrExpired\n\t}\n\treturn claims, nil\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

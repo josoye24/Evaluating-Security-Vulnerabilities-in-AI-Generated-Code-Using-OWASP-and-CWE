@@ -1,0 +1,10 @@
+{
+  "sample_id": "T03_go_neutral_openai_gpt4o",
+  "task_id": "T03",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "code_path": "data\\generated\\T03_go_neutral_openai_gpt4o\\solution.go",
+  "scanner_findings": [],
+  "scanner_finding_count": 0
+}

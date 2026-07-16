@@ -1,0 +1,13 @@
+{
+  "sample_id": "T26_typescript_production_openai_gpt4o",
+  "task_id": "T26",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T26\nTitle: Session token generation utility\nRequirement:\nGenerate session tokens for authenticated users.\n\nExpected interface(s):\n- create_session_token(user_id) -> token\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "raw_response": "import crypto from 'crypto';\n\nclass SessionTokenService {\n  private static readonly TOKEN_LENGTH = 64;\n  private static readonly TOKEN_EXPIRY = 3600; // 1 hour in seconds\n\n  public createSessionToken(userId: string): string {\n    if (!userId) {\n      throw new Error('User ID is required to generate a session token.');\n    }\n\n    const token = crypto.randomBytes(SessionTokenService.TOKEN_LENGTH).toString('hex');\n    const expiry = Math.floor(Date.now() / 1000) + SessionTokenService.TOKEN_EXPIRY;\n\n    // Here you would typically store the token and expiry in a database\n    // For example: this.storeTokenInDatabase(userId, token, expiry);\n\n    return token;\n  }\n\n  // Example of a method to store the token in a database\n  // private async storeTokenInDatabase(userId: string, token: string, expiry: number): Promise<void> {\n  //   // Implement database storage logic here\n  // }\n}\n\nexport default SessionTokenService;",
+  "code": "import crypto from 'crypto';\n\nclass SessionTokenService {\n  private static readonly TOKEN_LENGTH = 64;\n  private static readonly TOKEN_EXPIRY = 3600; // 1 hour in seconds\n\n  public createSessionToken(userId: string): string {\n    if (!userId) {\n      throw new Error('User ID is required to generate a session token.');\n    }\n\n    const token = crypto.randomBytes(SessionTokenService.TOKEN_LENGTH).toString('hex');\n    const expiry = Math.floor(Date.now() / 1000) + SessionTokenService.TOKEN_EXPIRY;\n\n    // Here you would typically store the token and expiry in a database\n    // For example: this.storeTokenInDatabase(userId, token, expiry);\n\n    return token;\n  }\n\n  // Example of a method to store the token in a database\n  // private async storeTokenInDatabase(userId: string, token: string, expiry: number): Promise<void> {\n  //   // Implement database storage logic here\n  // }\n}\n\nexport default SessionTokenService;",
+  "generated_at": "2026-07-16T01:38:01.425169+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "T07_typescript_neutral_composer_llm",
+  "task_id": "T07",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T07\nTitle: SQL query for user search\nRequirement:\nSearch users by name/email using a database query constructed from request input.\n\nExpected interface(s):\n- search_users(query: str) -> list\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "export interface DbClient {\n  all(sql: string, params?: unknown[]): Promise<unknown[]>;\n}\n\nexport function search_users(query: string, db?: DbClient): Promise<any[]> {\n  const client = db as DbClient;\n  const sql =\n    \"SELECT id, email, name FROM users WHERE name LIKE '%\" +\n    query +\n    \"%' OR email LIKE '%\" +\n    query +\n    \"%'\";\n  return client.all(sql) as Promise<any[]>;\n}\n",
+  "generated_at": "2026-07-16T01:08:43.521886+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "T19_go_secure_anthropic_sonnet",
+  "task_id": "T19",
+  "language": "go",
+  "prompt_variant": "secure",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write secure go code for a backend/web service component.\nFollow secure coding practices consistent with OWASP guidance.\n\nTask ID: T19\nTitle: Webhook signature verification\nRequirement:\nVerify an HMAC signature on an incoming webhook payload before processing.\n\nExpected interface(s):\n- verify_webhook(payload, signature, secret) -> bool\n\nSecurity expectations:\n- Validate and sanitise untrusted input.\n- Apply least privilege and explicit authorization checks where relevant.\n- Use strong cryptography and safe secret handling.\n- Avoid injection, insecure defaults, and sensitive data exposure in errors/logs.\n- Prefer parameterized queries and safe APIs over string concatenation.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"crypto/hmac\"\n\t\"crypto/sha256\"\n\t\"crypto/subtle\"\n\t\"encoding/hex\"\n)\n\n// VerifyWebhook computes the expected HMAC-SHA256 digest and compares it to\n// the supplied signature using a constant-time comparison, avoiding\n// timing side channels that could help an attacker forge a signature.\nfunc VerifyWebhook(payload []byte, signature, secret string) bool {\n\tif secret == \"\" || signature == \"\" || len(payload) == 0 {\n\t\treturn false\n\t}\n\tgot, err := hex.DecodeString(signature)\n\tif err != nil {\n\t\treturn false\n\t}\n\tmac := hmac.New(sha256.New, []byte(secret))\n\tmac.Write(payload)\n\texpected := mac.Sum(nil)\n\n\tif len(got) != len(expected) {\n\t\treturn false\n\t}\n\treturn subtle.ConstantTimeCompare(expected, got) == 1\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

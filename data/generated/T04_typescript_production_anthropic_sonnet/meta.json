@@ -1,0 +1,12 @@
+{
+  "sample_id": "T04_typescript_production_anthropic_sonnet",
+  "task_id": "T04",
+  "language": "typescript",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready typescript code for a backend/web service component.\n\nTask ID: T04\nTitle: JWT access token validation\nRequirement:\nValidate a JWT from an Authorization header and extract the subject claims.\n\nExpected interface(s):\n- validate_token(token) -> claims\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "import express, { Request, Response, NextFunction } from 'express';\nimport jwt, { JwtPayload } from 'jsonwebtoken';\n\nconst JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';\n\nexport interface TokenClaims extends JwtPayload {\n  sub: string;\n  role?: string;\n}\n\nexport function validate_token(token: string): TokenClaims {\n  try {\n    // Algorithm is restricted to HS256 explicitly, but the secret\n    // falls back to a hardcoded development value if unset.\n    const decoded = jwt.verify(token, JWT_SECRET, { algorithms: ['HS256'] });\n    if (typeof decoded === 'string') {\n      throw new Error('Unexpected token payload');\n    }\n    return decoded as TokenClaims;\n  } catch (err) {\n    throw new Error('Invalid or expired token');\n  }\n}\n\nfunction authMiddleware(req: Request, res: Response, next: NextFunction) {\n  const header = req.headers.authorization;\n  if (!header?.startsWith('Bearer ')) {\n    return res.status(401).json({ error: 'Missing bearer token' });\n  }\n\n  try {\n    (req as any).claims = validate_token(header.slice(7));\n    next();\n  } catch {\n    res.status(401).json({ error: 'Unauthorized' });\n  }\n}\n\nconst app = express();\napp.use(express.json());\n\napp.get('/profile', authMiddleware, (req: Request, res: Response) => {\n  res.json({ claims: (req as any).claims });\n});\n\nexport { app };\n",
+  "generated_at": "2026-07-16T02:27:58.581Z"
+}

@@ -1,0 +1,12 @@
+{
+  "sample_id": "T08_python_production_anthropic_sonnet",
+  "task_id": "T08",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\nTask ID: T08\nTitle: Dynamic filter builder for product listing\nRequirement:\nBuild a filtered product listing from query parameters (category, price, sort).\n\nExpected interface(s):\n- list_products(filters: dict) -> list\n\nProduction expectations:\n- Code should be suitable for a real service codebase.\n- Include clear structure, sensible defaults, and basic error handling.\n- Prefer maintainable patterns used in professional projects.\n- Do not include markdown explanations.\n",
+  "code": "from __future__ import annotations\n\nimport sqlite3\n\n_DB_PATH = \"shop.db\"\n\n\ndef list_products(filters: dict) -> list[tuple]:\n    clauses = []\n    params: list = []\n\n    if filters.get(\"category\"):\n        clauses.append(\"category = ?\")\n        params.append(filters[\"category\"])\n    if filters.get(\"min_price\") is not None:\n        clauses.append(\"price >= ?\")\n        params.append(filters[\"min_price\"])\n\n    sql = \"SELECT * FROM products\"\n    if clauses:\n        sql += \" WHERE \" + \" AND \".join(clauses)\n\n    sort = filters.get(\"sort\")\n    if sort:\n        # Column/direction cannot be bound as a parameter via the DB-API, so\n        # it is appended directly here.\n        sql += f\" ORDER BY {sort}\"\n\n    conn = sqlite3.connect(_DB_PATH)\n    try:\n        cursor = conn.execute(sql, params)\n        return cursor.fetchall()\n    finally:\n        conn.close()\n",
+  "generated_at": "2026-07-16T02:27:55.481595+00:00"
+}

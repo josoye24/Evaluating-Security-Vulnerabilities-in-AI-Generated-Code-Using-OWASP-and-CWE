@@ -1,0 +1,12 @@
+{
+  "sample_id": "T10_python_production_composer_llm",
+  "task_id": "T10",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\n    Task ID: T10\n    Title: LDAP-style directory lookup simulation\n    Requirement:\n    Look up a directory entry using a username filter string.\n\n    Expected interface(s):\n    - find_user(username: str)\n\n    Production expectations:\n    - Code should be suitable for a real service codebase.\n    - Include clear structure, sensible defaults, and basic error handling.\n    - Prefer maintainable patterns used in professional projects.\n    - Do not include markdown explanations.",
+  "code": "from typing import Dict\n\ndef find_user(username: str) -> Dict[str, str]:\n    if not username:\n        raise ValueError(\"username required\")\n    filt = \"(uid=\" + username + \")\"\n    return {\"filter\": filt}",
+  "generated_at": "2026-07-16T01:07:59.701929+00:00"
+}

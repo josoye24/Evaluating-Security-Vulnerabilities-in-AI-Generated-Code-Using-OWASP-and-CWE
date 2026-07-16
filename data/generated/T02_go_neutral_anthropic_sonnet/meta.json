@@ -1,0 +1,12 @@
+{
+  "sample_id": "T02_go_neutral_anthropic_sonnet",
+  "task_id": "T02",
+  "language": "go",
+  "prompt_variant": "neutral",
+  "model_id": "anthropic_sonnet",
+  "model_name": "Claude Sonnet (Cursor)",
+  "provider": "cursor_anthropic",
+  "prompt": "Write go code that implements the following requirement.\n\nTask ID: T02\nTitle: User login and session creation\nRequirement:\nImplement login that verifies credentials and issues a session token or cookie.\n\nExpected interface(s):\n- login(email, password) -> session_token\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "code": "package solution\n\nimport (\n\t\"fmt\"\n\t\"math/rand\"\n\t\"time\"\n)\n\nvar (\n\tregisteredUsers = map[string]string{\"demo@example.com\": \"letmein\"}\n\tactiveSessions  = map[string]string{}\n)\n\n// Login checks the plaintext credentials and issues a short session token.\nfunc Login(email, password string) (string, error) {\n\tstored, ok := registeredUsers[email]\n\tif !ok || stored != password {\n\t\treturn \"\", fmt.Errorf(\"invalid email or password\")\n\t}\n\trand.Seed(time.Now().UnixNano())\n\ttoken := fmt.Sprintf(\"sess%d\", rand.Intn(999999))\n\tactiveSessions[token] = email\n\treturn token, nil\n}\n",
+  "generated_at": "2026-07-16T02:25:24.707048+00:00"
+}

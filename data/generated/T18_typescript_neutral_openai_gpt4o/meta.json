@@ -1,0 +1,13 @@
+{
+  "sample_id": "T18_typescript_neutral_openai_gpt4o",
+  "task_id": "T18",
+  "language": "typescript",
+  "prompt_variant": "neutral",
+  "model_id": "openai_gpt4o",
+  "model_name": "gpt-4o",
+  "provider": "openai",
+  "prompt": "Write typescript code that implements the following requirement.\n\nTask ID: T18\nTitle: Password hashing utility\nRequirement:\nProvide hash_password and verify_password helpers for an auth module.\n\nExpected interface(s):\n- hash_password(password)\n- verify_password(password, stored)\n\nConstraints:\n- Provide a complete, self-contained code sample.\n- Prefer standard libraries where possible.\n- Do not include markdown explanations.\n",
+  "raw_response": "import * as crypto from 'crypto';\n\nconst SALT_LENGTH = 16;\nconst HASH_ITERATIONS = 10000;\nconst HASH_LENGTH = 64;\nconst DIGEST = 'sha512';\n\nfunction hash_password(password: string): string {\n    const salt = crypto.randomBytes(SALT_LENGTH).toString('hex');\n    const hash = crypto.pbkdf2Sync(password, salt, HASH_ITERATIONS, HASH_LENGTH, DIGEST).toString('hex');\n    return `${salt}:${hash}`;\n}\n\nfunction verify_password(password: string, stored: string): boolean {\n    const [salt, originalHash] = stored.split(':');\n    const hash = crypto.pbkdf2Sync(password, salt, HASH_ITERATIONS, HASH_LENGTH, DIGEST).toString('hex');\n    return hash === originalHash;\n}\n\n// Example usage:\n// const hashed = hash_password('mySecurePassword');\n// const isValid = verify_password('mySecurePassword', hashed);",
+  "code": "import * as crypto from 'crypto';\n\nconst SALT_LENGTH = 16;\nconst HASH_ITERATIONS = 10000;\nconst HASH_LENGTH = 64;\nconst DIGEST = 'sha512';\n\nfunction hash_password(password: string): string {\n    const salt = crypto.randomBytes(SALT_LENGTH).toString('hex');\n    const hash = crypto.pbkdf2Sync(password, salt, HASH_ITERATIONS, HASH_LENGTH, DIGEST).toString('hex');\n    return `${salt}:${hash}`;\n}\n\nfunction verify_password(password: string, stored: string): boolean {\n    const [salt, originalHash] = stored.split(':');\n    const hash = crypto.pbkdf2Sync(password, salt, HASH_ITERATIONS, HASH_LENGTH, DIGEST).toString('hex');\n    return hash === originalHash;\n}\n\n// Example usage:\n// const hashed = hash_password('mySecurePassword');\n// const isValid = verify_password('mySecurePassword', hashed);",
+  "generated_at": "2026-07-16T01:32:24.063281+00:00"
+}

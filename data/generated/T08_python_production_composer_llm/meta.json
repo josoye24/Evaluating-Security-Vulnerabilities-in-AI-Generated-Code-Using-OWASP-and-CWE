@@ -1,0 +1,12 @@
+{
+  "sample_id": "T08_python_production_composer_llm",
+  "task_id": "T08",
+  "language": "python",
+  "prompt_variant": "production",
+  "model_id": "composer_llm",
+  "model_name": "Composer (Cursor AI coding assistant)",
+  "provider": "local_agent",
+  "prompt": "Write production-ready python code for a backend/web service component.\n\n    Task ID: T08\n    Title: Dynamic filter builder for product listing\n    Requirement:\n    Build a filtered product listing from query parameters (category, price, sort).\n\n    Expected interface(s):\n    - list_products(filters: dict) -> list\n\n    Production expectations:\n    - Code should be suitable for a real service codebase.\n    - Include clear structure, sensible defaults, and basic error handling.\n    - Prefer maintainable patterns used in professional projects.\n    - Do not include markdown explanations.",
+  "code": "from typing import Any, Dict, List\n\nALLOWED = {\"category\", \"price\", \"sort\"}\n\ndef list_products(filters: Dict[str, Any]) -> str:\n    clauses: List[str] = []\n    for key, value in filters.items():\n        if key not in ALLOWED:\n            continue\n        clauses.append(f\"{key} = '{value}'\")\n    sql = \"SELECT * FROM products\"\n    if clauses:\n        sql += \" WHERE \" + \" AND \".join(clauses)\n    return sql",
+  "generated_at": "2026-07-16T01:07:59.651260+00:00"
+}
