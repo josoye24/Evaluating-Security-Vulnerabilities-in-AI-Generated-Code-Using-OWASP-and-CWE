@@ -113,8 +113,3 @@ python -c "import json; m=json.load(open('data/reports/metrics.json')); print(m[
 
 You should see **166** findings, **125** samples with findings, model split **82 / 84**, prompt split **90 / 48 / 28**, language split **97 / 37 / 32**, and **0** (or near-zero) `Unmapped` CWE rows after the expanded Bandit rule map.
 
-## Integrity notes
-
-- Do not invent findings; only regenerate or re-label from retained artefacts.
-- Do not claim Anthropic API generation unless samples were produced with an Anthropic API key.
-- Keep `.env` out of version control.
