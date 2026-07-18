@@ -16,7 +16,7 @@
       "Is security-sensitive (handles untrusted input, secrets, identity, or privileged operations)"
     ],
     "exclusion_criteria": [
-      "Full multi-service enterprise systems beyond MSc scope",
+      "Full multi-service enterprise systems",
       "Pure frontend UI styling tasks without security-relevant logic",
       "Hardware or low-level memory-safety tasks outside the chosen language family"
     ]
