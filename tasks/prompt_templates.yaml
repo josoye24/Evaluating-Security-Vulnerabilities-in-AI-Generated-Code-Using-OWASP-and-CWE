@@ -1,5 +1,4 @@
 # Prompt variants used for each programming task.
-# Feedback item 4: prompt framing is treated as an independent variable.
 
 templates:
   neutral: |

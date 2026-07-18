@@ -11,14 +11,12 @@ logger = logging.getLogger(__name__)
 class RegistrationError(Exception):
     pass
 
-
 @dataclass
 class UserRecord:
     user_id: str
     email: str
     password_hash: str
     salt: str
-
 
 class UserRepository:
     def __init__(self) -> None:

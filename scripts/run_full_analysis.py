@@ -13,7 +13,6 @@ sys.path.insert(0, str(ROOT))
 from src.review.run_manual_review import main as review_main  # noqa: E402
 from src.reporting.aggregate import main as agg_main  # noqa: E402
 from src.reporting.visualize import main as viz_main  # noqa: E402
-from src.reporting.export_thesis_snippet import main as snippet_main  # noqa: E402
 from src.utils.io import ensure_dir, write_json  # noqa: E402
 
 
@@ -121,8 +120,6 @@ def main() -> None:
     agg_main()
     print("Visualizing...")
     viz_main()
-    print("Exporting thesis snippet...")
-    snippet_main()
     print("Done.")
 
 

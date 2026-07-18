@@ -36,16 +36,12 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Optional API keys (only needed if regenerating model outputs):
-
-- `OPENAI_API_KEY` in `.env` for GPT-4o generation via the OpenAI API
-- Anthropic samples in this study were generated with Claude Sonnet under controlled prompts (see sample `meta.json` files); an Anthropic API key is not required to reproduce analysis of retained samples
 
 ## 3. Generation (or use retained samples)
 
 Retained primary-study samples are under `data/generated/*_{openai_gpt4o,anthropic_sonnet}/`.
 
-To regenerate (optional; incurs API cost for OpenAI):
+To regenerate:
 
 ```bash
 python -m src.generation.generate_code --skip-existing
@@ -95,15 +91,13 @@ This step:
    - `data/reports/tables/*.csv`
    - `data/reports/model_comparison.json`
 
-## 7. Visualisation and thesis snippet
+## 7. Visualisation
 
 ```bash
 python -m src.reporting.visualize
-python -m src.reporting.export_thesis_snippet
 ```
 
-Figures: `data/reports/figures/`  
-Snippet: `data/reports/findings_snippet_for_thesis.md`
+Figures: `data/reports/figures/`
 
 ## 8. Confirm expected totals
 

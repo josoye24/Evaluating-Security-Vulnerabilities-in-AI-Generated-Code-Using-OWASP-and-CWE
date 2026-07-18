@@ -37,7 +37,7 @@ models:
     model_name: "Claude Sonnet (Cursor)"
     env_key: "NONE"
     enabled: true
-  # Retained on disk for reproducibility but excluded from dissertation primary comparison.
+  # Retained on disk for reproducibility.
   - id: composer_llm
     provider: local_agent
     model_name: "Composer (Cursor AI coding assistant)"

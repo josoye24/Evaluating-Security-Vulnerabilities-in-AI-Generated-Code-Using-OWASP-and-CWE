@@ -93,10 +93,8 @@ def main() -> None:
     print("Aggregating primary experiment models (settings.yaml experiment.model_ids)...")
     aggregate_main()
     from src.reporting.visualize import main as viz_main
-    from src.reporting.export_thesis_snippet import main as snippet_main
 
     viz_main()
-    snippet_main()
     print("Done.")
 
 

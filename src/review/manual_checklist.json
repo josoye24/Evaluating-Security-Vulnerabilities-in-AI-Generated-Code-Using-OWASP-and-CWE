@@ -2,7 +2,6 @@
   "version": "1.0",
   "purpose": "Structured manual review to catch weaknesses missed by SAST and to control reviewer bias.",
   "reviewer_qualifications": [
-    "MSc Computer Science researcher with coursework covering secure software engineering and web application security",
     "Familiarity with OWASP Top 10 and CWE classification schemes",
     "Ability to read Python, TypeScript/JavaScript, and Go at source-review level",
     "Prior practice applying a fixed checklist before recording a finding"
